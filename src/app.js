@@ -120,8 +120,79 @@ function xp(el, label, left = false) {
 }
 $$(".reach a").forEach((a) => xp(a, a.dataset.tip || a.getAttribute("aria-label"), true));
 xp($("#totop"), "Back to top", true);
-$$(".profiles a").forEach((a) => xp(a, a.dataset.tip || a.getAttribute("aria-label")));
-$$(".cloud .cl").forEach((a) => xp(a, a.dataset.tip));
+
+/* ── Growing icons (inside boxes): the tile itself widens with its name on the right. Neighbours are pushed, never covered;
+   rows may wrap and the box grows. Every move glides like water, and a tile stays open until the pointer leaves both
+   where it started and where it ended up, so a wrap can't make it flicker. ── */
+function xf(el, label) {
+  if (!el || el.classList.contains("xf")) return;
+  const ico = document.createElement("span"); ico.className = "xf-ico";
+  while (el.firstChild) ico.append(el.firstChild);
+  const l = document.createElement("span"); l.className = "xf-label"; l.setAttribute("aria-hidden", "true"); l.textContent = label;
+  el.append(ico, l); el.classList.add("xf"); el.removeAttribute("data-tip");
+}
+$$(".profiles a").forEach((a) => xf(a, a.dataset.tip || a.getAttribute("aria-label")));
+$$(".cloud .cl").forEach((a) => xf(a, a.dataset.tip));
+{
+  const xfStill = matchMedia("(prefers-reduced-motion: reduce)").matches, xfFine = matchMedia("(pointer: fine)").matches;
+  const groups = new Set($$(".xf").map((el) => el.parentElement.closest(".techs, .profiles, .cloud") || el.parentElement));
+  const rectOf = (el) => el.getBoundingClientRect();
+  const inside = (r, x, y, pad = 2) => r && x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+  let open = null, origin = null;
+  // water: each item's visual position follows its layout position; each box's height follows its content
+  const state = new Map(); let running = false, last = 0;
+  const lay = (el) => { let x = 0, y = 0, n = el; x = el.offsetLeft; y = el.offsetTop; return [x, y]; };
+  function settle(now) {
+    const dt = Math.min(64, now - (last || now - 16)); last = now;
+    const k = xfStill ? 1 : 1 - Math.exp(-dt / 120);
+    let moving = false;
+    for (const g of groups) {
+      for (const el of g.querySelectorAll(".xf")) {
+        const [lx, ly] = lay(el); let s = state.get(el);
+        if (!s) { s = { vx: lx, vy: ly }; state.set(el, s); }
+        s.vx += (lx - s.vx) * k; s.vy += (ly - s.vy) * k;
+        const dx = s.vx - lx, dy = s.vy - ly;
+        if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3) { s.vx = lx; s.vy = ly; el.style.transform = ""; }
+        else { el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`; moving = true; }
+      }
+      const want = g.scrollHeight; let h = state.get(g);
+      if (h == null) h = g.offsetHeight;
+      h += (want - h) * k;
+      if (Math.abs(want - h) < 0.5) { h = want; g.style.height = ""; } else { g.style.height = h + "px"; moving = true; }
+      state.set(g, h);
+    }
+    if (moving || now - openedAt < 800) requestAnimationFrame(settle); else { running = false; last = 0; }
+  }
+  let openedAt = 0;
+  const kick = () => { openedAt = performance.now(); if (!running) { running = true; requestAnimationFrame(settle); } };
+  // seed positions so the first move starts from where things are
+  for (const g of groups) { state.set(g, g.offsetHeight); for (const el of g.querySelectorAll(".xf")) { const [x, y] = lay(el); state.set(el, { vx: x, vy: y }); } }
+  function setOpen(el) {
+    if (open === el) return;
+    if (open) { open.classList.remove("open"); }
+    open = el; origin = el ? rectOf(el) : null;
+    if (el) {
+      const l = el.querySelector(".xf-label");
+      el.style.setProperty("--lw", l.scrollWidth + "px");
+      el.classList.add("open");
+    }
+    kick();
+  }
+  if (xfFine) {
+    addEventListener("pointermove", (e) => {
+      const x = e.clientX, y = e.clientY;
+      if (open && !inside(rectOf(open), x, y) && !inside(origin, x, y)) setOpen(null);
+      const t = e.target.closest?.(".xf");
+      if (t && t !== open && (!open || (!inside(rectOf(open), x, y) && !inside(origin, x, y)))) setOpen(t);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => setOpen(null));
+    addEventListener("scroll", () => { if (open) origin = rectOf(open); }, { passive: true });
+  }
+  for (const el of $$(".xf")) {
+    el.addEventListener("focus", () => setOpen(el));
+    el.addEventListener("blur", () => { if (open === el) setOpen(null); });
+  }
+}
 
 /* ── Overlays: one scrim, the work details and the search sheet ── */
 const scrim = $("#scrim"), detail = $("#detail");

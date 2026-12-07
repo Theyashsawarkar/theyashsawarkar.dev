@@ -1006,3 +1006,49 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .xp.xp:hover > .xp-in,.xp.xp:focus-visible > .xp-in{background:rgb(36,37,43)}
 .totop.xp.xp:hover > .xp-in,.totop.xp.xp:focus-visible > .xp-in{background:#fff}
 .cloud .cl.xp:hover{z-index:30}
+
+/* ── Fluid motion: one easing and one pace for everything that moves ── */
+:root{--fluid:cubic-bezier(.22,1,.36,1);--fluid-t:.7s}
+
+/* growing tiles: icon on the left, the name opens to its right; neighbours are pushed, the row may wrap */
+.xf{display:inline-flex;align-items:center;flex:none;will-change:transform;cursor:pointer;white-space:nowrap}
+.xf-ico{flex:none;display:grid;place-items:center}
+.xf-label{display:block;max-width:0;opacity:0;overflow:hidden;font:500 13.5px/1 var(--sans);color:var(--ink);margin-right:0;
+  transition:max-width var(--fluid-t) var(--fluid),opacity .35s var(--fluid),margin-right var(--fluid-t) var(--fluid)}
+.xf.open .xf-label{max-width:var(--lw,240px);opacity:1;margin-right:18px;transition:max-width var(--fluid-t) var(--fluid),opacity .45s .08s var(--fluid),margin-right var(--fluid-t) var(--fluid)}
+@media (hover:none){.xf-label{display:none}}
+
+/* the stack */
+.techs{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;align-content:flex-start;overflow:visible}
+.tech.xf{position:relative;width:auto;height:62px;padding:0;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid var(--rim);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .45s var(--fluid),border-color .45s var(--fluid)}
+.tech.xf .xf-ico{width:60px;height:60px}
+.tech.xf .xf-ico svg{width:30px;height:30px;display:block}
+.tech.xf.open{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+.tech.xf.mono .xf-ico svg{filter:invert(1) brightness(1.1)}
+@media (max-width:700px){.tech.xf{height:54px;border-radius:17px}.tech.xf .xf-ico{width:52px;height:52px}.tech.xf .xf-ico svg{width:26px;height:26px}}
+
+/* contact profiles */
+.profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.profiles a.xf{width:auto;height:54px;border-radius:999px;padding:0;background:var(--glass);border:1px solid var(--rim);transition:background .45s var(--fluid),border-color .45s var(--fluid)}
+.profiles a.xf .xf-ico{width:52px;height:52px}
+.profiles a.xf i{width:52px;height:52px;margin:0;background:none;border:0;box-shadow:none;transform:none}
+.profiles a.xf.open{background:var(--glass2);border-color:rgba(255,255,255,.18)}
+.profiles a.xf.open i{color:var(--ink)}
+
+/* toolbox cloud */
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;align-content:flex-start}
+.cloud .cl.xf{width:auto;height:58px;border-radius:18px;padding:0;transition:background .45s var(--fluid)}
+.cloud .cl.xf .xf-ico{width:58px;height:58px}
+.cloud .cl.xf.open{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cloud .cl.xf.open img{transform:none}
+@media (max-width:700px){.cloud .cl.xf{height:44px}.cloud .cl.xf .xf-ico{width:44px;height:44px}}
+
+/* edge buttons (social column, back to top): the pill grows to the left, the icon leads, the name sits on its right */
+.xp.left .xp-in{left:auto;right:0;flex-direction:row;justify-content:flex-start}
+.xp.left:hover .xp-in,.xp.left:focus-visible .xp-in{padding-left:0;padding-right:18px}
+.xp-in{transition:background .45s var(--fluid),border-color .45s var(--fluid),box-shadow .45s var(--fluid),gap var(--fluid-t) var(--fluid),padding var(--fluid-t) var(--fluid)}
+.xp-label{transition:max-width var(--fluid-t) var(--fluid),opacity .35s var(--fluid)}
+.xp:hover .xp-label,.xp:focus-visible .xp-label{transition:max-width var(--fluid-t) var(--fluid),opacity .45s .08s var(--fluid)}
+@media (prefers-reduced-motion:reduce){.xf-label,.xp-label,.xp-in{transition:none}}
+.profiles a.xf{flex-direction:row;gap:0}.cloud .cl.xf{aspect-ratio:auto;flex-direction:row}.tech.xf{flex-direction:row}

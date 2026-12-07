@@ -101,8 +101,10 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await page.keyboard.press("ArrowRight"); await page.waitForTimeout(500);
   assert.match(page.url(), /\/work\/agency-workspace\/$/, "→ on the last project stays put");
   if (name === "desktop" && (await page.evaluate(() => innerWidth)) > 1280) {
-    await page.hover('.pager [rel="prev"]'); await page.waitForTimeout(1300);
-    assert.ok(await page.locator('.pager [rel="prev"] .pg-lab').isVisible(), "the neighbouring project's name slides out");
+    const w0 = (await page.locator(".pager").boundingBox()).width;
+    await page.hover('.pager [rel="prev"]'); await page.waitForTimeout(900);
+    assert.ok(await page.isVisible("#tip.on"), "the neighbouring project's name shows above the arrow");
+    assert.ok(Math.abs((await page.locator(".pager").boundingBox()).width - w0) < 1, "the pager keeps its size");
     await shot("pager");
   }
   await page.goto(BASE + "/work/challenge-platform/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);

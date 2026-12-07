@@ -1210,3 +1210,19 @@ body.project .totop{bottom:calc(18px + 56px + 14px + 4 * 52px + 3 * 12px + 16px 
   .pager{left:50%;right:auto;transform:translateX(-50%);bottom:calc(142px + env(safe-area-inset-bottom))}
   body.project .totop{right:16px;bottom:calc(206px + env(safe-area-inset-bottom))}
 }
+
+/* project pages: one row at the bottom, all on the nav's centre line: nav · pager · email sphere */
+body.project .reach{bottom:calc(20px + env(safe-area-inset-bottom))}
+body.project .totop{bottom:calc(20px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
+.pager{right:148px;bottom:calc(18px + env(safe-area-inset-bottom));height:58px;padding:0 6px;align-items:center}
+.pager .pg,.pager .pg-ic{height:44px}
+@media (max-width:1240px) and (min-width:701px){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(18px + 58px + 12px + env(safe-area-inset-bottom))}}
+@media (max-width:700px){body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}}
+.pager{bottom:calc(20.5px + env(safe-area-inset-bottom))}
+/* the pager never changes size (it sits beside the nav): the project name shows in the tooltip above the arrow */
+.pager .pg-lab{display:none}
+.pager .pg:hover,.pager .pg:focus-visible{padding-right:0}
+/* pager position, one source of truth per width (later rules above are overridden here) */
+.pager{left:auto;right:148px;transform:none;bottom:calc(20.5px + env(safe-area-inset-bottom))}
+@media (max-width:1240px) and (min-width:701px){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(18px + 58px + 12px + env(safe-area-inset-bottom))}}
+@media (max-width:700px){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(142px + env(safe-area-inset-bottom))}}

@@ -261,7 +261,7 @@ def pager(p):
     def arrow(q, rel, icon, word):
         if not q:
             return f'<span class="pg off" aria-disabled="true" aria-label="No {word.lower()} project"><span class="pg-ic">{icon}</span></span>'
-        return (f'<a class="pg" rel="{rel}" href="/work/{q["slug"]}/" aria-label="{word} project: {E(name(q))}">'
+        return (f'<a class="pg" rel="{rel}" href="/work/{q["slug"]}/" aria-label="{word} project: {E(name(q))}" data-tip="{word}: {E(name(q))}">'
                 f'<span class="pg-ic">{icon}</span><span class="pg-lab">{E(name(q))}</span></a>')
     dots = "".join(f'<a href="/work/{q["slug"]}/" class="{"on" if q is p else ""}" aria-label="{E(name(q))}"{" aria-current=page" if q is p else ""}></a>' for q in PROJECTS)
     return (f'<nav class="pager glass" aria-label="Projects">{arrow(prv, "prev", PREV_ICON, "Previous")}'

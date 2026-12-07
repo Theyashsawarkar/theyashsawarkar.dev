@@ -12,13 +12,13 @@ VAGDEVI = "https://vagdevi.theyashsawarkar.dev/"
 OUT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>'
 
 BOOKS = [
-    {"title": "AWS,", "em": "Understood.", "art": "art-linux", "status": ("done", "Finished"),
+    {"title": "AWS,", "em": "Understood.", "cover": "aws-understood", "art": "art-linux", "status": ("done", "Finished"),
      "pitch": "A concept-first book about how AWS's pieces fit together: who may do what, where traffic can go, where state lives, "
               "and how one request crosses all of it. A mental model, not a list of buttons.",
      "nums": [("23", "chapters"), ("7", "parts"), ("45", "diagrams")],
      "parts": ["The shape of AWS", "Identity", "Networking", "Compute and data", "How parts talk", "Running it", "All together"],
      "format": "EPUB · diagrams drawn for the phone"},
-    {"title": "Kubernetes,", "em": "Hands-On.", "art": "art-backend", "status": ("wait", "Learning"),
+    {"title": "Kubernetes,", "em": "Hands-On.", "cover": "kubernetes-hands-on", "art": "art-backend", "status": ("wait", "Learning"),
      "pitch": "From a ten-minute local lab to a real app in a cluster: pods, deployments, services, storage, ingress, "
               "health checks, RBAC, and a playbook for when things break.",
      "nums": [("18", "chapters"), ("1", "real app deployed"), ("10", "min to a lab")],
@@ -49,7 +49,7 @@ def book(b):
     nums = "".join(f'<span><b>{E(n)}</b><small>{E(t)}</small></span>' for n, t in b["nums"])
     parts = "".join(f"<li>{E(p)}</li>" for p in b["parts"])
     return f'''<article class="bk glass lit reveal">
-  <div class="bk-art {b["art"]}" aria-hidden="true"><div class="bk-3d"><div class="bk-cover"><small>Yash Sawarkar</small><b>{E(b["title"])}<em>{E(b["em"])}</em></b><i></i></div><div class="bk-pages"></div></div></div>
+  <div class="bk-art {b["art"]}" role="img" aria-label="The cover of {E(b["title"])} {E(b["em"])}"><div class="bk-3d"><img class="bk-cover" src="/assets/books/{b["cover"]}.jpg" alt="" width="900" height="1350" loading="lazy" decoding="async"><div class="bk-pages"></div></div></div>
   <div class="bk-body">
     <span class="cat">{E(b["format"])} · <span class="st st-{st}">{E(label)}</span></span>
     <h2>{E(b["title"])} <em>{E(b["em"])}</em></h2>

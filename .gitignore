@@ -1,3 +1,4 @@
 node_modules/
 *.mp4
 blog-demo/
+scripts/.covers/

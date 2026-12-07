@@ -61,27 +61,10 @@
     <div class="tb-copy">
       <span class="cat">The toolbox</span>
       <h2><span id="tool-count">37</span> tools, <em>one desktop.</em></h2>
-      <p>Every part of Vayu is its own open-source tool: mail, browser, phone, panels, agents. Search them by name, meaning or what they do.</p>
-      <button class="go" id="open-lib" type="button" aria-haspopup="dialog">Browse all tools <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
-      <span class="tb-hint">or press <kbd>/</kbd></span>
+      <p>Every part of Vayu is its own open-source tool: mail, browser, phone, panels, agents. Hover one for its name, click to open its site.</p>
     </div>
-    <div class="cloud" id="cloud" aria-hidden="true"></div>
+    <div class="cloud" id="cloud" role="list" aria-label="Every tool"></div>
   </div>
-</section>
-<section>
-  <div class="sec reveal"><div><h2>Before all that</h2></div><p class="note">Where I learned the web.</p></div>
-  <div class="earlier">
-    <a class="card glass lit reveal" href="https://github.com/Theyashsawarkar/highwayman" target="_blank" rel="noopener"><span class="cat">2026 · Node.js · WebSockets · MCP</span><h3>Highwayman</h3><p>Run Claude Code from anywhere: a web UI that streams a session live, and a runner that executes its tools on another machine.</p></a>
-    <a class="card glass lit reveal" href="https://true-anonymous-feedback.vercel.app" target="_blank" rel="noopener"><span class="cat">2024 · Next.js · MongoDB · OpenAI</span><h3>True Feedback</h3><p>Anonymous feedback through a shareable link, with suggested messages.</p></a>
-    <a class="card glass lit reveal" href="https://videotube-frontend.vercel.app" target="_blank" rel="noopener"><span class="cat">2024 · React · Redux · Express</span><h3>VideoTube</h3><p>YouTube meets Twitter: video hosting with posts, likes and subscriptions.</p></a>
-    <a class="card glass lit reveal" href="https://dsasimplified.vercel.app/" target="_blank" rel="noopener"><span class="cat">2024 · React · Appwrite</span><h3>DSA Simplified</h3><p>Data structures and algorithms, explained in plain language.</p></a>
-  </div>
-
-  <a class="blog glass lit reveal" href="https://blogs.theyashsawarkar.dev/" target="_blank" rel="noopener">
-    <img src="/assets/logos/vanmaya.svg" alt="" width="64" height="64">
-    <div><span class="cat">Writing · Vāṅmaya <span class="deva">वाङ्मय</span></span><h3>Things I built, and what broke.</h3><p>Notes on the Linux desktop, AI agents, backends and the bugs that taught me something.</p></div>
-    <span class="go">Read the blog <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></i></span>
-  </a>
 </section>
 </main>
 
@@ -100,32 +83,6 @@
   <span>Yash Sawarkar · full-stack developer</span>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<div class="library glass" id="library" role="dialog" aria-modal="true" aria-labelledby="lib-h" hidden>
-  <header class="lib-head">
-    <div class="lib-title"><h2 id="lib-h">Every tool</h2><p class="count" id="count" aria-live="polite"></p></div>
-    <div class="sortbtn">
-      <button class="sortb" id="sort-btn" type="button" aria-haspopup="menu" aria-expanded="false"><span>Sort</span> <b id="sort-label">Newest</b>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="menu glass" id="sort-menu" role="menu"></div>
-    </div>
-    <button class="icon-btn lib-x" id="lib-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </header>
-  <label class="search">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <span class="vh">Search tools</span>
-    <input id="q" type="search" placeholder="Search tools" autocomplete="off" spellcheck="false" enterkeyhint="search">
-    <button class="x" id="clear" type="button" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </label>
-  <div class="seg" id="groups" role="radiogroup" aria-label="Filter by kind"><span class="seg-ind" id="seg-ind" aria-hidden="true"></span></div>
-  <div class="lib-body">
-    <ul class="tools" id="grid"></ul>
-    <div class="empty" id="empty">
-      <h3>No tools match <b id="empty-q"></b></h3>
-      <p>Try a word like <button class="sugg" type="button">phone</button>, <button class="sugg" type="button">docker</button> or <button class="sugg" type="button">agent</button>, or <button class="link" id="reset" type="button">clear the search</button>.</p>
-    </div>
-  </div>
-</div>
 <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 </body>
 </html>

@@ -47,10 +47,7 @@ const moveSeg = () => {
   const b = groupsEl.querySelector('[aria-checked="true"]'); if (!segInd || !b) return;
   segInd.style.width = `${b.offsetWidth}px`; segInd.style.transform = `translateX(${b.offsetLeft}px)`;
 };
-// the logo cloud: every tool, drifting gently; clicking it opens the library
-const cloud = $("#cloud");
-if (cloud) cloud.innerHTML = TOOLS.map((t, i) =>
-  `<span class="cl" style="--i:${i};--r:${((i * 37) % 11) - 5}" data-tip="${esc(t.name)}"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="46" height="46"></span>`).join("");
+
 menu.innerHTML = Object.entries(SORTS).map(([k, s]) => `<button type="button" role="menuitemradio" data-s="${k}">${esc(s.label)}</button>`).join("");
 
 function toolCard(t, query, i) {
@@ -104,6 +101,12 @@ render();
 
 }
 
+/* ── Projects: the logo cloud, every tool drifting gently; each one links to its site ── */
+const cloud = $("#cloud");
+if (cloud) cloud.innerHTML = TOOLS.map((t, i) =>
+  `<a class="cl" role="listitem" style="--i:${i}" href="${esc(t.url)}" target="_blank" rel="noopener" data-tip="${esc(t.name)}" aria-label="${esc(t.name)}: ${esc(t.tagline)}"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="46" height="46"></a>`).join("");
+const tc = $("#tool-count"); if (tc) tc.textContent = TOOLS.length;
+
 /* ── Overlays: one scrim, the work details and the search sheet ── */
 const scrim = $("#scrim"), detail = $("#detail");
 let lastFocus = null, openEl = null;
@@ -139,7 +142,6 @@ function openLib() {
   setTimeout(() => qq.focus({ preventScroll: true }), 80);
 }
 $("#open-lib")?.addEventListener("click", openLib);
-$("#cloud")?.addEventListener("click", openLib);
 $("#lib-x")?.addEventListener("click", () => close());
 for (const b of $$(".sugg")) b.addEventListener("click", () => { const qq = $("#q"); qq.value = b.textContent; qq.dispatchEvent(new Event("input")); qq.focus(); });
 if ($("#library") && /^#(tools|all)$/.test(location.hash)) addEventListener("load", openLib, { once: true });

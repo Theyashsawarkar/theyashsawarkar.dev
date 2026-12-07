@@ -32,42 +32,15 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   assert.equal(await on(), "4");
   await shot("what-4");
 
-  // projects: tools search is case-insensitive, words any order; empty state names it; filter + sort combine
+  // projects: every tool is in the cloud, as a link with its name
   await page.goto(BASE + "/projects/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
-  assert.ok(await page.isHidden("#library"), "the full list waits behind a button");
   await shot("projects-top");
-  await page.locator("#open-lib").scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  await page.locator("#cloud").scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
+  const logos = await page.locator("#cloud a.cl").count();
+  assert.ok(logos >= 30, `logos in the cloud: ${logos}`);
+  assert.match(await page.getAttribute("#cloud a.cl >> nth=0", "href"), /^https:\/\/\w+\.theyashsawarkar\.dev\/$/);
+  assert.ok(await page.getAttribute("#cloud a.cl >> nth=0", "data-tip"));
   await shot("toolbox");
-  await page.click("#open-lib"); await page.waitForTimeout(900);
-  assert.ok(await page.isVisible("#library"));
-  assert.equal(await page.evaluate(() => document.activeElement.id), "q", "search is focused");
-  await shot("library");
-  const count = () => page.locator("#grid li").count();
-  const total = await count();
-  assert.ok(total >= 30, `tools listed: ${total}`);
-  await page.fill("#q", "TERMINAL mail");
-  assert.ok((await count()) >= 1 && (await count()) < total);
-  await page.fill("#q", "zzqx nothing");
-  assert.equal(await count(), 0);
-  assert.ok(await page.isVisible("#empty"));
-  assert.match(await page.textContent("#empty-q"), /zzqx nothing/);
-  await page.click("#clear");
-  assert.equal(await count(), total);
-  await page.click('#groups [data-g="agents"]');
-  const agents = await count();
-  assert.ok(agents > 0 && agents < total);
-  await page.click("#sort-btn"); await page.click('#sort-menu [data-s="az"]');
-  const names = await page.locator("#grid .nm b").allTextContents();
-  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
-  await page.click('#groups [data-g="all"]');
-  await page.fill("#q", "phone"); await page.waitForTimeout(900);
-  await shot("library-search");
-  await page.fill("#q", "");
-  await page.keyboard.press("Escape"); await page.waitForTimeout(700);
-  assert.ok(await page.isHidden("#library"), "Escape closes the library");
-  await page.keyboard.press("/"); await page.waitForTimeout(800);
-  assert.ok(await page.isVisible("#library"), "/ opens the library");
-  await page.keyboard.press("Escape"); await page.waitForTimeout(600);
 
   // work: a card opens its details, Escape closes them
   await page.goto(BASE + "/work/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);

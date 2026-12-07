@@ -28,7 +28,9 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await shot("what");
   await page.keyboard.press("ArrowRight"); await page.waitForTimeout(1600);
   assert.equal(await on(), "1");
-  await page.click('#dots button[data-i="4"]'); await page.waitForTimeout(2400);
+  assert.equal(await page.locator("#dots, .arc-nav").count(), 0, "no arrows or dots: motion only");
+  for (let k = 0; k < 3; k++) { await page.keyboard.press("ArrowRight"); await page.waitForTimeout(700); }
+  await page.waitForTimeout(1200);
   assert.equal(await on(), "4");
   await shot("what-4");
 

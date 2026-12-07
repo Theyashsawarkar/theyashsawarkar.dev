@@ -1106,3 +1106,35 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .stackgrid .sg{min-width:0}
 @media (max-width:980px){.stackgrid{grid-template-columns:repeat(2,1fr)}.stackgrid .sg{grid-column:auto!important}}
 @media (max-width:700px){.stackgrid{grid-template-columns:1fr}}
+
+/* ── What I do: a straight row of wide glass panels, moved by motion alone ── */
+.track{--cw:min(620px,86vw);--gap:36px;padding:40px calc(50vw - var(--cw)/2) 60px;align-items:center}
+.slot{transform-origin:50% 50%;will-change:transform,opacity,filter;transition:none}
+.craft{height:min(500px,60svh);padding:34px 36px 30px;border-radius:40px;gap:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),rgba(28,29,34,.6);
+  backdrop-filter:blur(40px) saturate(160%);-webkit-backdrop-filter:blur(40px) saturate(160%);
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 90px -30px rgba(0,0,0,.95),0 12px 30px -12px rgba(0,0,0,.8)}
+.slot.on .craft{border-color:rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),rgba(36,37,43,.66)}
+.craft .c-top{margin-bottom:4px}
+.craft .ic{width:54px;height:54px;border-radius:18px}
+.craft .ic svg{width:24px;height:24px}
+.craft .no{font:500 12px var(--mono);color:var(--ink3);letter-spacing:.04em}
+.craft h2{font:400 clamp(38px,3.6vw,50px)/1 var(--serif);letter-spacing:-.02em;margin:10px 0 0}
+.craft > p{font-size:16px!important;line-height:1.6!important;color:var(--ink2);max-width:46ch}
+.craft .proof{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--rim)}
+.craft .proof li{padding:11px 0;border-bottom:1px solid var(--rim);font-size:14px;color:var(--ink2);display:flex;gap:12px}
+.craft .proof li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);flex:none;margin-top:8px}
+.craft .chips{margin-top:auto;padding-top:14px;gap:7px}
+.craft .chip{height:36px;padding:0 13px 0 9px;font-size:13px;gap:8px;background:rgba(255,255,255,.05)}
+.craft .chip .ci,.craft .chip .ci svg{width:18px;height:18px}
+.craft .chip.word{padding:0 13px}
+.craft .chip em{font:500 10.5px var(--mono);font-style:normal;color:var(--yellow);padding:2px 7px;border-radius:999px;background:rgba(243,212,127,.1)}
+.craft .chip.mono .ci svg{filter:invert(1) brightness(1.1)}
+.arc{margin-top:2vh}
+.w-head{margin-top:-4vh}
+@media (max-width:700px){.track{--cw:88vw;--gap:16px}.craft{padding:24px 22px 22px;border-radius:30px;height:auto}.craft > p{display:block!important}}
+.craft .chips{border-top:0;list-style:none}
+.craft .chips li::before{content:none;display:none}
+.craft .chips .chip{display:inline-flex;align-items:center;padding:0 13px 0 9px;border:1px solid var(--rim);border-radius:999px;color:var(--ink);line-height:1}
+.craft .chips .chip.word{padding:0 13px}
+@media (max-width:700px){.craft .proof{display:none}.craft h2{font-size:32px}.craft > p{font-size:14.5px!important}.craft .chip{height:32px;font-size:12.5px}.craft .chips{padding-top:6px}}

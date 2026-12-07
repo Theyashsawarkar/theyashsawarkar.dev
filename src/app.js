@@ -361,9 +361,11 @@ if (arc) {
       const d = (el.offsetLeft + el.offsetWidth / 2 - mid) / st;
       if (Math.abs(d) < Math.abs(bestD)) { bestD = d; best = i; }
       if (still) return;
-      const th = Math.max(-60, Math.min(60, d * 11)) * Math.PI / 180;
-      el.style.transform = `translate3d(0, ${(R * (1 - Math.cos(th))).toFixed(2)}px, 0) rotate(${th.toFixed(4)}rad) scale(${(1 - Math.min(Math.abs(d), 3) * 0.05).toFixed(4)})`;
-      el.style.opacity = (Math.max(0.12, 1 - Math.abs(d) * 0.3)).toFixed(3);
+      // a straight row with depth: the centred card is full size; the others recede, dim and soften
+      const ad = Math.min(Math.abs(d), 2.5);
+      el.style.transform = `translate3d(0, 0, 0) scale(${(1 - ad * 0.075).toFixed(4)})`;
+      el.style.opacity = (Math.max(0.18, 1 - ad * 0.32)).toFixed(3);
+      el.style.filter = ad > 0.15 ? `blur(${Math.min(3, (ad - 0.15) * 2).toFixed(2)}px)` : "";
     });
     if (best !== cur) {
       cur = best;
@@ -419,8 +421,8 @@ if (arc) {
   }
   arc.addEventListener("click", (e) => { const s = e.target.closest(".slot"); if (s) go(+s.dataset.i); });
   dots.forEach((b) => b.addEventListener("click", () => go(+b.dataset.i)));
-  $("#prev").addEventListener("click", () => go(cur - 1));
-  $("#next").addEventListener("click", () => go(cur + 1));
+  $("#prev")?.addEventListener("click", () => go(cur - 1));
+  $("#next")?.addEventListener("click", () => go(cur + 1));
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); }
     if (e.key === "Home") go(0);

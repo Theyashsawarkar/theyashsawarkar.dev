@@ -18,9 +18,10 @@ function hl(text, query) {
 
 /* ── Picks: five tools as a bento, two wide then three ── */
 const PICKS = ["ekatva", "sutradhar", "narada", "sarathi", "vishvakarma"];
-$("#picks").innerHTML = PICKS.map(byName).filter(Boolean).map((t, i) => `
+const picksEl = $("#picks");
+if (picksEl) picksEl.innerHTML = PICKS.map(byName).filter(Boolean).map((t, i) => `
   <a class="card glass lit reveal" href="${esc(t.url)}" target="_blank" rel="noopener">
-    <div class="cover art-t${i % 5}"><img class="logo" src="assets/logos/${esc(t.name)}.svg" alt="" width="96" height="96" ><span class="tooltag">${esc(t.kind)}</span></div>
+    <div class="cover art-t${i % 5}"><img class="logo" src="/assets/logos/${esc(t.name)}.svg" alt="" width="96" height="96" ><span class="tooltag">${esc(t.kind)}</span></div>
     <div class="body">
       <span class="cat">${esc(t.meaning)}</span>
       <h3>${esc(t.name)} <span class="deva">${esc(t.sanskrit)}</span></h3>
@@ -29,11 +30,13 @@ $("#picks").innerHTML = PICKS.map(byName).filter(Boolean).map((t, i) => `
     </div>
   </a>`).join("");
 
+const q = $("#q"), clear = $("#clear");
+if (q) {
 /* ── Tools: search + filter + sort, all client-side (the whole list is here) ── */
 const state = { query: "", group: "all", sort: "newest" };
 try { const s = JSON.parse(sessionStorage.getItem("finder") || "{}"); if (SORTS[s.sort]) state.sort = s.sort; if (s.group === "all" || GROUPS[s.group]) state.group = s.group; } catch {}
 
-const q = $("#q"), clear = $("#clear"), groupsEl = $("#groups"), menu = $("#sort-menu"), sortBtn = $("#sort-btn");
+const groupsEl = $("#groups"), menu = $("#sort-menu"), sortBtn = $("#sort-btn");
 $("#tool-count").textContent = TOOLS.length;
 const groupKeys = ["all", ...Object.keys(GROUPS).filter((g) => TOOLS.some((t) => groupOf(t.name) === g))];
 const countIn = (g) => (g === "all" ? TOOLS.length : TOOLS.filter((t) => groupOf(t.name) === g).length);
@@ -43,7 +46,7 @@ menu.innerHTML = Object.entries(SORTS).map(([k, s]) => `<button type="button" ro
 
 function toolCard(t, query) {
   return `<li><a class="tool glass lit" href="${esc(t.url)}" target="_blank" rel="noopener">
-    <div class="top"><img src="assets/logos/${esc(t.name)}.svg" alt="" width="44" height="44" >
+    <div class="top"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="44" height="44" >
       <div class="nm"><b>${hl(t.name, query)}</b><small><span class="dv">${esc(t.sanskrit)}</span> · ${hl(t.meaning, query)}</small></div>${ARROW}</div>
     <p>${hl(t.tagline, query)}</p>
     <div class="meta"><span>${esc(GROUPS[groupOf(t.name)].label)}</span><span class="dot"></span><span>${hl(t.lang, query)}</span></div>
@@ -87,8 +90,10 @@ menu.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => { if (!e.target.closest(".sortbtn")) setMenu(false); });
 render();
 
+}
+
 /* ── Overlays: one scrim, the work details and the search sheet ── */
-const scrim = $("#scrim"), detail = $("#detail"), sheet = $("#sheet");
+const scrim = $("#scrim"), detail = $("#detail");
 let lastFocus = null, openEl = null;
 function open(el) {
   if (openEl) close(true);
@@ -103,8 +108,8 @@ function close(quick) {
   quick ? done() : setTimeout(done, 450);
   if (!quick) lastFocus?.focus?.({ preventScroll: true });
 }
-scrim.addEventListener("click", () => close());
-$("#detail-x").addEventListener("click", () => close());
+scrim?.addEventListener("click", () => close());
+$("#detail-x")?.addEventListener("click", () => close());
 // keep Tab inside the open overlay
 document.addEventListener("keydown", (e) => {
   if (!openEl || e.key !== "Tab") return;
@@ -127,70 +132,17 @@ for (const el of $$("[data-work]")) {
   el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openWork(el.dataset.work); } });
 }
 
-/* search everything: work, tools, older projects, the blog */
-const ENTRIES = [
-  ...$$("template[id^=w-]").map((t) => ({
-    kind: "Work", title: $("h2", t.content).textContent, sub: $(".cat", t.content).textContent,
-    text: t.content.textContent, go: () => openWork(t.id.slice(2)), icon: "briefcase",
-  })),
-  ...TOOLS.map((t) => ({ kind: "Tool", title: t.name, sub: `${t.sanskrit} · ${t.tagline}`, text: [t.name, t.sanskrit, t.meaning, t.kind, t.tagline, t.lang].join(" "), href: t.url, img: `assets/logos/${t.name}.svg` })),
-  { kind: "Project", title: "Vayu", sub: "The whole desktop, one command", text: "vayu वायु arch linux desktop sway open source", href: "https://vayu.theyashsawarkar.dev/", img: "assets/mark.svg" },
-  ...$$(".earlier .card").map((a) => ({ kind: "Project", title: $("h3", a).textContent, sub: $(".cat", a).textContent, text: a.textContent, href: a.href, icon: "code" })),
-  { kind: "Blog", title: "Vāṅmaya", sub: "Things I built, and what broke.", text: "vanmaya vāṅmaya blog writing posts", href: "https://blogs.theyashsawarkar.dev/", img: "assets/logos/vanmaya.svg" },
-];
-const ICONS = {
-  briefcase: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
-  code: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>`,
-};
-const sq = $("#sq"), results = $("#results");
-let hits = [], sel = 0;
-function search() {
-  const words = fold(sq.value).split(/\s+/).filter(Boolean);
-  hits = words.length ? ENTRIES.filter((e) => { const h = fold(e.title + " " + e.sub + " " + e.text); return words.every((w) => h.includes(w)); }) : ENTRIES.filter((e) => e.kind !== "Tool").concat(PICKS.map((n) => ENTRIES.find((e) => e.title === n)));
-  sel = 0;
-  $("#sq-x").style.visibility = sq.value ? "visible" : "hidden";
-  results.innerHTML = hits.length ? hits.slice(0, 40).map((e, i) => `
-    <div class="res${i === sel ? " on" : ""}" role="option" data-i="${i}" aria-selected="${i === sel}">
-      ${e.img ? `<img src="${esc(e.img)}" alt="" width="44" height="44">` : `<span class="sw">${ICONS[e.icon] || ""}</span>`}
-      <div><b>${hl(e.title, sq.value)}</b><small>${hl(e.sub, sq.value)}</small></div><span class="kind">${e.kind}</span>
-    </div>`).join("")
-    : `<p class="none">Nothing matches “${esc(sq.value.trim())}”. Try a tool's name, a stack (Redis, Go) or what it does.</p>`;
-}
-function move(d) {
-  if (!hits.length) return;
-  const items = $$(".res", results);
-  sel = (sel + d + items.length) % items.length;
-  items.forEach((r, i) => { r.classList.toggle("on", i === sel); r.setAttribute("aria-selected", String(i === sel)); });
-  items[sel].scrollIntoView({ block: "nearest" });
-}
-function choose(i) {
-  const e = hits[i]; if (!e) return;
-  close(true);
-  if (e.go) e.go(); else window.open(e.href, "_blank", "noopener");
-}
-function openSearch() { open(sheet); sq.value = ""; search(); setTimeout(() => sq.focus(), 30); }
-$("#open-search").addEventListener("click", openSearch);
-sq.addEventListener("input", search);
-$("#sq-x").addEventListener("click", () => { sq.value = ""; search(); sq.focus(); });
-sq.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
-  if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
-  if (e.key === "Enter") { e.preventDefault(); choose(sel); }
-});
-results.addEventListener("click", (e) => { const r = e.target.closest(".res"); if (r) choose(+r.dataset.i); });
-
 document.addEventListener("keydown", (e) => {
-  const typing = /input|textarea|select/i.test(document.activeElement?.tagName);
   if (e.key === "Escape") {
     if (openEl) { e.preventDefault(); close(); return; }
-    if (document.activeElement === q) { if (q.value) clear.click(); else q.blur(); }
+    if (q && document.activeElement === q) { if (q.value) clear.click(); else q.blur(); }
   }
-  if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing && !openEl)) { e.preventDefault(); openSearch(); }
+  if (e.key === "/" && q && !/input|textarea|select/i.test(document.activeElement?.tagName)) { e.preventDefault(); q.focus(); }
 });
 
 /* ── Copy email ── */
 const copy = $("#copy"), toast = $("#toast");
-copy.addEventListener("click", async () => {
+copy?.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(copy.dataset.copy); } catch { return; }
   copy.classList.add("done"); copy.querySelector("span").textContent = "Copied";
   toast.textContent = "Email copied"; toast.classList.add("on");
@@ -212,45 +164,84 @@ document.addEventListener("pointermove", (e) => {
   el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`);
 }, { passive: true });
 
-/* ── Where you are: the near-white pill slides to the section in view ── */
-const nav = $("nav.top"), ind = $("#ind"), tabs = $$("[data-spy]");
-function pill(a) {
-  tabs.forEach((t) => t.classList.toggle("on", t === a));
-  if (!a) { ind.style.opacity = "0"; return; }
-  ind.style.opacity = "1"; ind.style.width = `${a.offsetWidth}px`; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ── Home: the name leans toward the pointer, a little ── */
+const name = $("#name");
+if (name && !still && matchMedia("(pointer: fine)").matches) {
+  document.body.style.perspective = "1400px";
+  addEventListener("pointermove", (e) => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    name.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 6}deg) translateZ(0)`;
+  }, { passive: true });
 }
-const sections = tabs.map((a) => $(a.hash)).filter(Boolean);
-function spy() {
-  const y = innerHeight * 0.4;
-  let cur = null;
-  for (const s of sections) if (s.getBoundingClientRect().top <= y) cur = s;
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = sections.at(-1);
-  pill(cur ? tabs.find((a) => a.hash === "#" + cur.id) : null);
-}
-let lastY = scrollY, ticking = false;
-addEventListener("scroll", () => {
-  if (ticking) return; ticking = true;
-  requestAnimationFrame(() => {
-    const y = scrollY;
-    nav.classList.toggle("hide", y > lastY + 4 && y > 400 && !openEl);
-    if (y < lastY - 4) nav.classList.remove("hide");
-    lastY = y; spy(); ticking = false;
+
+/* ── What I do: cards on an arc, scrolled sideways ── */
+const arc = $("#arc");
+if (arc) {
+  const slots = $$(".slot", arc), dots = $$("#dots button");
+  let cur = -1;
+  const R = 1800; // radius of the arc, px
+  function layout() {
+    const mid = arc.scrollLeft + arc.clientWidth / 2;
+    const step = slots[1] ? slots[1].offsetLeft - slots[0].offsetLeft : 1;
+    let best = 0, bestD = 1e9;
+    slots.forEach((el, i) => {
+      const d = (el.offsetLeft + el.offsetWidth / 2 - mid) / step; // cards away from centre
+      if (Math.abs(d) < Math.abs(bestD)) { bestD = d; best = i; }
+      if (still) return;
+      const th = Math.max(-60, Math.min(60, d * 11)) * Math.PI / 180;
+      const x = 0, y = R * (1 - Math.cos(th));
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${th}rad) scale(${1 - Math.min(Math.abs(d), 3) * 0.05})`;
+      el.style.opacity = String(Math.max(0.15, 1 - Math.abs(d) * 0.28));
+    });
+    if (best !== cur) {
+      cur = best;
+      slots.forEach((el, i) => { el.classList.toggle("on", i === cur); el.firstElementChild.setAttribute("aria-current", String(i === cur)); });
+      dots.forEach((b, i) => { b.classList.toggle("on", i === cur); b.setAttribute("aria-current", String(i === cur)); });
+    }
+  }
+  const go = (i) => {
+    i = Math.max(0, Math.min(slots.length - 1, i));
+    const el = slots[i];
+    arc.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - arc.clientWidth / 2, behavior: still ? "auto" : "smooth" });
+  };
+  let raf = 0;
+  arc.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; layout(); }); }, { passive: true });
+  addEventListener("resize", () => { layout(); go(cur); });
+  // a vertical wheel turns the arc
+  arc.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    arc.scrollBy({ left: e.deltaY * (e.deltaMode === 1 ? 40 : 1), behavior: "auto" });
+  }, { passive: false });
+  // drag with the mouse (touch scrolls natively)
+  let drag = null;
+  arc.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: arc.scrollLeft, moved: false };
   });
-}, { passive: true });
-addEventListener("resize", spy);
-nav.addEventListener("focusin", () => nav.classList.remove("hide"));
-document.fonts?.ready.then(spy); spy();
-
-requestAnimationFrame(() => document.documentElement.classList.add("ready"));
-
-/* ── The tagline's last words take turns ── */
-const rot = [...document.querySelectorAll("#rot b")];
-if (rot.length) {
-  let k = 0; rot[0].classList.add("on");
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
-    if (document.hidden) return;
-    const a = rot[k], b = rot[(k = (k + 1) % rot.length)];
-    a.classList.replace("on", "out"); b.classList.remove("out"); b.classList.add("on");
-    setTimeout(() => a.classList.remove("out"), 900);
-  }, 2600);
+  addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; arc.classList.add("drag"); }
+    if (drag.moved) arc.scrollLeft = drag.left - dx;
+  });
+  addEventListener("pointerup", () => {
+    if (!drag) return;
+    const moved = drag.moved; drag = null;
+    if (moved) { arc.classList.remove("drag"); layout(); go(cur); arc.addEventListener("click", (e) => e.stopPropagation(), { capture: true, once: true }); }
+  });
+  arc.addEventListener("click", (e) => { const s = e.target.closest(".slot"); if (s) go(+s.dataset.i); });
+  dots.forEach((b) => b.addEventListener("click", () => go(+b.dataset.i)));
+  $("#prev").addEventListener("click", () => go(cur - 1));
+  $("#next").addEventListener("click", () => go(cur + 1));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(slots.length - 1);
+  });
+  layout();
 }

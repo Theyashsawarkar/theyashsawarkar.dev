@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Yash Sawarkar</title>
+<meta name="description" content="Open-source work by Yash Sawarkar: Vayu, a whole Linux desktop of 37 tools, and earlier web projects.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Projects · Yash Sawarkar">
+<meta property="og:description" content="Open-source work by Yash Sawarkar: Vayu, a whole Linux desktop of 37 tools, and earlier web projects.">
+<meta property="og:url" content="https://portfolio.theyashsawarkar.dev/projects/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/src/app.js"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="top glass" aria-label="Pages">
+  <a class="brand" href="/" aria-label="Yash Sawarkar, home"><img src="/assets/mark.svg" alt="" width="30" height="30"></a>
+  <div class="tabs"><a href="/"><span>Home</span></a><a href="/what-i-do/"><span>What I do</span></a><a href="/work/"><span>Work</span></a><a href="/projects/" class="on" aria-current="page"><span class=ind></span><span>Projects</span></a><a href="/contact/"><span>Contact</span></a></div>
+</nav>
+
+<main id="main" class="wrap">
+<section id="projects" class="page">
+  <header class="p-head"><h1 class="big">Things I <em>made.</em></h1><p class="lede">Open source, each with its own site. Most of it is Vayu, the desktop I work in every day.</p></header>
+
+  <a class="featured vayu glass lit reveal" href="https://vayu.theyashsawarkar.dev/" target="_blank" rel="noopener">
+    <div class="cover art-vayu">
+      <div class="scene" aria-hidden="true">
+        <div class="glass qs">
+          <div class="qt on" style="--c:var(--blue)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/></svg></span><b>Wi-Fi</b></div>
+          <div class="qt on" style="--c:var(--teal)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><b>Bluetooth</b></div>
+          <div class="qt" style="--c:var(--yellow)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span><b>Focus</b></div>
+          <div class="qt on" style="--c:var(--green)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="3"/><path d="M22 11v2"/></svg></span><b>82%</b></div>
+        </div>
+        <div class="glass term"><span class="d">$</span> kosha install narada<br><span class="ok">✓</span> narada <span class="d">v0.12</span><br><span class="d">$</span> <i class="caret"></i></div>
+        <div class="glass ping"><img src="/assets/logos/ekatva.svg" alt="" width="30" height="30"><div><b>ekatva</b><small>Phone connected</small></div></div>
+      </div>
+      <span class="tooltag">Arch Linux · sway · one command</span>
+    </div>
+    <div class="body">
+      <span class="cat">Open source · since Jun 2026</span>
+      <h2>Vayu <span class="deva">वायु</span></h2>
+      <p>A keyboard-driven Arch Linux desktop I use every day and can rebuild with one command. Every part is its own tool, named from Sanskrit for what it does, with its own repo, site, logo and release.</p>
+      <ul class="pillars">
+        <li><b>For AI agents</b><span>Agents read my mail, drive my browser and ask before root.</span></li>
+        <li><b>One look</b><span>One theme engine recolours everything, live.</span></li>
+        <li><b>Phone and laptop as one</b><span>Calls, SMS and files both ways, encrypted.</span></li>
+      </ul>
+      <div class="read"><span class="meta">37 tools</span><span class="go">Visit Vayu <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></i></span></div>
+    </div>
+  </a>
+
+  <div class="grid" id="picks"></div>
+</section>
+<section id="tools">
+  <div class="sec reveal">
+    <div><h2>Every tool<sup id="tool-count">37</sup></h2></div>
+    <div class="sortbtn">
+      <button class="glass" id="sort-btn" type="button" aria-haspopup="menu" aria-expanded="false">Sort <b id="sort-label">Newest</b>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu glass" id="sort-menu" role="menu"></div>
+    </div>
+  </div>
+  <div class="finder reveal">
+    <label class="field glass">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="vh">Search tools</span>
+      <input id="q" type="search" placeholder="Search by name, meaning or what it does" autocomplete="off" spellcheck="false">
+      <button class="x" id="clear" type="button" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <kbd>/</kbd>
+    </label>
+    <div class="chips" id="groups" role="radiogroup" aria-label="Filter by kind"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="tools" id="grid"></ul>
+  <div class="empty glass" id="empty">
+    <h2>Nothing here</h2>
+    <p>No tools match <b id="empty-q"></b>. <button class="link" id="reset" type="button">Clear search and filter</button></p>
+  </div>
+</section>
+<section>
+  <div class="sec reveal"><div><h2>Before all that</h2></div><p class="note">Where I learned the web.</p></div>
+  <div class="earlier">
+    <a class="card glass lit reveal" href="https://github.com/Theyashsawarkar/highwayman" target="_blank" rel="noopener"><span class="cat">2026 · Node.js · WebSockets · MCP</span><h3>Highwayman</h3><p>Run Claude Code from anywhere: a web UI that streams a session live, and a runner that executes its tools on another machine.</p></a>
+    <a class="card glass lit reveal" href="https://true-anonymous-feedback.vercel.app" target="_blank" rel="noopener"><span class="cat">2024 · Next.js · MongoDB · OpenAI</span><h3>True Feedback</h3><p>Anonymous feedback through a shareable link, with suggested messages.</p></a>
+    <a class="card glass lit reveal" href="https://videotube-frontend.vercel.app" target="_blank" rel="noopener"><span class="cat">2024 · React · Redux · Express</span><h3>VideoTube</h3><p>YouTube meets Twitter: video hosting with posts, likes and subscriptions.</p></a>
+    <a class="card glass lit reveal" href="https://dsasimplified.vercel.app/" target="_blank" rel="noopener"><span class="cat">2024 · React · Appwrite</span><h3>DSA Simplified</h3><p>Data structures and algorithms, explained in plain language.</p></a>
+  </div>
+
+  <a class="blog glass lit reveal" href="https://blogs.theyashsawarkar.dev/" target="_blank" rel="noopener">
+    <img src="/assets/logos/vanmaya.svg" alt="" width="64" height="64">
+    <div><span class="cat">Writing · Vāṅmaya <span class="deva">वाङ्मय</span></span><h3>Things I built, and what broke.</h3><p>Notes on the Linux desktop, AI agents, backends and the bugs that taught me something.</p></div>
+    <span class="go">Read the blog <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></i></span>
+  </a>
+</section>
+</main>
+
+<footer class="foot">
+  <span>Yash Sawarkar · full-stack developer</span>
+  <div class="soc"><a class="icon-btn" href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="icon-btn" href="https://www.linkedin.com/in/theyashsawarkar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a><a class="icon-btn" href="https://x.com/theyashsawarkar" target="_blank" rel="noopener" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a class="icon-btn" href="mailto:yashsawarkar01@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></a></div>
+</footer>
+
+</body>
+</html>

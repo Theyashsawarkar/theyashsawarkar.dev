@@ -7,401 +7,43 @@
 <meta name="description" content="Yash Sawarkar, full-stack developer: web, mobile (React Native, Flutter), DevOps on AWS and generative AI, shipped end to end.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Yash Sawarkar · Full-stack developer">
-<meta property="og:description" content="Web, mobile, cloud and AI, from the first commit to production.">
+<meta property="og:description" content="Yash Sawarkar, full-stack developer: web, mobile (React Native, Flutter), DevOps on AWS and generative AI, shipped end to end.">
 <meta property="og:url" content="https://portfolio.theyashsawarkar.dev/">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="src/styles.css">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="module" src="src/app.js"></script>
+<script type="module" src="/src/app.js"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="grain" aria-hidden="true"></div>
 
-<nav class="top glass" aria-label="Sections">
-  <a class="brand" href="#top" aria-label="Yash Sawarkar, back to top"><img src="assets/mark.svg" alt="" width="30" height="30"><span>Yash Sawarkar</span></a>
-  <div class="tabs" id="tabs">
-    <span class="ind" id="ind" aria-hidden="true"></span>
-    <a href="#expertise" data-spy><span>Expertise</span></a>
-    <a href="#work" data-spy><span>Work</span></a>
-    <a href="#projects" data-spy><span>Projects</span></a>
-    <a href="#about" data-spy><span>About</span></a>
-    <a href="#contact" data-spy><span>Contact</span></a>
-  </div>
-  <span class="sep" aria-hidden="true"></span>
-  <button class="icon-btn" id="open-search" type="button" aria-label="Search everything (/ or Ctrl+K)" title="Search  /">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  </button>
+<nav class="top glass" aria-label="Pages">
+  <a class="brand" href="/" aria-label="Yash Sawarkar, home"><img src="/assets/mark.svg" alt="" width="30" height="30"></a>
+  <div class="tabs"><a href="/" class="on" aria-current="page"><span class=ind></span><span>Home</span></a><a href="/what-i-do/"><span>What I do</span></a><a href="/work/"><span>Work</span></a><a href="/projects/"><span>Projects</span></a><a href="/contact/"><span>Contact</span></a></div>
 </nav>
 
 <main id="main" class="wrap">
-
-<!-- ───────────── Hero ───────────── -->
-<section class="hero" id="top">
-  <div class="hero-main">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Full-stack developer · Nimap Infotech</p>
-      <h1 class="name"><span class="line"><span>Yash</span></span><span class="line"><span><em>Sawarkar</em></span></span></h1>
-    <aside class="idcard glass lit" aria-label="At a glance">
-      <div class="id-head">
-        <span class="mono" aria-hidden="true">YS</span>
-        <div><b>Yash Sawarkar</b><small>Full-stack developer</small></div>
-      </div>
-      <ul class="id-list">
-        <li style="--c:var(--blue)"><span>Full-stack web</span><small>TypeScript · Node · React</small></li>
-        <li style="--c:var(--teal)"><span>Mobile</span><small>React Native · Flutter</small></li>
-        <li style="--c:var(--green)"><span>DevOps</span><small>Docker · AWS · CI/CD</small></li>
-        <li style="--c:var(--peach)"><span>Generative AI</span><small>Gemini · RAG · MCP</small></li>
-      </ul>
-      <div class="id-foot">
-        <a class="icon-btn" href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/theyashsawarkar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a>
-        <a class="icon-btn" href="https://x.com/theyashsawarkar" target="_blank" rel="noopener" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
-        <a class="icon-btn" href="mailto:yashsawarkar01@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></a>
-        <a class="id-now" href="#work-aura"><span class="pulse" aria-hidden="true"></span>Now building an AI video studio</a>
-      </div>
-    </aside>
-  </div>
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="tagline"><span class="vh">I build the whole product: web apps, mobile apps, cloud infrastructure and AI features.</span><span aria-hidden="true">I build the whole product: <span class="rot" id="rot"><b>web apps</b><b>mobile apps</b><b>cloud infrastructure</b><b>AI features</b></span></span></p>
-      <p class="intro">TypeScript APIs and React panels, React Native and Flutter apps, AWS that deploys and rolls back on its own, and generative AI that people pay for. Two years, 1,390+ commits of client work, and 37 open-source tools after hours.</p>
-      <div class="cta">
-        <a class="go" href="#work">See my work <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        <a class="pill glass" href="#contact">Get in touch</a>
-      </div>
-    </div>
-  <dl class="facts">
-    <div><dt>years at Nimap</dt><dd>2</dd></div>
-    <div><dt>client commits</dt><dd>1,390+</dd></div>
-    <div><dt>apps on phones</dt><dd>4</dd></div>
-    <div><dt>open-source tools</dt><dd>37</dd></div>
-  </dl>
-
-  </div>
-
-</section>
-
-
-<!-- ───────────── Expertise ───────────── -->
-<section id="expertise">
-  <div class="sec reveal"><div><span class="idx">01 · Expertise</span><h2>What I do</h2></div><p class="note">Four fields, one person, every claim linked to shipped work.</p></div>
-  <div class="skillgrid">
-    <article class="area glass lit reveal" style="--c:var(--blue)">
-      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3M8 9l-2 2 2 2M16 9l2 2-2 2"/></svg></span>
-      <h3>Full-stack web</h3>
-      <p>APIs, databases and the panels on top: designed, tested and secured end to end.</p>
-      <ul>
-        <li><a href="#work-aura">A challenge platform: Express API and a React admin with a brand portal, 813 commits</a></li>
-        <li><a href="#work">A campaign workspace: a tRPC monorepo on PostgreSQL, security-reviewed slice by slice</a></li>
-        <li><a href="#work">Payments with PayU and Razorpay, leaderboards, search and sort on the server</a></li>
-      </ul>
-      <p class="stack"><span>TypeScript</span><span>Node.js</span><span>Express</span><span>tRPC</span><span>React</span><span>Next.js</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span></p>
-    </article>
-    <article class="area glass lit reveal" style="--c:var(--teal)">
-      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3.5"/><path d="M10.5 18.5h3"/></svg></span>
-      <h3>Mobile: React Native and Flutter</h3>
-      <p>Phone apps that feel native, work offline and get through store review.</p>
-      <ul>
-        <li><a href="https://ekatva.theyashsawarkar.dev/" target="_blank" rel="noopener">ekatva: phone and laptop as one, end-to-end encrypted (React Native)</a></li>
-        <li><a href="https://vagdevi.theyashsawarkar.dev/" target="_blank" rel="noopener">Vāgdevī: a book reader with page turns that feel like paper, fully offline (React Native)</a></li>
-        <li><a href="#work-aura">The challenge app: account deletion, data export, App Store resubmission (Flutter)</a></li>
-      </ul>
-      <p class="stack"><span>React Native</span><span>Expo</span><span>Flutter</span><span>Dart</span><span>EAS</span><span>Android</span><span>iOS</span></p>
-    </article>
-    <article class="area glass lit reveal" style="--c:var(--green)">
-      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18Z"/><path d="m10 13 2-2 2 2M12 11v5"/></svg></span>
-      <h3>DevOps and cloud</h3>
-      <p>Containers built once, shipped by CI, rolled back on failure. Now going deeper with Kubernetes.</p>
-      <ul>
-        <li><a href="#work">Docker everywhere: prebuilt multi-arch images, compose stacks for local dev, and a production move to ARM on AWS</a></li>
-        <li><a href="#work">AWS end to end: EC2 on Graviton, ECR, S3, Systems Manager deploys with automatic rollback, CloudWatch alarms, GitHub OIDC roles</a></li>
-        <li><a href="#work">A serverless video pipeline: S3 → MediaConvert → EventBridge → Lambda, with SES mail and SNS push</a></li>
-        <li><a href="https://blogs.theyashsawarkar.dev/" target="_blank" rel="noopener">Nginx and Caddy in front, TLS and caching right; edge apps on Cloudflare Workers and D1</a></li>
-      </ul>
-      <p class="stack"><span>Docker</span><span>Docker Compose</span><span>GitHub Actions</span><span>Nginx</span><span>Caddy</span><span>Cloudflare</span><span>Linux</span><span class="learning">Kubernetes · learning</span></p>
-      <p class="stack aws"><b>AWS</b><span>EC2</span><span>ECR</span><span>S3</span><span>Systems Manager</span><span>IAM &amp; OIDC</span><span>Identity Center</span><span>Secrets Manager</span><span>CloudWatch</span><span>Lambda</span><span>MediaConvert</span><span>EventBridge</span><span>SES</span><span>SNS</span></p>
-    </article>
-    <article class="area glass lit reveal" style="--c:var(--peach)">
-      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg></span>
-      <h3>Generative AI</h3>
-      <p>AI features in production, and the tools that let agents work safely.</p>
-      <ul>
-        <li><a href="#work-aura">A creator AI studio: script, images and video, metered and billed per action</a></li>
-        <li><a href="#work-aura">Gemini scoring of video submissions with structured output and rubrics</a></li>
-        <li><a href="#work">Search by meaning with embeddings over a client's whole asset library</a></li>
-        <li><a href="#tools">MCP servers and agent tools: sutradhar drives a real browser, narada reads and drafts mail, dvarapala gates root</a></li>
-      </ul>
-      <p class="stack"><span>Gemini</span><span>Claude</span><span>Embeddings</span><span>RAG</span><span>Structured output</span><span>MCP</span><span>AI agents</span></p>
-    </article>
+<section class="hello">
+  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Full-stack developer · Nimap Infotech</p>
+  <h1 class="name" id="name"><span class="line"><span>Yash</span></span> <span class="line"><span><em>Sawarkar</em></span></span></h1>
+  <p class="brief">I build whole products: the API, the web and mobile apps on top, the cloud they run on and the AI inside them. I studied aircraft, taught myself the web, and have spent two years shipping for clients at Nimap Infotech. After hours, I make open-source tools.</p>
+  <div class="cta">
+    <a class="go" href="/what-i-do/">What I do <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <a class="pill glass" href="/contact/">Say hello</a>
   </div>
 </section>
-
-<!-- ───────────── Work ───────────── -->
-<section id="work">
-  <div class="sec reveal"><div><span class="idx">02 · Work</span><h2>Client work</h2></div><p class="note">Private repos, described without client names. Open one for the details.</p></div>
-
-  <article class="featured glass lit reveal" id="work-aura" tabindex="0" role="button" aria-haspopup="dialog" data-work="aura">
-    <div class="cover art-aura">
-      <div class="mini board glass" aria-hidden="true">
-        <div class="bh"><b>Leaderboard</b><small>This week · India</small></div>
-        <div class="row me"><span>1</span><i style="--h:22"></i><b>4,820</b></div>
-        <div class="row"><span>2</span><i style="--h:200"></i><b>4,610</b></div>
-        <div class="row"><span>3</span><i style="--h:320"></i><b>4,395</b></div>
-        <div class="row"><span>4</span><i style="--h:150"></i><b>3,980</b></div>
-      </div>
-      <div class="mini badge glass" aria-hidden="true"><b>#0042</b><small>Founding 1,000</small></div>
-      <span class="tooltag">API · admin · brand portal · app</span>
-    </div>
-    <div class="body">
-      <span class="cat">Featured · Jun 2026 – now</span>
-      <h2>A challenge platform for creators and brands</h2>
-      <p>Players take video challenges, creators earn from the ones they make, brands run AI ad contests. I built most of the backend and its AI studio, the admin panel with a brand portal, parts of the Flutter app, and the AWS it runs on.</p>
-      <div class="read">
-        <div class="meta"><span>858 commits</span><span class="dot"></span><span>AI · web · Flutter · AWS</span></div>
-        <span class="go">Details <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
-      </div>
-    </div>
-  </article>
-
-  <div class="grid three work-grid">
-    <article class="card glass lit reveal" tabindex="0" role="button" aria-haspopup="dialog" data-work="campaign">
-      <div class="cover art-campaign">
-        <div class="mini pins" aria-hidden="true"><i style="--x:22%;--y:30%">1</i><i style="--x:64%;--y:52%">2</i><i style="--x:40%;--y:74%">3</i></div>
-        <span class="glyph glass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="4"/><path d="m3 14 5-4 4 3 3-2 6 4"/></svg></span>
-      </div>
-      <div class="body">
-        <span class="cat">Oct – Nov 2026</span>
-        <h3>A campaign workspace for an agency and its clients</h3>
-        <p>Brief to approval to export in one place: review on the picture, variants per channel, search by meaning.</p>
-        <div class="meta"><span>246 commits</span><span class="dot"></span><span>TypeScript monorepo</span></div>
-      </div>
-    </article>
-    <article class="card glass lit reveal" tabindex="0" role="button" aria-haspopup="dialog" data-work="feed">
-      <div class="cover art-feed">
-        <div class="mini reels" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="glyph glass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></span>
-      </div>
-      <div class="body">
-        <span class="cat">Mar 2026 – now</span>
-        <h3>A short-video feed for a social commerce app</h3>
-        <p>Feed ranking with guardrails, a video pipeline on Lambda, invoices, and the security around them.</p>
-        <div class="meta"><span>285 commits</span><span class="dot"></span><span>Node.js · AWS</span></div>
-      </div>
-    </article>
-    <article class="card glass lit reveal" tabindex="0" role="button" aria-haspopup="dialog" data-work="ops">
-      <div class="cover art-ops">
-        <div class="mini pipe" aria-hidden="true"><i class="ok">build</i><i class="ok">push</i><i class="ok">deploy</i><i class="wait">health</i></div>
-        <span class="glyph glass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 17h6M18 4v6M15 7h6M14 17h6"/></svg></span>
-      </div>
-      <div class="body">
-        <span class="cat">Across projects</span>
-        <h3>Deploys, servers and the boring parts that keep them up</h3>
-        <p>A move to ARM, deploys over Systems Manager that roll back on failure, backups, CI that alarms.</p>
-        <div class="meta"><span>AWS · Docker</span><span class="dot"></span><span>GitHub Actions</span></div>
-      </div>
-    </article>
-  </div>
-
-  <!-- the details each work card opens -->
-  <template id="w-aura">
-    <span class="cat">Jun 2026 – now · 600 backend, 213 admin and 45 app commits</span>
-    <h2>A challenge platform for creators and brands</h2>
-    <p class="lead">An app where players take short video challenges and climb leaderboards, creators publish challenges and earn from every player, and brands pay to run AI ad contests that creators enter with AI-made videos. I own most of the Express API and the React admin panel (two portals in one bundle: the platform team's and the brands'), and worked on the Flutter app.</p>
-    <ul class="points">
-      <li><b>A creator AI studio.</b> Creators go from script to images to video inside the app; every AI action is metered, priced from auto-synced provider rates and billed.</li>
-      <li><b>AI judging.</b> Submissions scored by Gemini against 6-8 rubric categories with a strict output schema, with a brand fallback when the model fails.</li>
-      <li><b>Creator economy.</b> Aura per player, a numbered "Founding 1,000" badge with a 12-month multiplier, Top Creators, and a Creator Tools screen backed by a credit ledger.</li>
-      <li><b>Leaderboards.</b> Region scopes, periods, your own rank, challenge boards, with search, filter and sort done on the server.</li>
-      <li><b>Brands and money.</b> AI ad campaigns brands build themselves (prize, quality, language, cover), on Gemini; PayU checkout and Razorpay payouts; credit history that adds up.</li>
-      <li><b>The app.</b> Account deletion with a grace period and data export (for App Store review), a featured carousel, impression tracking that matches the backend's rules.</li>
-      <li><b>Every decision written down.</b> 160+ architecture decision records, so the next person knows why.</li>
-    </ul>
-    <p class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Redis</span><span>React</span><span>Tailwind</span><span>Flutter</span><span>Gemini</span><span>AI video</span><span>AWS</span></p>
-  </template>
-  <template id="w-campaign">
-    <span class="cat">Oct – Nov 2026 · 246 commits</span>
-    <h2>A campaign workspace for an agency and its clients</h2>
-    <p class="lead">One place where an agency and its clients plan, write, review, approve, publish and measure campaigns, with one versioned record from brief to result. Built in slices; each slice ships with tests and a written security review.</p>
-    <ul class="points">
-      <li><b>Asset review.</b> Comments pinned on the picture, variants under their master, archived assets locked.</li>
-      <li><b>Variants and exports.</b> Channel variants and export packages, with limits per person and workspace, and no orphaned packages when a job gives up.</li>
-      <li><b>Search by meaning.</b> Assets found by keywords and by embeddings, with hidden assets never moving a client's results.</li>
-      <li><b>Google Drive import.</b> Files come in with their rights metadata; the Google token is revoked on every path.</li>
-      <li><b>Security as a habit.</b> Every branch gets findings (EXP-01, SRCH-02…), fixes, and a confirmation at a commit before it merges.</li>
-    </ul>
-    <p class="stack"><span>TypeScript</span><span>tRPC</span><span>Drizzle</span><span>PostgreSQL</span><span>BullMQ</span><span>React</span><span>Expo</span><span>Astro</span><span>S3</span></p>
-  </template>
-  <template id="w-feed">
-    <span class="cat">Mar 2026 – now · 270 backend and 15 pipeline commits</span>
-    <h2>A short-video feed for a social commerce app</h2>
-    <p class="lead">The backend behind the app's short-video feed and its orders: what each person sees next, how videos get processed, and the invoices that follow a sale.</p>
-    <ul class="points">
-      <li><b>Feed ranking.</b> Scores computed from BigQuery and patched into Firebase, with freshness, diversity and language guardrails, and "not interested" respected.</li>
-      <li><b>Video pipeline.</b> An AWS Lambda that starts MediaConvert jobs, with retries, edge cases and clear logs.</li>
-      <li><b>Invoices.</b> PDF invoices rendered with Puppeteer, VAT numbers and bulk download.</li>
-      <li><b>Safer sign-in.</b> A forgot-password rate limiter on atomic Redis operations, with its errors in every app language.</li>
-      <li><b>Notifications.</b> Likes and shares that notify the right person, once.</li>
-    </ul>
-    <p class="stack"><span>Node.js</span><span>Express</span><span>Redis</span><span>Firebase</span><span>BigQuery</span><span>AWS Lambda</span><span>MediaConvert</span><span>Puppeteer</span></p>
-  </template>
-  <template id="w-ops">
-    <span class="cat">Across projects</span>
-    <h2>Deploys, servers and the boring parts that keep them up</h2>
-    <p class="lead">I like a deploy nobody has to watch. On the challenge platform I moved production to ARM and rebuilt how code reaches it.</p>
-    <ul class="points">
-      <li><b>ARM, staged.</b> Prebuilt ARM images, a staged server and a cutover script, so the switch was one command.</li>
-      <li><b>No SSH.</b> Deploys over AWS Systems Manager; a failed deploy rolls itself back and only the running image stays.</li>
-      <li><b>One worker for cron.</b> Scheduled jobs in one worker behind a Redis lock, two API containers in front.</li>
-      <li><b>Backups and alarms.</b> Nightly MongoDB backups to S3, Redis on a volume, CI that alarms on a failed deploy; development deploys to dev, main to production.</li>
-    </ul>
-    <p class="stack"><span>Docker</span><span>AWS EC2 (Graviton)</span><span>ECR</span><span>Systems Manager</span><span>S3</span><span>CloudWatch</span><span>IAM OIDC</span><span>Nginx</span><span>GitHub Actions</span></p>
-  </template>
-</section>
-
-<!-- ───────────── Projects ───────────── -->
-<section id="projects">
-  <div class="sec reveal"><div><span class="idx">03 · Projects</span><h2>Things I made for myself</h2></div><p class="note">All open source, each with its own site.</p></div>
-
-  <a class="featured vayu glass lit reveal" href="https://vayu.theyashsawarkar.dev/" target="_blank" rel="noopener">
-    <div class="cover art-vayu">
-      <div class="scene" aria-hidden="true">
-        <div class="glass qs">
-          <div class="qt on" style="--c:var(--blue)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/></svg></span><b>Wi-Fi</b></div>
-          <div class="qt on" style="--c:var(--teal)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><b>Bluetooth</b></div>
-          <div class="qt" style="--c:var(--yellow)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span><b>Focus</b></div>
-          <div class="qt on" style="--c:var(--green)"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="3"/><path d="M22 11v2"/></svg></span><b>82%</b></div>
-        </div>
-        <div class="glass term"><span class="d">$</span> kosha install narada<br><span class="ok">✓</span> narada <span class="d">v0.12</span><br><span class="d">$</span> <i class="caret"></i></div>
-        <div class="glass ping"><img src="assets/logos/ekatva.svg" alt="" width="30" height="30"><div><b>ekatva</b><small>Phone connected</small></div></div>
-      </div>
-      <span class="tooltag">Arch Linux · sway · one command</span>
-    </div>
-    <div class="body">
-      <span class="cat">Open source · since Jun 2026</span>
-      <h2>Vayu <span class="deva">वायु</span></h2>
-      <p>A keyboard-driven Arch Linux desktop I use every day and can rebuild with one command. Every part is its own tool, named from Sanskrit for what it does, with its own repo, site, logo and release.</p>
-      <ul class="pillars">
-        <li><b>For AI agents</b><span>Agents read my mail, drive my browser and ask before root.</span></li>
-        <li><b>One look</b><span>One theme engine recolours everything, live.</span></li>
-        <li><b>Phone and laptop as one</b><span>Calls, SMS and files both ways, encrypted.</span></li>
-      </ul>
-      <div class="read"><span class="meta">37 tools</span><span class="go">Visit Vayu <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></i></span></div>
-    </div>
-  </a>
-
-  <div class="grid" id="picks"></div>
-</section>
-
-<!-- ───────────── Tools ───────────── -->
-<section id="tools">
-  <div class="sec reveal">
-    <div><span class="idx">04 · Open source</span><h2>Every tool<sup id="tool-count">37</sup></h2></div>
-    <div class="sortbtn">
-      <button class="glass" id="sort-btn" type="button" aria-haspopup="menu" aria-expanded="false">Sort <b id="sort-label">Newest</b>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="menu glass" id="sort-menu" role="menu"></div>
-    </div>
-  </div>
-  <div class="finder reveal">
-    <label class="field glass">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span class="vh">Search tools</span>
-      <input id="q" type="search" placeholder="Search by name, meaning or what it does" autocomplete="off" spellcheck="false">
-      <button class="x" id="clear" type="button" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <kbd>/</kbd>
-    </label>
-    <div class="chips" id="groups" role="radiogroup" aria-label="Filter by kind"></div>
-  </div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <ul class="tools" id="grid"></ul>
-  <div class="empty glass" id="empty">
-    <h2>Nothing here</h2>
-    <p>No tools match <b id="empty-q"></b>. <button class="link" id="reset" type="button">Clear search and filter</button></p>
-  </div>
-</section>
-
-<!-- ───────────── Earlier + writing ───────────── -->
-<section>
-  <div class="sec reveal"><div><span class="idx">05 · Earlier</span><h2>Before all that</h2></div><p class="note">Where I learned the web.</p></div>
-  <div class="earlier">
-    <a class="card glass lit reveal" href="https://github.com/Theyashsawarkar/highwayman" target="_blank" rel="noopener"><span class="cat">2026 · Node.js · WebSockets · MCP</span><h3>Highwayman</h3><p>Run Claude Code from anywhere: a web UI that streams a session live, and a runner that executes its tools on another machine.</p></a>
-    <a class="card glass lit reveal" href="https://true-anonymous-feedback.vercel.app" target="_blank" rel="noopener"><span class="cat">2024 · Next.js · MongoDB · OpenAI</span><h3>True Feedback</h3><p>Anonymous feedback through a shareable link, with suggested messages.</p></a>
-    <a class="card glass lit reveal" href="https://videotube-frontend.vercel.app" target="_blank" rel="noopener"><span class="cat">2024 · React · Redux · Express</span><h3>VideoTube</h3><p>YouTube meets Twitter: video hosting with posts, likes and subscriptions.</p></a>
-    <a class="card glass lit reveal" href="https://dsasimplified.vercel.app/" target="_blank" rel="noopener"><span class="cat">2024 · React · Appwrite</span><h3>DSA Simplified</h3><p>Data structures and algorithms, explained in plain language.</p></a>
-  </div>
-
-  <a class="blog glass lit reveal" href="https://blogs.theyashsawarkar.dev/" target="_blank" rel="noopener">
-    <img src="assets/logos/vanmaya.svg" alt="" width="64" height="64">
-    <div><span class="cat">Writing · Vāṅmaya <span class="deva">वाङ्मय</span></span><h3>Things I built, and what broke.</h3><p>Notes on the Linux desktop, AI agents, backends and the bugs that taught me something.</p></div>
-    <span class="go">Read the blog <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></i></span>
-  </a>
-</section>
-
-<!-- ───────────── About ───────────── -->
-<section id="about">
-  <div class="about">
-    <div class="reveal">
-      <span class="idx">06 · About</span>
-      <h2 class="big">From aircraft <em>to software.</em></h2>
-      <p class="lede">I studied how planes fly. Somewhere between fluid mechanics and my final year I started writing JavaScript at night, and didn't stop. Two years into my first job, I own features end to end: the schema, the API, the web and mobile screens, the AI behind them, the pipeline that ships them and the security review after.</p>
-    </div>
-    <ol class="path glass reveal">
-      <li class="step"><span class="ic" style="--c:var(--blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M21 15.5 13.5 12V5a1.5 1.5 0 0 0-3 0v7L3 15.5V17l7.5-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5v-4l7.5 2Z"/></svg></span><div><small>Degree</small><b>B.E. Aeronautical Engineering</b><span>Priyadarshini College of Engineering, Nagpur</span></div></li>
-      <li class="step"><span class="ic" style="--c:var(--teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><div><small>Self-taught</small><b>HTML, CSS, JavaScript, then React and MERN</b><span>VideoTube, DSA Simplified, True Feedback</span></div></li>
-      <li class="step"><span class="ic" style="--c:var(--peach)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><small>First job · 2 years</small><b>Full-stack developer, Nimap Infotech</b><span>TypeScript, React, React Native, Flutter, AWS, Gemini</span></div></li>
-      <li class="step"><span class="ic" style="--c:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg></span><div><small>Now</small><b>Generative AI and agents</b><span>AI features in production, and MCP tools agents use safely</span></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ───────────── Contact ───────────── -->
-<section id="contact">
-  <div class="contact glass reveal">
-    <span class="idx">07 · Contact</span>
-    <h2 class="big">Let's build <em>something.</em></h2>
-    <p class="lede">The quickest way to reach me is email. I reply within a day.</p>
-    <div class="mail">
-      <a class="go lg" href="mailto:yashsawarkar01@gmail.com">yashsawarkar01@gmail.com <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
-      <button class="pill glass" id="copy" type="button" data-copy="yashsawarkar01@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
-    </div>
-  </div>
-</section>
+<figure class="shloka">
+  <blockquote lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।।</blockquote>
+  <figcaption>Your right is for action alone, never for the results.<cite>Bhagavad Gītā 2.47 · tr. Swami Gambhirananda</cite></figcaption>
+</figure>
+<div class="horizon" aria-hidden="true"></div>
+<div class="home-soc"><a class="icon-btn" href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="icon-btn" href="https://www.linkedin.com/in/theyashsawarkar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a><a class="icon-btn" href="https://x.com/theyashsawarkar" target="_blank" rel="noopener" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a class="icon-btn" href="mailto:yashsawarkar01@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></a></div>
 </main>
 
-<p class="sig" aria-hidden="true">Yash <em>Sawarkar</em></p>
-<footer class="glass">
-  <div class="who"><b>Yash Sawarkar</b><span>Full-stack developer · built by hand, in the same glass as Vayu.</span></div>
-  <div class="links">
-    <a href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/theyashsawarkar/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://x.com/theyashsawarkar" target="_blank" rel="noopener">X</a>
-    <a href="https://blogs.theyashsawarkar.dev/" target="_blank" rel="noopener">Blog</a>
-    <a href="https://vayu.theyashsawarkar.dev/" target="_blank" rel="noopener">Vayu</a>
-  </div>
-</footer>
 
-<!-- work details -->
-<div class="scrim" id="scrim"></div>
-<div class="detail glass" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-h" hidden>
-  <span class="grab" aria-hidden="true"></span>
-  <button class="icon-btn close" id="detail-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div class="detail-body" id="detail-body"></div>
-</div>
-
-<!-- search everything -->
-<div class="sheet glass" id="sheet" role="dialog" aria-modal="true" aria-label="Search everything" hidden>
-  <label class="field">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <span class="vh">Search everything</span>
-    <input id="sq" type="search" placeholder="Search work, tools, projects" autocomplete="off" spellcheck="false">
-    <button class="x" id="sq-x" type="button" aria-label="Clear search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </label>
-  <div class="results" id="results" role="listbox"></div>
-  <div class="hint"><span>↑↓ move</span><span>Enter open</span><span>Esc close</span></div>
-</div>
-<div class="toast glass" id="toast" role="status"></div>
 </body>
 </html>

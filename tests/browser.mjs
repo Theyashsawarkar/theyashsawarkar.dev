@@ -34,6 +34,14 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
 
   // projects: tools search is case-insensitive, words any order; empty state names it; filter + sort combine
   await page.goto(BASE + "/projects/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+  assert.ok(await page.isHidden("#library"), "the full list waits behind a button");
+  await shot("projects-top");
+  await page.locator("#open-lib").scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  await shot("toolbox");
+  await page.click("#open-lib"); await page.waitForTimeout(900);
+  assert.ok(await page.isVisible("#library"));
+  assert.equal(await page.evaluate(() => document.activeElement.id), "q", "search is focused");
+  await shot("library");
   const count = () => page.locator("#grid li").count();
   const total = await count();
   assert.ok(total >= 30, `tools listed: ${total}`);
@@ -52,7 +60,14 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   const names = await page.locator("#grid .nm b").allTextContents();
   assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
   await page.click('#groups [data-g="all"]');
-  await shot("projects");
+  await page.fill("#q", "phone"); await page.waitForTimeout(900);
+  await shot("library-search");
+  await page.fill("#q", "");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(700);
+  assert.ok(await page.isHidden("#library"), "Escape closes the library");
+  await page.keyboard.press("/"); await page.waitForTimeout(800);
+  assert.ok(await page.isVisible("#library"), "/ opens the library");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(600);
 
   // work: a card opens its details, Escape closes them
   await page.goto(BASE + "/work/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);

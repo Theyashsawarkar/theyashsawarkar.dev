@@ -57,29 +57,15 @@
   <div class="grid" id="picks"></div>
 </section>
 <section id="tools">
-  <div class="sec reveal">
-    <div><h2>Every tool<sup id="tool-count">37</sup></h2></div>
-    <div class="sortbtn">
-      <button class="glass" id="sort-btn" type="button" aria-haspopup="menu" aria-expanded="false">Sort <b id="sort-label">Newest</b>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="menu glass" id="sort-menu" role="menu"></div>
+  <div class="toolbox glass reveal">
+    <div class="tb-copy">
+      <span class="cat">The toolbox</span>
+      <h2><span id="tool-count">37</span> tools, <em>one desktop.</em></h2>
+      <p>Every part of Vayu is its own open-source tool: mail, browser, phone, panels, agents. Search them by name, meaning or what they do.</p>
+      <button class="go" id="open-lib" type="button" aria-haspopup="dialog">Browse all tools <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+      <span class="tb-hint">or press <kbd>/</kbd></span>
     </div>
-  </div>
-  <div class="finder reveal">
-    <label class="field glass">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span class="vh">Search tools</span>
-      <input id="q" type="search" placeholder="Search by name, meaning or what it does" autocomplete="off" spellcheck="false">
-      <button class="x" id="clear" type="button" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <kbd>/</kbd>
-    </label>
-    <div class="chips" id="groups" role="radiogroup" aria-label="Filter by kind"></div>
-  </div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <ul class="tools" id="grid"></ul>
-  <div class="empty glass" id="empty">
-    <h2>Nothing here</h2>
-    <p>No tools match <b id="empty-q"></b>. <button class="link" id="reset" type="button">Clear search and filter</button></p>
+    <div class="cloud" id="cloud" aria-hidden="true"></div>
   </div>
 </section>
 <section>
@@ -114,6 +100,32 @@
   <span>Yash Sawarkar · full-stack developer</span>
 </footer>
 
+<div class="scrim" id="scrim"></div>
+<div class="library glass" id="library" role="dialog" aria-modal="true" aria-labelledby="lib-h" hidden>
+  <header class="lib-head">
+    <div class="lib-title"><h2 id="lib-h">Every tool</h2><p class="count" id="count" aria-live="polite"></p></div>
+    <div class="sortbtn">
+      <button class="sortb" id="sort-btn" type="button" aria-haspopup="menu" aria-expanded="false"><span>Sort</span> <b id="sort-label">Newest</b>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu glass" id="sort-menu" role="menu"></div>
+    </div>
+    <button class="icon-btn lib-x" id="lib-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <label class="search">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="vh">Search tools</span>
+    <input id="q" type="search" placeholder="Search tools" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <button class="x" id="clear" type="button" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </label>
+  <div class="seg" id="groups" role="radiogroup" aria-label="Filter by kind"><span class="seg-ind" id="seg-ind" aria-hidden="true"></span></div>
+  <div class="lib-body">
+    <ul class="tools" id="grid"></ul>
+    <div class="empty" id="empty">
+      <h3>No tools match <b id="empty-q"></b></h3>
+      <p>Try a word like <button class="sugg" type="button">phone</button>, <button class="sugg" type="button">docker</button> or <button class="sugg" type="button">agent</button>, or <button class="link" id="reset" type="button">clear the search</button>.</p>
+    </div>
+  </div>
+</div>
 <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 </body>
 </html>

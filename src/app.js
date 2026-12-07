@@ -40,30 +40,42 @@ const groupsEl = $("#groups"), menu = $("#sort-menu"), sortBtn = $("#sort-btn");
 $("#tool-count").textContent = TOOLS.length;
 const groupKeys = ["all", ...Object.keys(GROUPS).filter((g) => TOOLS.some((t) => groupOf(t.name) === g))];
 const countIn = (g) => (g === "all" ? TOOLS.length : TOOLS.filter((t) => groupOf(t.name) === g).length);
-groupsEl.innerHTML = groupKeys.map((g) =>
-  `<button type="button" role="radio" data-g="${g}">${g === "all" ? "All" : esc(GROUPS[g].label)}<small>${countIn(g)}</small></button>`).join("");
+groupsEl.insertAdjacentHTML("beforeend", groupKeys.map((g) =>
+  `<button type="button" role="radio" data-g="${g}">${g === "all" ? "All" : esc(GROUPS[g].label)}<small>${countIn(g)}</small></button>`).join(""));
+const segInd = $("#seg-ind");
+const moveSeg = () => {
+  const b = groupsEl.querySelector('[aria-checked="true"]'); if (!segInd || !b) return;
+  segInd.style.width = `${b.offsetWidth}px`; segInd.style.transform = `translateX(${b.offsetLeft}px)`;
+};
+// the logo cloud: every tool, drifting gently; clicking it opens the library
+const cloud = $("#cloud");
+if (cloud) cloud.innerHTML = TOOLS.map((t, i) =>
+  `<span class="cl" style="--i:${i};--r:${((i * 37) % 11) - 5}" data-tip="${esc(t.name)}"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="46" height="46"></span>`).join("");
 menu.innerHTML = Object.entries(SORTS).map(([k, s]) => `<button type="button" role="menuitemradio" data-s="${k}">${esc(s.label)}</button>`).join("");
 
-function toolCard(t, query) {
-  return `<li><a class="tool glass lit" href="${esc(t.url)}" target="_blank" rel="noopener">
-    <div class="top"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="44" height="44" >
-      <div class="nm"><b>${hl(t.name, query)}</b><small><span class="dv">${esc(t.sanskrit)}</span> · ${hl(t.meaning, query)}</small></div>${ARROW}</div>
-    <p>${hl(t.tagline, query)}</p>
-    <div class="meta"><span>${esc(GROUPS[groupOf(t.name)].label)}</span><span class="dot"></span><span>${hl(t.lang, query)}</span></div>
+function toolCard(t, query, i) {
+  return `<li style="--d:${Math.min(i, 14)}"><a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener">
+    <div class="t-top"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="50" height="50"><span class="t-go" aria-hidden="true">${ARROW}</span></div>
+    <h3 class="nm"><b>${hl(t.name, query)}</b> <span class="dv">${esc(t.sanskrit)}</span></h3>
+    <p class="t-mean">${hl(t.meaning, query)}</p>
+    <p class="t-line">${hl(t.tagline, query)}</p>
+    <div class="t-foot"><span>${esc(GROUPS[groupOf(t.name)].label)}</span><span>${hl(t.lang, query)}</span></div>
   </a></li>`;
 }
 
 function render() {
   const list = view(TOOLS, state);
-  $("#grid").innerHTML = list.map((t) => toolCard(t, state.query)).join("");
+  $("#grid").innerHTML = list.map((t, i) => toolCard(t, state.query, i)).join("");
   const filtered = state.group !== "all" || state.query.trim();
-  $("#count").textContent = (filtered ? `${list.length} of ${TOOLS.length} tools` : `${TOOLS.length} tools`) + ` · sorted by ${SORTS[state.sort].label}`;
+  $("#count").textContent = filtered ? `${list.length} of ${TOOLS.length}` : `${TOOLS.length} tools`;
   $("#empty").classList.toggle("on", list.length === 0);
+  $("#grid").hidden = list.length === 0;
   $("#empty-q").textContent = (state.query.trim() ? `“${state.query.trim()}”` : "") +
     (state.group !== "all" ? `${state.query.trim() ? " in " : ""}${GROUPS[state.group].label}` : "");
   clear.hidden = !state.query;
   $("#sort-label").textContent = SORTS[state.sort].label;
-  for (const b of groupsEl.children) b.setAttribute("aria-checked", String(b.dataset.g === state.group));
+  for (const b of groupsEl.querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.g === state.group));
+  moveSeg();
   for (const b of menu.children) b.setAttribute("aria-checked", String(b.dataset.s === state.sort));
   try { sessionStorage.setItem("finder", JSON.stringify({ group: state.group, sort: state.sort })); } catch {}
 }
@@ -119,6 +131,19 @@ document.addEventListener("keydown", (e) => {
   else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
 });
 
+function openLib() {
+  const lib = $("#library"); if (!lib) return;
+  open(lib); lib.querySelector(".lib-body").scrollTop = 0;
+  const qq = $("#q"); qq.dispatchEvent(new Event("input"));
+  requestAnimationFrame(() => { $$("#groups [aria-checked]").length && $("#seg-ind") && (() => { const b = $('#groups [aria-checked="true"]'); const i = $("#seg-ind"); i.style.transition = "none"; i.style.width = b.offsetWidth + "px"; i.style.transform = `translateX(${b.offsetLeft}px)`; i.offsetWidth; i.style.transition = ""; })(); });
+  setTimeout(() => qq.focus({ preventScroll: true }), 80);
+}
+$("#open-lib")?.addEventListener("click", openLib);
+$("#cloud")?.addEventListener("click", openLib);
+$("#lib-x")?.addEventListener("click", () => close());
+for (const b of $$(".sugg")) b.addEventListener("click", () => { const qq = $("#q"); qq.value = b.textContent; qq.dispatchEvent(new Event("input")); qq.focus(); });
+if ($("#library") && /^#(tools|all)$/.test(location.hash)) addEventListener("load", openLib, { once: true });
+
 function openWork(key) {
   const tpl = $(`#w-${key}`); if (!tpl) return;
   const body = $("#detail-body");
@@ -134,10 +159,11 @@ for (const el of $$("[data-work]")) {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if (openEl && q && document.activeElement === q && q.value) { e.preventDefault(); clear.click(); return; }
     if (openEl) { e.preventDefault(); close(); return; }
     if (q && document.activeElement === q) { if (q.value) clear.click(); else q.blur(); }
   }
-  if (e.key === "/" && q && !/input|textarea|select/i.test(document.activeElement?.tagName)) { e.preventDefault(); q.focus(); }
+  if (e.key === "/" && q && !/input|textarea|select/i.test(document.activeElement?.tagName)) { e.preventDefault(); if ($("#library") && !openEl) openLib(); else q.focus(); }
 });
 
 /* ── Copy email ── */

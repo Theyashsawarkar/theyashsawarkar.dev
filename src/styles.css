@@ -1180,3 +1180,23 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .profiles{margin-top:48px}
 @media (max-width:700px){.contact .go.lg.em{font-size:14px;padding-left:18px;height:56px}.morph{height:56px}.acts > [data-act]{height:46px;padding:0 13px;font-size:13.5px}.acts > .back{width:46px}}
 @media (prefers-reduced-motion:reduce){.morph > *{transition:opacity .2s!important;filter:none!important;transform:none!important}}
+
+/* ── Reach me: separate glass spheres; each takes its brand colour on hover ── */
+.reach.glass{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;gap:12px;border-radius:0}
+.reach a:nth-child(1){--b:#f4f4f2}.reach a:nth-child(2){--b:#4ca3f0}.reach a:nth-child(3){--b:#f4f4f2}.reach a:nth-child(4){--b:#f7b07d}
+.reach a.xp{width:52px;height:52px}
+.reach a.xp .xp-in{border-radius:999px;color:var(--ink2);
+  background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%),rgba(30,31,36,.74);
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -6px 14px rgba(0,0,0,.35),0 14px 30px -12px rgba(0,0,0,.9);
+  transition:background .5s var(--fluid),color .45s var(--fluid),border-color .5s var(--fluid),transform .6s var(--fluid),gap var(--fluid-t) var(--fluid),padding var(--fluid-t) var(--fluid)}
+.reach a.xp svg{width:50px;padding:0 15.5px;box-sizing:border-box}
+.reach a.xp.xp:hover > .xp-in,.reach a.xp.xp:focus-visible > .xp-in{color:var(--b);transform:scale(1.04);border-color:color-mix(in srgb,var(--b) 35%,rgba(255,255,255,.12));
+  background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--b) 30%,rgba(255,255,255,.1)),rgba(255,255,255,.03) 55%),rgba(30,31,36,.86)}
+.reach a.xp:hover .xp-label,.reach a.xp:focus-visible .xp-label{color:var(--b)}
+.totop{width:52px;height:52px}
+@media (max-width:700px){.reach.glass{gap:10px;padding:0}.reach a.xp{width:44px;height:44px}.reach a.xp svg{width:42px;padding:0 12px}}
+.reach a.xp:hover > .xp-in,.reach a.xp:focus-visible > .xp-in{gap:2px}
+/* back to top sits above the column, so no sphere ever opens into it */
+.totop{right:22px;bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
+@media (max-width:700px){.totop{right:16px;bottom:calc(150px + env(safe-area-inset-bottom))}}

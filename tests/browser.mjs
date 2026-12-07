@@ -118,6 +118,16 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await page.goto(BASE + "/contact/", { waitUntil: "networkidle" }); await page.waitForTimeout(1000);
   assert.match(await page.textContent("h1"), /build/);
   await shot("contact");
+  { // right after a reload, hovering an icon must not make the row slide in from somewhere else
+    await page.reload({ waitUntil: "networkidle" }); await page.waitForTimeout(1900);
+    const icons = page.locator(".profiles a");
+    const before = await icons.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+    const last = await icons.last().boundingBox();
+    await page.mouse.move(last.x + last.width / 2, last.y + last.height / 2); await page.waitForTimeout(450);
+    const during = await icons.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+    during.forEach((t, i) => assert.ok(Math.abs(t - before[i]) < 2, `icon ${i} stayed on its row (${before[i]} → ${t})`));
+    await page.mouse.move(5, 5); await page.waitForTimeout(600);
+  }
   // the email button becomes its choices in place; nothing covers the icons; copy confirms; Escape brings it back
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
   await page.click("#em"); await page.waitForTimeout(800);

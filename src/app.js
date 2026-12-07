@@ -171,8 +171,19 @@ $$(".cloud .cl").forEach((a) => xf(a, a.dataset.tip));
   const kick = () => { openedAt = performance.now(); if (!running) { running = true; requestAnimationFrame(settle); } };
   // seed positions so the first move starts from where things are
   for (const g of groups) { state.set(g, { h: g.offsetHeight, v: 0 }); for (const el of g.querySelectorAll(".xf")) { const [x, y] = lay(el); state.set(el, { vx: x, vy: y, sx: 0, sy: 0 }); } }
+  // read where everything really is right now (fonts, entrances and resizes may have moved things since load)
+  function sync() {
+    if (running) return;
+    for (const g of groups) {
+      state.set(g, { h: g.offsetHeight, v: 0 }); g.style.height = "";
+      for (const el of g.querySelectorAll(".xf")) { const [x, y] = lay(el); state.set(el, { vx: x, vy: y, sx: 0, sy: 0 }); el.style.transform = ""; }
+    }
+  }
+  addEventListener("resize", sync);
+  document.fonts?.ready.then(sync);
   function setOpen(el) {
     if (open === el) return;
+    sync();
     if (open) { open.classList.remove("open"); }
     open = el; origin = el ? rectOf(el) : null;
     if (el) {

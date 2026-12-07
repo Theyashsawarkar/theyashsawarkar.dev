@@ -538,3 +538,11 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   .profiles span{font-size:13.5px}
   .profiles small{font-size:10.5px}
 }
+
+/* contact profiles: icons only */
+.profiles{gap:12px;margin-top:44px}
+.profiles a{padding:0;border-radius:50%}
+.profiles a:hover{background:none}
+.profiles i{width:54px;height:54px;margin:0}
+.profiles i svg{width:21px;height:21px}
+@media (max-width:700px){.profiles{display:flex;gap:10px;margin-top:30px;width:auto}.profiles i{width:50px;height:50px}}

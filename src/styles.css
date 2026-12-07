@@ -197,6 +197,22 @@ a:hover .go i,[data-work]:hover .go i,.go:hover i{transform:translateX(3px) rota
 .vayu:hover .scene .term{transform:rotate(3deg) translate(6px,-4px)}
 .vayu:hover .scene .ping{transform:translateY(-8px)}
 
+.skillgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.area{border-radius:var(--r-panel);padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .7s var(--out),background .4s}
+.area:hover{background:var(--glass2)}
+.area .ic{width:50px;height:50px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.area h3{font:400 36px/1.05 var(--serif);margin:6px 0 0;letter-spacing:-.015em}
+.area > p:not(.stack){margin:0;color:var(--ink2);font-size:15.5px}
+.area ul{list-style:none;margin:4px 0;padding:0;display:grid;gap:6px}
+.area li a{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--rim);font-size:14px;color:var(--ink2);line-height:1.5;transition:background .3s,color .3s}
+.area li a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--ink3));flex:none;margin-top:8px;opacity:.9}
+.area li a:hover{background:var(--glass-hi);color:var(--ink)}
+.area .stack{margin-top:auto;padding-top:6px}
+.nb{white-space:nowrap}
+.stack.aws{padding-top:0}
+.stack.aws b{font:500 12px/30px var(--mono);color:var(--ink3);margin-right:4px}
+.stack .learning,.skills .learning{color:var(--yellow);border-color:rgba(243,212,127,.3);background:rgba(243,212,127,.08)}
+
 /* bento grid: two wide, then three */
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .work-grid{margin-top:20px}
@@ -354,6 +370,7 @@ footer .links a:hover{background:var(--glass-hi);color:var(--ink)}
   .grid.three .card:last-child{grid-column:span 6}
   .hero-foot{flex-direction:column;align-items:flex-start}
   .about{grid-template-columns:1fr;gap:40px}
+  .skillgrid{grid-template-columns:1fr}
   .blog{flex-wrap:wrap}
 }
 @media (max-width:700px){
@@ -378,6 +395,7 @@ footer .links a:hover{background:var(--glass-hi);color:var(--ink)}
   .sec{margin-top:80px}
   .earlier{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr;padding:24px}
+  .area{padding:24px 20px}.area h3{font-size:30px}
   .contact{padding:50px 20px}
   .go.lg{font-size:14px;padding-left:18px}
   .detail{padding:40px 22px 26px;border-radius:32px;top:auto;bottom:10px;transform:translate(-50%,20px);max-height:88vh}

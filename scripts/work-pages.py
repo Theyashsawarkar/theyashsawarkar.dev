@@ -253,13 +253,17 @@ PREV_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 
 def pager(p):
     i = PROJECTS.index(p); n = len(PROJECTS)
-    prv, nxt = PROJECTS[(i - 1) % n], PROJECTS[(i + 1) % n]
+    prv = PROJECTS[i - 1] if i > 0 else None          # not circular: the first has no previous,
+    nxt = PROJECTS[i + 1] if i < n - 1 else None      # the last has no next
     name = lambda q: f'{q["title"]} {q["em"].rstrip(".")}'
+    def arrow(q, rel, icon, word):
+        if not q:
+            return f'<span class="pg off" aria-disabled="true" aria-label="No {word.lower()} project"><span class="pg-ic">{icon}</span></span>'
+        return (f'<a class="pg" rel="{rel}" href="/work/{q["slug"]}/" aria-label="{word} project: {E(name(q))}">'
+                f'<span class="pg-ic">{icon}</span><span class="pg-lab">{E(name(q))}</span></a>')
     dots = "".join(f'<a href="/work/{q["slug"]}/" class="{"on" if q is p else ""}" aria-label="{E(name(q))}"{" aria-current=page" if q is p else ""}></a>' for q in PROJECTS)
-    return (f'<nav class="pager glass" aria-label="Projects">'
-            f'<a class="pg" rel="prev" href="/work/{prv["slug"]}/" aria-label="Previous project: {E(name(prv))}"><span class="pg-ic">{PREV_ICON}</span><span class="pg-lab">{E(name(prv))}</span></a>'
-            f'<span class="dots">{dots}</span><span class="count">{i + 1} / {n}</span>'
-            f'<a class="pg" rel="next" href="/work/{nxt["slug"]}/" aria-label="Next project: {E(name(nxt))}"><span class="pg-ic">{ARROW}</span><span class="pg-lab">{E(name(nxt))}</span></a></nav>')
+    return (f'<nav class="pager glass" aria-label="Projects">{arrow(prv, "prev", PREV_ICON, "Previous")}'
+            f'<span class="dots">{dots}</span><span class="count">{i + 1} / {n}</span>{arrow(nxt, "next", ARROW, "Next")}</nav>')
 
 
 def cards():

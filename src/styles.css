@@ -1101,3 +1101,4 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 @media (max-width:700px){.pager{left:16px;bottom:calc(140px + env(safe-area-inset-bottom));padding:4px}.pg,.pg-ic{height:40px}.pg-ic{width:40px}.count{display:none}}
 @media (prefers-reduced-motion:reduce){.js .pager{opacity:1;translate:none}}
 @media (max-width:1280px){.pg-lab{display:none}.pg:hover,.pg:focus-visible{padding-right:0}}
+.pg.off{color:var(--ink4);cursor:default;pointer-events:none}

@@ -620,8 +620,8 @@ if (totop) {
 
 /* ── Project pages: ← and → move between projects (the pager's links) ── */
 const pgPrev = $('.pager [rel="prev"]'), pgNext = $('.pager [rel="next"]');
-if (pgPrev && pgNext) document.addEventListener("keydown", (e) => {
+if ($(".pager")) document.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /input|textarea|select/i.test(document.activeElement?.tagName)) return;
-  if (e.key === "ArrowLeft") { e.preventDefault(); pgPrev.click(); }
-  if (e.key === "ArrowRight") { e.preventDefault(); pgNext.click(); }
+  if (e.key === "ArrowLeft" && pgPrev) { e.preventDefault(); pgPrev.click(); }
+  if (e.key === "ArrowRight" && pgNext) { e.preventDefault(); pgNext.click(); }
 });

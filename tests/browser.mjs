@@ -88,12 +88,19 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   // the pager: arrows, keys, and the order loops
   assert.ok(await page.isVisible(".pager"), "pager is there");
   assert.match(await page.textContent(".pager .count"), /1 \/ 3/);
+  assert.equal(await page.locator('.pager [rel="prev"]').count(), 0, "the first project has no previous");
+  await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(500);
+  assert.match(page.url(), /\/work\/challenge-platform\/$/, "← on the first project stays put");
   await page.keyboard.press("ArrowRight"); await page.waitForURL(/\/work\/social-commerce\/$/);
   await page.keyboard.press("ArrowLeft"); await page.waitForURL(/\/work\/challenge-platform\/$/);
-  await page.click('.pager [rel="prev"]'); await page.waitForURL(/\/work\/agency-workspace\/$/);
+  await page.click('.pager [rel="next"]'); await page.waitForURL(/\/work\/social-commerce\/$/);
+  await page.click('.pager [rel="next"]'); await page.waitForURL(/\/work\/agency-workspace\/$/);
+  assert.equal(await page.locator('.pager [rel="next"]').count(), 0, "the last project has no next");
+  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(500);
+  assert.match(page.url(), /\/work\/agency-workspace\/$/, "→ on the last project stays put");
   if (name === "desktop" && (await page.evaluate(() => innerWidth)) > 1280) {
-    await page.hover('.pager [rel="next"]'); await page.waitForTimeout(1300);
-    assert.ok(await page.locator('.pager [rel="next"] .pg-lab').isVisible(), "the next project's name slides out");
+    await page.hover('.pager [rel="prev"]'); await page.waitForTimeout(1300);
+    assert.ok(await page.locator('.pager [rel="prev"] .pg-lab').isVisible(), "the neighbouring project's name slides out");
     await shot("pager");
   }
   await page.goto(BASE + "/work/challenge-platform/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);

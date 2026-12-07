@@ -107,6 +107,22 @@ if (cloud) cloud.innerHTML = TOOLS.map((t, i) =>
   `<a class="cl" role="listitem" style="--i:${i}" href="${esc(t.url)}" target="_blank" rel="noopener" data-tip="${esc(t.name)}" aria-label="${esc(t.name)}: ${esc(t.tagline)}"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="46" height="46"></a>`).join("");
 const tc = $("#tool-count"); if (tc) tc.textContent = TOOLS.length;
 
+/* ── Expanding icons: a fixed footprint, and a glass pill inside it that slides open with the name.
+   The footprint never changes size, so nothing around it moves and the pointer can't slip off. ── */
+function xp(el, label, left = false) {
+  if (!el || el.classList.contains("xp")) return;
+  const inner = document.createElement("span"); inner.className = "xp-in";
+  while (el.firstChild) inner.append(el.firstChild);
+  const l = document.createElement("span"); l.className = "xp-label"; l.setAttribute("aria-hidden", "true"); l.textContent = label;
+  inner.append(l); el.append(inner);
+  el.classList.add("xp"); if (left) el.classList.add("left");
+  el.removeAttribute("data-tip");
+}
+$$(".reach a").forEach((a) => xp(a, a.dataset.tip || a.getAttribute("aria-label"), true));
+xp($("#totop"), "Back to top", true);
+$$(".profiles a").forEach((a) => xp(a, a.dataset.tip || a.getAttribute("aria-label")));
+$$(".cloud .cl").forEach((a) => xp(a, a.dataset.tip));
+
 /* ── Overlays: one scrim, the work details and the search sheet ── */
 const scrim = $("#scrim"), detail = $("#detail");
 let lastFocus = null, openEl = null;

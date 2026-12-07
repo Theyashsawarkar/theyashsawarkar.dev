@@ -39,7 +39,7 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   const logos = await page.locator("#cloud a.cl").count();
   assert.ok(logos >= 30, `logos in the cloud: ${logos}`);
   assert.match(await page.getAttribute("#cloud a.cl >> nth=0", "href"), /^https:\/\/\w+\.theyashsawarkar\.dev\/$/);
-  assert.ok(await page.getAttribute("#cloud a.cl >> nth=0", "data-tip"));
+  assert.ok((await page.textContent("#cloud a.cl >> nth=0 >> .xp-label")).trim().length > 0, "each logo carries its name");
   await shot("toolbox");
 
   // work: a timeline and a card per project; each card opens the project's own page
@@ -72,7 +72,17 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
       await page.hover(".tech >> nth=0"); await page.waitForTimeout(500);
       const during = await next.boundingBox();
       assert.ok(Math.abs(before.x - during.x) < 0.5 && Math.abs(before.y - during.y) < 0.5, "neighbour stays put on hover");
+      assert.ok(await page.locator(".tech >> nth=0 >> .xp-label").isVisible(), "the name slides out on hover");
       if (SHOTS && slug === "challenge-platform") await page.screenshot({ path: `${SHOTS}/${name}-stack-hover.png` });
+      // sweep the pointer slowly across a row: hover must never bounce back to an earlier tile (that bounce is the flicker)
+      const a = await page.locator(".tech >> nth=0").boundingBox(), b = await page.locator(".tech >> nth=3").boundingBox();
+      const seen = [];
+      for (let x = a.x + 10; x <= b.x + b.width - 10; x += 4) {
+        await page.mouse.move(x, a.y + a.height / 2); await page.waitForTimeout(25);
+        const i = await page.evaluate(() => [...document.querySelectorAll(".tech")].findIndex((t) => t.matches(":hover")));
+        if (i >= 0 && seen.at(-1) !== i) seen.push(i);
+      }
+      assert.deepEqual(seen, [...seen].sort((x, y) => x - y), `hover moved forward only: ${seen}`);
       await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await page.waitForTimeout(500);
       assert.ok(await page.isVisible("#totop.on"), "back-to-top shows after scrolling");
       await page.click("#totop"); await page.waitForTimeout(1600);

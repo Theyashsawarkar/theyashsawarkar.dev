@@ -944,3 +944,65 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .totop:hover{color:var(--ink);background:var(--glass2)}
 .totop:active{transform:scale(.92)}
 @media (max-width:700px){.totop{right:16px;bottom:calc(140px + env(safe-area-inset-bottom));width:46px;height:46px}}
+
+/* ── One hover for every lone icon: the pill slides open beside it, over its neighbours ── */
+.xp{position:relative;overflow:visible;isolation:auto}
+.xp-in{position:absolute;top:0;left:0;height:100%;min-width:100%;display:flex;align-items:center;justify-content:flex-start;gap:0;padding:0;
+  border-radius:inherit;white-space:nowrap;transition:background .35s var(--out),border-color .35s var(--out),box-shadow .35s var(--out),gap .45s var(--out),padding .45s var(--out)}
+.xp.left .xp-in{left:auto;right:0;flex-direction:row-reverse}
+.xp-label{display:block;max-width:0;opacity:0;overflow:hidden;font:500 13.5px/1 var(--sans);color:var(--ink);transition:max-width .5s var(--out),opacity .25s var(--out)}
+.xp:hover,.xp:focus-visible{z-index:20}
+.xp:hover .xp-label,.xp:focus-visible .xp-label{max-width:240px;opacity:1;transition:max-width .55s var(--out),opacity .35s .06s var(--out)}
+.xp:hover .xp-in,.xp:focus-visible .xp-in{gap:10px;padding-right:16px;background:rgba(36,37,43,.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px -10px rgba(0,0,0,.85)}
+.xp.left:hover .xp-in,.xp.left:focus-visible .xp-in{padding-right:0;padding-left:16px}
+@media (hover:none){.xp-label{display:none}}
+
+/* the stack tiles */
+.tech.xp{display:block;width:62px;height:62px;padding:0;background:none;border:0;box-shadow:none;transform:none;border-radius:20px}
+.tech.xp:hover,.tech.xp:focus-visible{background:none;border:0;transform:none}
+.tech.xp .xp-in{background:rgba(255,255,255,.045);border:1px solid var(--rim);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.tech.xp .tlogo{width:60px;flex:none;display:grid;place-items:center}
+.tech.xp:hover .xp-in,.tech.xp:focus-visible .xp-in{border-color:rgba(255,255,255,.18);padding-right:18px;gap:0}
+.tech.xp .tname{display:none}
+@media (max-width:700px){.tech.xp{width:54px;height:54px;border-radius:17px}.tech.xp .tlogo{width:52px}}
+
+/* the reach column and back-to-top: they grow to the left */
+.reach a.xp{display:block;width:44px;height:44px;border-radius:999px;transform:none}
+.reach a.xp:hover,.reach a.xp:focus-visible{background:none}
+.reach a.xp .xp-in{border-radius:999px}
+.reach a.xp svg{flex:none;width:44px;padding:0 13px;box-sizing:border-box}
+.reach a.xp:hover .xp-in,.reach a.xp:focus-visible .xp-in{border:1px solid rgba(255,255,255,.12)}
+.totop.xp .xp-in{border-radius:999px;justify-content:flex-end}
+.totop.xp svg{flex:none;width:52px;padding:0 17px;box-sizing:border-box}
+.totop.xp:hover .xp-in{border:1px solid rgba(255,255,255,.12)}
+.totop.xp:hover{background:none}
+
+/* contact profiles */
+.profiles a.xp{display:block;width:54px;height:54px;border-radius:999px;padding:0}
+.profiles a.xp .xp-in{border-radius:999px}
+.profiles a.xp i{margin:0;flex:none}
+.profiles a.xp:hover i{transform:none}
+.profiles a.xp:hover .xp-in{border:1px solid rgba(255,255,255,.12);padding-right:18px}
+
+/* toolbox cloud */
+.cloud .cl.xp{display:block;border-radius:18px}
+.cloud .cl.xp .xp-in{border-radius:16px}
+.cloud .cl.xp img{flex:none;width:52px}
+.cloud .cl.xp:hover img{transform:none}
+.cloud:hover .cl:not(:hover) img{opacity:1}
+.cloud .cl.xp:hover .xp-in{padding:0 16px 0 3px;border:1px solid rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){.xp-label,.xp-in{transition:none}}
+
+/* back to top: near-white, black arrow, a little left of and above the column's base */
+.totop{right:110px;bottom:calc(34px + env(safe-area-inset-bottom));background:none;border:0;box-shadow:none;color:#000}
+.totop.xp .xp-in{background:#f4f4f2;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 28px -10px rgba(0,0,0,.85);color:#000}
+.totop.xp .xp-label{color:#000}
+.totop.xp:hover .xp-in,.totop.xp:focus-visible .xp-in{background:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 34px -10px rgba(0,0,0,.9)}
+.totop:hover{color:#000}
+@media (max-width:700px){.totop{right:20px;bottom:calc(150px + env(safe-area-inset-bottom))}}
+.totop.xp{position:fixed}
+.cloud:hover .cl,.cloud:focus-within .cl{animation-play-state:paused}
+/* the open pill is always solid, so nothing shows through it */
+.xp.xp:hover > .xp-in,.xp.xp:focus-visible > .xp-in{background:rgb(36,37,43)}
+.totop.xp.xp:hover > .xp-in,.totop.xp.xp:focus-visible > .xp-in{background:#fff}
+.cloud .cl.xp:hover{z-index:30}

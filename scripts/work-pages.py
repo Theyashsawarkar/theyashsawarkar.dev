@@ -165,7 +165,8 @@ def svg_of(key):
 
 
 def icon(key):
-    return f'<li class="tech{" mono" if key in MONO else ""}" tabindex="0" aria-label="{E(T[key])}"><span class="tlogo">{svg_of(key)}</span><span class="tname" aria-hidden="true">{E(T[key])}</span></li>'
+    return (f'<li class="tech xp{" mono" if key in MONO else ""}" tabindex="0" aria-label="{E(T[key])}"><span class="xp-in">'
+            f'<span class="tlogo">{svg_of(key)}</span><span class="xp-label" aria-hidden="true">{E(T[key])}</span></span></li>')
 
 
 def visual(kind):

@@ -12,23 +12,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TECH = ROOT / "assets/tech"
 E = html.escape
-import json
-COLORS = json.loads((ROOT / "assets/tech/colors.json").read_text())
 
 # logo file in assets/tech -> name shown on hover
-T = {
-    "node": ("nodedotjs", "Node.js"), "express": ("express", "Express"), "mongo": ("mongodb", "MongoDB"), "redis": ("redis", "Redis"),
-    "react": ("react", "React"), "rn": ("react", "React Native"), "tailwind": ("tailwindcss", "Tailwind CSS"), "vite": ("vite", "Vite"),
-    "flutter": ("flutter", "Flutter"), "dart": ("dart", "Dart"), "gemini": ("googlegemini", "Gemini"), "razorpay": ("razorpay", "Razorpay"),
-    "payu": ("payu", "PayU"), "stripe": ("stripe", "Stripe"), "appstore": ("appstore", "App Store subscriptions"), "play": ("googleplay", "Google Play Billing"),
-    "firebase": ("firebase", "Firebase"), "bigquery": ("googlebigquery", "BigQuery"), "docker": ("docker", "Docker"), "gha": ("githubactions", "GitHub Actions"),
-    "nginx": ("nginx", "Nginx"), "ts": ("typescript", "TypeScript"), "trpc": ("trpc", "tRPC"), "drizzle": ("drizzle", "Drizzle ORM"),
-    "pg": ("postgresql", "PostgreSQL"), "expo": ("expo", "Expo"), "tanstack": ("tanstack", "TanStack Router"), "astro": ("astro", "Astro"),
-    "openrouter": ("openrouter", "OpenRouter"), "puppeteer": ("puppeteer", "Puppeteer"), "clamav": ("clamav", "ClamAV"), "aws": ("aws", "AWS"),
-    "lambda": ("aws-lambda", "AWS Lambda"), "s3": ("aws-s3", "Amazon S3"), "ec2": ("aws-ec2", "EC2 on Graviton (ARM)"), "mediaconvert": ("aws-mediaconvert", "AWS MediaConvert"),
-    "eventbridge": ("aws-eventbridge", "Amazon EventBridge"), "cloudwatch": ("aws-cloudwatch", "Amazon CloudWatch"), "ssm": ("aws-ssm", "AWS Systems Manager"),
-    "ecr": ("aws-ecr", "Amazon ECR"), "sns": ("aws-sns", "Amazon SNS"), "cloudfront": ("aws-cloudfront", "Amazon CloudFront"),
+T = {  # assets/tech/<key>.svg: the brands' own full-colour logos (Iconify "logos", official AWS icons, svgl, Wikimedia)
+    "node": "Node.js", "express": "Express", "mongo": "MongoDB", "redis": "Redis", "react": "React", "rn": "React Native",
+    "tailwind": "Tailwind CSS", "vite": "Vite", "flutter": "Flutter", "dart": "Dart", "gemini": "Gemini", "razorpay": "Razorpay",
+    "payu": "PayU", "stripe": "Stripe", "appstore": "App Store subscriptions", "play": "Google Play Billing", "firebase": "Firebase",
+    "bigquery": "BigQuery", "docker": "Docker", "gha": "GitHub Actions", "nginx": "Nginx", "ts": "TypeScript", "trpc": "tRPC",
+    "drizzle": "Drizzle ORM", "pg": "PostgreSQL", "expo": "Expo", "tanstack": "TanStack Router", "astro": "Astro", "openrouter": "OpenRouter",
+    "puppeteer": "Puppeteer", "clamav": "ClamAV", "aws": "AWS", "lambda": "AWS Lambda", "s3": "Amazon S3", "ec2": "EC2 on Graviton (ARM)",
+    "mediaconvert": "AWS Elemental MediaConvert", "eventbridge": "Amazon EventBridge", "cloudwatch": "Amazon CloudWatch",
+    "ssm": "AWS Systems Manager", "ecr": "Amazon ECR", "sns": "Amazon SNS", "cloudfront": "Amazon CloudFront",
 }
+FILE = {"rn": "react", "lambda": "aws-lambda", "s3": "aws-s3", "ec2": "aws-ec2", "mediaconvert": "aws-mediaconvert", "eventbridge": "aws-eventbridge",
+        "cloudwatch": "aws-cloudwatch", "ssm": "aws-ssm", "ecr": "aws-ecr", "sns": "aws-sns", "cloudfront": "aws-cloudfront"}
+MONO = {"express", "expo"}  # black-only brands: shown in their white, dark-mode form
 
 PROJECTS = [
     dict(
@@ -154,14 +152,20 @@ DOWN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="curr
 ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
+def svg_of(key):
+    svg = (TECH / f"{FILE.get(key, key)}.svg").read_text()
+    svg = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<title>.*?</title>|<desc>.*?</desc>", "", svg, flags=re.S)
+    svg = re.sub(r'(<svg[^>]*?)\s(width|height)="[^"]*"', r"\1", svg, count=1)
+    svg = re.sub(r'(<svg[^>]*?)\s(width|height)="[^"]*"', r"\1", svg, count=1)
+    # gradient ids must be unique per page: prefix them with the key
+    ids = set(re.findall(r'id="([^"]+)"', svg))
+    for i in ids:
+        svg = svg.replace(f'id="{i}"', f'id="{key}-{i}"').replace(f"url(#{i})", f"url(#{key}-{i})").replace(f'href="#{i}"', f'href="#{key}-{key}-{i}"'.replace(f"{key}-{key}-", f"{key}-"))
+    return svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1).strip()
+
+
 def icon(key):
-    f, name = T[key]
-    svg = (TECH / f"{f}.svg").read_text()
-    svg = re.sub(r"<title>.*?</title>", "", svg, flags=re.S)
-    svg = re.sub(r'\s(width|height)="[^"]*"', "", svg, count=2)
-    svg = svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
-    c = COLORS.get(f, "#f4f4f2")
-    return f'<li class="tech" style="--c:{c}" tabindex="0"><span class="tlogo">{svg}</span><span class="tname">{E(name)}</span></li>'
+    return f'<li class="tech{" mono" if key in MONO else ""}" tabindex="0" aria-label="{E(T[key])}"><span class="tlogo">{svg_of(key)}</span><span class="tname" aria-hidden="true">{E(T[key])}</span></li>'
 
 
 def visual(kind):
@@ -170,8 +174,7 @@ def visual(kind):
                  ("Finish", "Lambda: DB + cleanup", "lambda"), ("Play", "HLS + MP4 via CDN", "cloudfront")]
         items = ""
         for i, (a, b, k) in enumerate(steps):
-            svg = re.sub(r"<title>.*?</title>", "", (TECH / f"{T[k][0]}.svg").read_text(), flags=re.S)
-            items += f'<li style="--k:{i}"><span class="fi">{svg}</span><b>{E(a)}</b><small>{E(b)}</small></li>'
+            items += f'<li style="--k:{i}"><span class="fi">{svg_of(k)}</span><b>{E(a)}</b><small>{E(b)}</small></li>'
         return f'<figure class="viz flow" aria-label="Video pipeline"><ol>{items}</ol><figcaption>Each step is an event; nothing waits on a server.</figcaption></figure>'
     if kind == "modes":
         modes = [("Text", "Image"), ("Text", "Video"), ("Image", "Video"), ("Reference", "Video")]

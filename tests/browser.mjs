@@ -65,6 +65,19 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
     const first = await page.locator(".kpi [data-count]").first();
     assert.equal(await first.textContent(), Number(await first.getAttribute("data-count")).toLocaleString("en-US"), "the count lands on the real number");
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-p-${slug}-full.png`, fullPage: true });
+    if (name === "desktop") { // hovering a logo never moves its neighbours
+      const next = page.locator(".tech >> nth=1");
+      await page.locator(".tech >> nth=1").scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+      const before = await next.boundingBox();
+      await page.hover(".tech >> nth=0"); await page.waitForTimeout(500);
+      const during = await next.boundingBox();
+      assert.ok(Math.abs(before.x - during.x) < 0.5 && Math.abs(before.y - during.y) < 0.5, "neighbour stays put on hover");
+      if (SHOTS && slug === "challenge-platform") await page.screenshot({ path: `${SHOTS}/${name}-stack-hover.png` });
+      await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await page.waitForTimeout(500);
+      assert.ok(await page.isVisible("#totop.on"), "back-to-top shows after scrolling");
+      await page.click("#totop"); await page.waitForTimeout(1600);
+      assert.ok((await page.evaluate(() => scrollY)) < 5, "back at the top");
+    }
   }
   await page.goto(BASE + "/work/", { waitUntil: "networkidle" });
   await page.click('a.wcard[href="/work/challenge-platform/"] h2'); await page.waitForURL(/\/work\/challenge-platform\/$/);

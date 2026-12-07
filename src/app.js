@@ -499,3 +499,19 @@ for (const a of $$("[data-goto]")) a.addEventListener("click", (e) => {
   const el = document.getElementById(a.dataset.goto); if (!el) return;
   e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.goto); glideTo(el);
 });
+
+/* ── Back to the top: shows once you've scrolled, glides up ── */
+const totop = $("#totop");
+if (totop) {
+  const root = document.scrollingElement;
+  const sync = () => totop.classList.toggle("on", root.scrollHeight > innerHeight * 1.4 && scrollY > innerHeight * 0.6);
+  addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+  totop.addEventListener("click", () => {
+    const from = root.scrollTop; if (!from) return;
+    if (still) { root.scrollTop = 0; return; }
+    const dur = Math.min(1100, 450 + from * 0.25), t0 = performance.now();
+    const step = (now) => { const p = Math.min(1, (now - t0) / dur); root.scrollTop = from * (1 - (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+    ($("#main") || document.body).focus?.({ preventScroll: true });
+  });
+}

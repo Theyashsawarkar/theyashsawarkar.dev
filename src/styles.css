@@ -918,3 +918,29 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   .modes ol{grid-template-columns:repeat(2,1fr)}.flow.owned ol{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.js .badges li,.js .modes li{opacity:1;transform:none}}
 .modes i{margin:0 2px}.modes li{gap:12px}
+
+/* stack v3: real full-colour logos on calm glass; the name floats above, nothing else moves */
+.techs{gap:12px}
+.tech{position:relative;width:62px;min-width:0;height:62px;padding:0;gap:0;border-radius:20px;display:grid;place-items:center;justify-items:center;
+  background:rgba(255,255,255,.045);border:1px solid var(--rim);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:background .35s var(--out),border-color .35s var(--out),transform .45s var(--out)}
+.tech:hover,.tech:focus-visible{gap:0;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+.tlogo{width:30px;height:30px}
+.tlogo svg{width:30px;height:30px;display:block;object-fit:contain}
+.tech.mono .tlogo svg{filter:invert(1) brightness(1.1)}
+.tname{position:absolute;left:50%;bottom:calc(100% + 10px);max-width:none;opacity:0;pointer-events:none;white-space:nowrap;
+  padding:7px 12px;border-radius:12px;font:500 12.5px/1 var(--sans);color:var(--ink);background:rgba(28,29,34,.94);border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.8);transform:translate(-50%,4px);transition:opacity .2s var(--out),transform .35s var(--out);z-index:5}
+.tech:hover .tname,.tech:focus-visible .tname{max-width:none;opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.tech{gap:0}.tname{display:none}}
+@media (max-width:700px){.tech{width:54px;height:54px;border-radius:17px}.tlogo,.tlogo svg{width:26px;height:26px}}
+.flow .fi{width:30px;height:30px}
+.flow .fi svg{border-radius:7px}
+
+/* back to the top: a glass button beside the reach column */
+.totop{position:fixed;right:96px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);
+  opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transition:opacity .35s var(--out),transform .5s var(--spring),visibility 0s .5s,color .3s,background .3s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--out),transform .5s var(--spring),color .3s,background .3s}
+.totop:hover{color:var(--ink);background:var(--glass2)}
+.totop:active{transform:scale(.92)}
+@media (max-width:700px){.totop{right:16px;bottom:calc(140px + env(safe-area-inset-bottom));width:46px;height:46px}}

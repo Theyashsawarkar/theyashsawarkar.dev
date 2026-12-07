@@ -108,6 +108,7 @@ PROJECTS = [
         ],
         stack=[("Backend", ["node", "express", "mongo", "redis"]), ("Payments", ["appstore", "play", "stripe"]),
                ("Data", ["bigquery", "firebase"]), ("Documents", ["puppeteer"])],
+        stack_cols="1.2fr 1.45fr .8fr .8fr",
         aws=[("Media", ["s3", "mediaconvert"]), ("Events", ["lambda", "eventbridge"]), ("Delivery", ["cloudfront"])],
     ),
     dict(
@@ -139,7 +140,8 @@ PROJECTS = [
                  points=["5 apps (API, worker, web, docs, mobile) on 11 shared packages", "74 documentation pages, from architecture to runbooks", "Phase 2 of the plan, delivered slice by slice"]),
         ],
         stack=[("API", ["ts", "trpc", "drizzle", "pg", "redis"]), ("Web", ["react", "tanstack", "vite"]), ("Mobile", ["expo", "rn"]),
-               ("AI", ["openrouter"]), ("Docs", ["astro"]), ("Security", ["clamav"]), ("Ship", ["docker", "nginx", "gha"])],
+               ("AI", ["openrouter"]), ("Docs", ["astro"]), ("Security", ["clamav"]), ("Ship", ["docker", "nginx", "gha"], 2)],
+        stack_cols="1.4fr 1.25fr 1fr .9fr",
         aws=[("Run", ["ecr", "ssm"]), ("Storage", ["s3"])],
     ),
 ]
@@ -227,7 +229,7 @@ def project_page(p, nxt):
         {f'<ul class="pts">{pts}</ul>' if pts else ''}
       </div>
     </section>'''
-    stack = "".join(f'<div class="sg"><h4>{E(g)}</h4><ul class="chips">{"".join(icon(k) for k in ks)}</ul></div>' for g, ks in p["stack"])
+    stack = "".join(f'<div class="sg"{f' style="grid-column:span {grp[2]}"' if len(grp) > 2 else ""}><h4>{E(grp[0])}</h4><ul class="chips">{"".join(icon(k) for k in grp[1])}</ul></div>' for grp in p["stack"])
     stack += ('<div class="sg aws"><h4><span class="awsl">' + svg_of("aws") + '</span>Cloud</h4><div class="awsg">'
               + "".join(f'<div><small>{E(g)}</small><ul class="chips">{"".join(icon(k, True) for k in ks)}</ul></div>' for g, ks in p["aws"]) + "</div></div>")
     return f'''<article class="proj">
@@ -243,7 +245,7 @@ def project_page(p, nxt):
   <h2 class="p-h reveal">What I did</h2>
   {did}
   <h2 class="p-h reveal">Stack</h2>
-  <section class="stackgrid glass reveal">{stack}</section>
+  <section class="stackgrid glass reveal"{f' style="--cols:{p["stack_cols"]}"' if p.get("stack_cols") else ""}>{stack}</section>
 </article>
 {pager(p)}'''
 

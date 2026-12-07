@@ -208,7 +208,7 @@ if (tabs && hov && fine) {
 if (fine && !still) for (const b of $$(".mag")) {
   b.addEventListener("pointermove", (e) => {
     const r = b.getBoundingClientRect();
-    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.08}px, ${(e.clientY - r.top - r.height / 2) * 0.14}px)`;
   });
   b.addEventListener("pointerleave", () => { b.style.transform = ""; });
 }
@@ -360,4 +360,76 @@ if (fine && !still && document.body.classList.contains("inner")) {
     if (!run) { run = true; requestAnimationFrame(step); }
   }, { passive: false });
   addEventListener("scroll", () => { if (!run) y = goal = root.scrollTop; }, { passive: true });
+}
+
+/* ── Email: one click opens a menu right away (copy, Gmail, mail app) ── */
+const EMAIL = "theyashsawarkar@gmail.com";
+const triggers = $$("[data-email]");
+if (triggers.length) {
+  const ic = {
+    copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+    ok: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    gmail: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg>',
+    send: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5Z"/></svg>',
+  };
+  const menu = document.createElement("div");
+  menu.className = "mailmenu glass"; menu.setAttribute("role", "menu"); menu.setAttribute("aria-label", "Email " + EMAIL);
+  menu.innerHTML = `<div class="mm-head"><small>Email</small><b>${EMAIL}</b></div>
+    <button type="button" role="menuitem" data-act="copy"><i>${ic.copy}</i><span>Copy address</span></button>
+    <a role="menuitem" data-act="gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}" target="_blank" rel="noopener"><i>${ic.gmail}</i><span>Write in Gmail</span><small>new tab</small></a>
+    <a role="menuitem" data-act="app" href="mailto:${EMAIL}"><i>${ic.send}</i><span>Open mail app</span></a>`;
+  document.body.append(menu);
+  const items = $$("[role=menuitem]", menu);
+  let owner = null, closeT = 0;
+  const reset = () => {
+    const [c, , m] = items;
+    c.className = ""; c.querySelector("i").innerHTML = ic.copy; c.querySelector("span").textContent = "Copy address";
+    m.className = ""; m.querySelector("span").textContent = "Open mail app";
+  };
+  function place(t) {
+    const r = t.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight, gap = 12;
+    let x, y, o;
+    if (t.closest(".reach")) { x = r.left - w - gap; y = r.bottom - h; o = "100% 100%"; }
+    else if (r.bottom + gap + h < innerHeight - 90) { x = r.left + r.width / 2 - w / 2; y = r.bottom + gap; o = "50% 0"; }
+    else { x = r.left + r.width / 2 - w / 2; y = r.top - gap - h; o = "50% 100%"; }
+    x = Math.max(12, Math.min(innerWidth - w - 12, x)); y = Math.max(12, y);
+    menu.style.setProperty("--x", x + "px"); menu.style.setProperty("--y", y + "px"); menu.style.setProperty("--o", o);
+  }
+  function open(t) {
+    clearTimeout(closeT); reset();
+    if (owner && owner !== t) owner.setAttribute("aria-expanded", "false");
+    owner = t; t.setAttribute("aria-expanded", "true");
+    $("#tip")?.classList.remove("on");
+    if (!menu.classList.contains("on")) { menu.style.transition = "none"; place(t); menu.offsetWidth; menu.style.transition = ""; } else place(t);
+    menu.classList.add("on");
+    requestAnimationFrame(() => items[0].focus({ preventScroll: true }));
+  }
+  function close(back = true) {
+    if (!owner) return;
+    menu.classList.remove("on"); owner.setAttribute("aria-expanded", "false");
+    if (back) owner.focus({ preventScroll: true });
+    owner = null;
+  }
+  for (const t of triggers) t.addEventListener("click", (e) => { e.preventDefault(); owner === t ? close() : open(t); });
+  items[0].addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(EMAIL); } catch {
+      const ta = Object.assign(document.createElement("textarea"), { value: EMAIL }); document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    items[0].className = "done"; items[0].querySelector("i").innerHTML = ic.ok; items[0].querySelector("span").textContent = "Copied";
+    closeT = setTimeout(() => close(), 1100);
+  });
+  items[1].addEventListener("click", () => { closeT = setTimeout(() => close(false), 250); });
+  items[2].addEventListener("click", () => {
+    items[2].className = "busy"; items[2].querySelector("span").textContent = "Opening your mail app…";
+    closeT = setTimeout(() => close(false), 1800);
+  });
+  document.addEventListener("pointerdown", (e) => { if (owner && !menu.contains(e.target) && !e.target.closest("[data-email]")) close(false); });
+  menu.addEventListener("keydown", (e) => {
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus(); }
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+    if (e.key === "Tab") close(false);
+  });
+  addEventListener("resize", () => owner && place(owner));
+  addEventListener("scroll", () => owner && place(owner), { passive: true });
 }

@@ -75,6 +75,18 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await page.goto(BASE + "/contact/", { waitUntil: "networkidle" }); await page.waitForTimeout(1000);
   assert.match(await page.textContent("h1"), /build/);
   await shot("contact");
+  // the email opens a menu at once; copy confirms; Escape closes
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  await page.click(".contact [data-email]"); await page.waitForTimeout(450);
+  assert.ok(await page.isVisible(".mailmenu.on"), "email menu opens");
+  await shot("mailmenu");
+  await page.click('.mailmenu [data-act="copy"]'); await page.waitForTimeout(200);
+  assert.match(await page.textContent('.mailmenu [data-act="copy"]'), /Copied/);
+  await page.waitForTimeout(1400);
+  assert.ok(!(await page.isVisible(".mailmenu.on")), "menu closes after copying");
+  await page.click(".contact [data-email]"); await page.waitForTimeout(300);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(500);
+  assert.ok(!(await page.isVisible(".mailmenu.on")), "Escape closes the menu");
   await page.close();
 }
 await browser.close();

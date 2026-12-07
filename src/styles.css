@@ -550,3 +550,26 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .tip.instant{transition:none}
 @media (hover:none){.tip{display:none}}
 @media (prefers-reduced-motion:reduce){.tip{transition:opacity .15s}}
+
+/* the email menu: opens at once, three clear choices */
+.mailmenu{position:fixed;left:0;top:0;z-index:150;width:290px;padding:8px;border-radius:26px;background:rgba(30,31,36,.82);
+  opacity:0;visibility:hidden;transform:translate3d(var(--x,0),var(--y,0),0) scale(.94);transform-origin:var(--o,50% 0);
+  transition:opacity .22s var(--out),transform .5s var(--spring),visibility 0s .5s}
+.mailmenu.on{opacity:1;visibility:visible;transform:translate3d(var(--x,0),var(--y,0),0) scale(1);transition:opacity .22s var(--out),transform .5s var(--spring)}
+.mm-head{padding:10px 12px 12px;border-bottom:1px solid var(--rim);margin-bottom:6px}
+.mm-head small{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.mm-head b{display:block;font-weight:500;font-size:14.5px;margin-top:4px}
+.mailmenu [role=menuitem]{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 12px;border-radius:16px;font-size:14px;color:var(--ink2);text-align:left;transition:background .25s var(--out),color .25s var(--out)}
+.mailmenu [role=menuitem]:hover,.mailmenu [role=menuitem]:focus-visible{background:var(--glass-hi);color:var(--ink);outline:none}
+.mailmenu [role=menuitem] i{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--ink);flex:none;transition:background .3s var(--out),color .3s var(--out)}
+.mailmenu [role=menuitem] small{margin-left:auto;font:500 11px var(--mono);color:var(--ink4)}
+.mailmenu [role=menuitem].done{color:var(--green)}
+.mailmenu [role=menuitem].done i{background:rgba(142,226,166,.15);color:var(--green)}
+.mailmenu [role=menuitem].busy{color:var(--ink)}
+.mailmenu .busy i svg{animation:mm-send .9s var(--out) infinite alternate}
+@keyframes mm-send{to{transform:translate(2px,-2px)}}
+.contact .mail .go{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.mailmenu{transition:opacity .15s,visibility 0s .15s}.mailmenu .busy i svg{animation:none}}
+.go .chev,a:hover .go .chev,.go:hover .chev{transform:none;transition:transform .5s var(--spring)}
+.go[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.go[aria-expanded="true"]{transform:scale(.98)}

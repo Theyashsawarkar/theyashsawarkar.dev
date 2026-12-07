@@ -42,9 +42,10 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   assert.ok(await page.getAttribute("#cloud a.cl >> nth=0", "data-tip"));
   await shot("toolbox");
 
-  // work: a card opens its details, Escape closes them
-  await page.goto(BASE + "/work/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+  // work: a timeline and a card per project; each card opens the project's own page
+  await page.goto(BASE + "/work/", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
   await shot("work");
+  assert.equal(await page.locator(".tl-row").count(), 3);
   if (name === "desktop") { // the wheel glides to where it was sent
     await page.mouse.move(700, 400); await page.mouse.wheel(0, 300); await page.waitForTimeout(150);
     const mid = await page.evaluate(() => scrollY);
@@ -54,11 +55,19 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
     assert.ok(mid < end, "the scroll eases in, not jumps");
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
   }
-  await page.click('[data-work="aura"]'); await page.waitForTimeout(700);
-  assert.ok(await page.isVisible("#detail"));
-  assert.match(await page.textContent("#detail h2"), /challenge platform/);
-  await page.keyboard.press("Escape"); await page.waitForTimeout(600);
-  assert.ok(await page.isHidden("#detail"));
+  for (const slug of ["aura-arena", "womaty", "onadssuper"]) {
+    await page.goto(BASE + `/work/${slug}/`, { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+    assert.ok((await page.locator(".kpi").count()) >= 4, `${slug} shows its numbers`);
+    await shot(`p-${slug}`);
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 80)); } });
+    await page.waitForTimeout(1800);
+    const first = await page.locator(".kpi [data-count]").first();
+    assert.equal(await first.textContent(), Number(await first.getAttribute("data-count")).toLocaleString("en-US"), "the count lands on the real number");
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-p-${slug}-full.png`, fullPage: true });
+  }
+  await page.goto(BASE + "/work/", { waitUntil: "networkidle" });
+  await page.click('a.wcard[href="/work/womaty/"]'); await page.waitForURL(/\/work\/womaty\/$/);
+  assert.match(await page.textContent("h1"), /Womaty/);
 
   await page.goto(BASE + "/contact/", { waitUntil: "networkidle" }); await page.waitForTimeout(1000);
   assert.match(await page.textContent("h1"), /build/);

@@ -461,3 +461,21 @@ if (triggers.length) {
   addEventListener("resize", () => owner && place(owner));
   addEventListener("scroll", () => owner && place(owner), { passive: true });
 }
+
+/* ── Numbers count up the first time they are seen ── */
+const counters = $$("[data-count]");
+if (counters.length) {
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const run = (el) => {
+    const to = +el.dataset.count; if (still || !to) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1400 + Math.min(900, to);
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(to * e);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = "0"; requestAnimationFrame(tick);
+  };
+  const co = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), { threshold: 0.6 });
+  counters.forEach((el) => co.observe(el));
+}

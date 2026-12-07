@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura Arena · Yash Sawarkar</title>
+<meta name="description" content="A video challenge app: players compete, creators earn from every player, brands run AI ad contests. I built most of its backend and admin, its AI studio, and the cloud it runs on.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Aura Arena · Yash Sawarkar">
+<meta property="og:description" content="A video challenge app: players compete, creators earn from every player, brands run AI ad contests. I built most of its backend and admin, its AI studio, and the cloud it runs on.">
+<meta property="og:url" content="https://portfolio.theyashsawarkar.dev/work/aura-arena/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/src/app.js"></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="inner work-index">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+
+<main id="main" class="wrap">
+<article class="proj">
+  <a class="back pill glass" href="/work/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+  <header class="p-hero">
+    <p class="eyebrow">Jun 2026 – now · <span class="st st-now">Now</span></p>
+    <h1 class="big">Aura Arena</h1>
+    <p class="role">Main backend developer · admin, AI studio, cloud</p>
+    <p class="lede">A video challenge app: players compete, creators earn from every player, brands run AI ad contests. I built most of its backend and admin, its AI studio, and the cloud it runs on.</p>
+  </header>
+  <div class="cover p-cover art-aura reveal" aria-hidden="true"><div class="mini board glass"><div class="bh"><b>Leaderboard</b><small>This week · India</small></div><div class="row me"><span>1</span><i style="--h:22"></i><b>4,820</b></div><div class="row"><span>2</span><i style="--h:200"></i><b>4,610</b></div><div class="row"><span>3</span><i style="--h:320"></i><b>4,395</b></div><div class="row"><span>4</span><i style="--h:150"></i><b>3,980</b></div></div><div class="mini badge glass"><b>#0042</b><small>Founding 1,000</small></div></div>
+  <section class="kpis" aria-label="In numbers"><div class="kpi reveal"><b><span data-count="1105">1,105</span></b><span>commits</span><small>across API, admin and app</small></div><div class="kpi reveal"><b><span data-count="250">250</span></b><span>pull requests</span><small>merged</small></div><div class="kpi reveal"><b><span data-count="77">77</span>%</b><span>lower server bill</span><small>$96 → $22 a month</small></div><div class="kpi reveal"><b><span data-count="169">169</span></b><span>decision records</span><small>every why, written down</small></div><div class="kpi reveal"><b><span data-count="3">3</span></b><span>apps</span><small>API, admin, Flutter</small></div><div class="kpi reveal"><b><span data-count="2">2</span></b><span>payment gateways</span><small>Razorpay, PayU on standby</small></div></section>
+  <h2 class="p-h reveal">What I did</h2>
+  
+    <section class="did reveal">
+      <span class="no">01</span>
+      <div>
+        <h3>An AI creator studio</h3>
+        <p>Creators go from script to images to video inside the app. Every AI action is metered and billed from provider prices that sync themselves, and storyboard keyframes are pinned one per scene.</p>
+        
+        <ul><li>Gemini judges each submission against 6–8 rubric categories with a strict output schema</li><li>Brands write the categories themselves when the model fails</li><li>Admins see an AI bill and the money behind every campaign</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">02</span>
+      <div>
+        <h3>Payments that never lose an order</h3>
+        <p>Brands pay through Razorpay; the webhook reads every payment back from Razorpay before it believes it, so a paid order is never dropped. PayU waits on standby, and an admin can switch it live in a click.</p>
+        
+        <ul><li>Full-page checkout and return for brand payments</li><li>Credit ledger, payouts and prize coupons that add up</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">03</span>
+      <div>
+        <h3>A 77% smaller AWS bill</h3>
+        <p>Production moved to ARM (Graviton), builds moved off the server into GitHub Actions, and idle servers were removed, with a staged cutover and a rollback script.</p>
+        <figure class="viz cost reveal" aria-label="Monthly server bill"><ol><li style="--v:1.0000;--k:0"><span>Before</span><i></i><b>$96.45</b><small>t3.large + idle servers</small></li><li style="--v:0.2262;--k:1"><span>After the move</span><i></i><b>$21.82</b><small>Graviton, builds in CI</small></li><li style="--v:0.1642;--k:2"><span>With a reservation</span><i></i><b>$15.84</b><small>one-year term</small></li></ol><figcaption>Monthly server bill, before tax</figcaption></figure>
+        <ul><li>$15.84 a month with a one-year reservation</li><li>Monitoring added at $0, inside CloudWatch&#x27;s free tier</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">04</span>
+      <div>
+        <h3>Security, tightened</h3>
+        <p>Closed a full authentication bypass in an app-review sign-in shortcut, and made roles hold up everywhere.</p>
+        
+        <ul><li>Tokens refreshed with the new role on promotion; expired tokens refused on public reads</li><li>Super admin and scoped admins, with audit logs</li><li>Rate limits; blocked accounts stay hidden</li><li>Deploys over AWS Systems Manager: no SSH open</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">05</span>
+      <div>
+        <h3>Observability</h3>
+        <p>Memory, disk and every container measured each minute, with alarms that wake someone before users notice.</p>
+        
+        <ul><li>5 CloudWatch alarms and a dashboard</li><li>Structured logs through the media pipeline</li><li>CI checks every deploy, alarms on failure and rolls back on its own</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">06</span>
+      <div>
+        <h3>The product around it</h3>
+        <p>A creator economy (Aura per player, a numbered Founding 1,000 badge), regional leaderboards, referrals, and engagement counters buffered in Redis.</p>
+        
+        
+      </div>
+    </section>
+  <h2 class="p-h reveal">Stack</h2>
+  <section class="stackgrid glass reveal"><div class="sg"><h4>Backend</h4><p class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Redis</span></p></div><div class="sg"><h4>Web</h4><p class="stack"><span>React 19</span><span>Tailwind</span><span>Vite</span></p></div><div class="sg"><h4>Mobile</h4><p class="stack"><span>Flutter</span><span>Dart</span></p></div><div class="sg"><h4>AI</h4><p class="stack"><span>Gemini</span><span>AI video</span><span>Structured output</span></p></div><div class="sg"><h4>Payments</h4><p class="stack"><span>Razorpay</span><span>PayU</span></p></div><div class="sg"><h4>Cloud</h4><p class="stack"><span>EC2 Graviton</span><span>ECR</span><span>Systems Manager</span><span>S3</span><span>MediaConvert</span><span>Lambda</span><span>CloudWatch</span><span>SNS</span></p></div><div class="sg"><h4>Ship</h4><p class="stack"><span>Docker</span><span>GitHub Actions</span><span>Nginx</span></p></div></section>
+  <a class="next glass lit reveal" href="/work/womaty/"><small>Next project</small><b>Womaty</b><span class="go">Open <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+</article>
+</main>
+
+<nav class="dock glass" aria-label="Pages">
+  <a class="brand" href="/" aria-label="Yash Sawarkar, home"><img src="/assets/mark.svg" alt="" width="30" height="30"></a>
+  <div class="tabs"><span class="hov" aria-hidden="true"></span><a href="/"><span>Home</span></a><a href="/what-i-do/"><span>What I do</span></a><a href="/work/" class="on" aria-current="page"><span class=ind></span><span>Work</span></a><a href="/projects/"><span>Projects</span></a><a href="/contact/"><span>Contact</span></a></div>
+</nav>
+<aside class="reach glass" aria-label="Reach me">
+  <a href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener" aria-label="GitHub, @theyashsawarkar" data-tip="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a href="https://www.linkedin.com/in/theyashsawarkar/" target="_blank" rel="noopener" aria-label="LinkedIn, theyashsawarkar" data-tip="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a>
+  <a href="https://x.com/theyashsawarkar" target="_blank" rel="noopener" aria-label="X, @theyashsawarkar" data-tip="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/></svg></a>
+  <a href="mailto:theyashsawarkar@gmail.com" aria-label="Email theyashsawarkar@gmail.com" data-tip="Email" data-email aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></a>
+</aside>
+
+<footer class="foot">
+  <span>Yash Sawarkar · full-stack developer</span>
+</footer>
+<div class="toast glass" id="toast" role="status"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

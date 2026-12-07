@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Womaty · Yash Sawarkar</title>
+<meta name="description" content="A social commerce app with a short-video feed. I built how its videos are processed, how they are ranked, and how people pay, on phones and on the web.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Womaty · Yash Sawarkar">
+<meta property="og:description" content="A social commerce app with a short-video feed. I built how its videos are processed, how they are ranked, and how people pay, on phones and on the web.">
+<meta property="og:url" content="https://portfolio.theyashsawarkar.dev/work/womaty/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/src/app.js"></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="inner work-index">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+
+<main id="main" class="wrap">
+<article class="proj">
+  <a class="back pill glass" href="/work/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+  <header class="p-hero">
+    <p class="eyebrow">Nov 2025 – May 2026 · <span class="st st-shipped">Shipped</span></p>
+    <h1 class="big">Womaty</h1>
+    <p class="role">Backend developer · payments, video, ranking</p>
+    <p class="lede">A social commerce app with a short-video feed. I built how its videos are processed, how they are ranked, and how people pay, on phones and on the web.</p>
+  </header>
+  <div class="cover p-cover art-feed reveal" aria-hidden="true"><div class="mini reels"><i></i><i></i><i></i></div></div>
+  <section class="kpis" aria-label="In numbers"><div class="kpi reveal"><b><span data-count="347">347</span></b><span>commits</span><small>backend, pipeline, messaging</small></div><div class="kpi reveal"><b><span data-count="3">3</span></b><span>payment rails</span><small>App Store, Google Play, Stripe</small></div><div class="kpi reveal"><b><span data-count="6">6</span></b><span>ranking signals</span><small>from BigQuery analytics</small></div><div class="kpi reveal"><b><span data-count="36">36</span> h</b><span>freshness decay</span><small>new videos get their chance</small></div><div class="kpi reveal"><b><span data-count="0">0</span></b><span>servers</span><small>in the video pipeline</small></div><div class="kpi reveal"><b><span data-count="7">7</span></b><span>months</span><small>Nov 2025 – May 2026</small></div></section>
+  <h2 class="p-h reveal">What I did</h2>
+  
+    <section class="did reveal">
+      <span class="no">01</span>
+      <div>
+        <h3>Payments on mobile and web</h3>
+        <p>Subscriptions through the App Store and Google Play, verified on the server, and Stripe on the web.</p>
+        
+        <ul><li>Restores that can&#x27;t be transferred to another account</li><li>Grace periods, and expiry reminders by cron</li><li>Prices synced from both stores; free trials tied to the device</li><li>Orders, payments and PDF invoices with VAT</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">02</span>
+      <div>
+        <h3>A serverless video pipeline</h3>
+        <p>Video processing moved off the API server into an event-driven pipeline that scales to zero.</p>
+        <figure class="viz flow reveal" aria-label="Video pipeline"><ol><li style="--k:0"><b>Upload</b><small>S3, raw</small></li><li style="--k:1"><b>Start</b><small>Lambda</small></li><li style="--k:2"><b>Transcode</b><small>MediaConvert</small></li><li style="--k:3"><b>Done</b><small>EventBridge</small></li><li style="--k:4"><b>Finish</b><small>Lambda: DB + cleanup</small></li><li style="--k:5"><b>Play</b><small>HLS + MP4 via CDN</small></li></ol><figcaption>Every step is an event; nothing waits on a server.</figcaption></figure>
+        <ul><li>HLS and MP4 outputs behind signed CDN cookies</li><li>Retries, edge cases and clear logs</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">03</span>
+      <div>
+        <h3>Analytics-based ranking</h3>
+        <p>Every video gets a hybrid score, computed by cron from BigQuery analytics and patched into Firebase for the feed.</p>
+        <figure class="viz weights reveal" aria-label="Engagement weights"><div class="wbar"><span style="--w:45;--k:0"><b>45%</b><small>Completion</small></span><span style="--w:20;--k:1"><b>20%</b><small>Watch time</small></span><span style="--w:15;--k:2"><b>15%</b><small>Likes</small></span><span style="--w:10;--k:3"><b>10%</b><small>Shares</small></span><span style="--w:10;--k:4"><b>10%</b><small>Rewatches</small></span></div><figcaption>score = freshness × engagement − 2 × (reports, hides)</figcaption></figure>
+        <ul><li>Reports and hides pull a video down; under 80 views it is protected</li><li>Recency decays over 36 hours</li><li>Feed guardrails for freshness, creator diversity and language</li><li>&quot;Not interested&quot; is respected</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">04</span>
+      <div>
+        <h3>Notifications and safety</h3>
+        <p>Push for likes and subscription events in every app language, including Brazilian Portuguese.</p>
+        
+        <ul><li>Forgot-password rate limiter on atomic Redis operations</li><li>Permanent deletion for GDPR</li></ul>
+      </div>
+    </section>
+  <h2 class="p-h reveal">Stack</h2>
+  <section class="stackgrid glass reveal"><div class="sg"><h4>Backend</h4><p class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Redis</span></p></div><div class="sg"><h4>Payments</h4><p class="stack"><span>App Store Server API</span><span>Google Play Billing</span><span>Stripe</span></p></div><div class="sg"><h4>Video</h4><p class="stack"><span>S3</span><span>Lambda</span><span>MediaConvert</span><span>EventBridge</span><span>CDN signed cookies</span></p></div><div class="sg"><h4>Data</h4><p class="stack"><span>BigQuery</span><span>Firebase</span></p></div><div class="sg"><h4>Other</h4><p class="stack"><span>FCM</span><span>Puppeteer</span></p></div></section>
+  <a class="next glass lit reveal" href="/work/onadssuper/"><small>Next project</small><b>OnadsSuper</b><span class="go">Open <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+</article>
+</main>
+
+<nav class="dock glass" aria-label="Pages">
+  <a class="brand" href="/" aria-label="Yash Sawarkar, home"><img src="/assets/mark.svg" alt="" width="30" height="30"></a>
+  <div class="tabs"><span class="hov" aria-hidden="true"></span><a href="/"><span>Home</span></a><a href="/what-i-do/"><span>What I do</span></a><a href="/work/" class="on" aria-current="page"><span class=ind></span><span>Work</span></a><a href="/projects/"><span>Projects</span></a><a href="/contact/"><span>Contact</span></a></div>
+</nav>
+<aside class="reach glass" aria-label="Reach me">
+  <a href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener" aria-label="GitHub, @theyashsawarkar" data-tip="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a href="https://www.linkedin.com/in/theyashsawarkar/" target="_blank" rel="noopener" aria-label="LinkedIn, theyashsawarkar" data-tip="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a>
+  <a href="https://x.com/theyashsawarkar" target="_blank" rel="noopener" aria-label="X, @theyashsawarkar" data-tip="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/></svg></a>
+  <a href="mailto:theyashsawarkar@gmail.com" aria-label="Email theyashsawarkar@gmail.com" data-tip="Email" data-email aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></a>
+</aside>
+
+<footer class="foot">
+  <span>Yash Sawarkar · full-stack developer</span>
+</footer>
+<div class="toast glass" id="toast" role="status"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

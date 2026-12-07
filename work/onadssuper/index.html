@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OnadsSuper · Yash Sawarkar</title>
+<meta name="description" content="An AI-run workspace for an ad agency and its clients: Jira on steroids, where briefs, reviews and approvals are shared with the client and AI does the first draft.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="OnadsSuper · Yash Sawarkar">
+<meta property="og:description" content="An AI-run workspace for an ad agency and its clients: Jira on steroids, where briefs, reviews and approvals are shared with the client and AI does the first draft.">
+<meta property="og:url" content="https://portfolio.theyashsawarkar.dev/work/onadssuper/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/src/app.js"></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="inner work-index">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+
+<main id="main" class="wrap">
+<article class="proj">
+  <a class="back pill glass" href="/work/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+  <header class="p-hero">
+    <p class="eyebrow">Oct 2026 – now · <span class="st st-building">Building</span></p>
+    <h1 class="big">OnadsSuper</h1>
+    <p class="role">Main developer · full stack</p>
+    <p class="lede">An AI-run workspace for an ad agency and its clients: Jira on steroids, where briefs, reviews and approvals are shared with the client and AI does the first draft.</p>
+  </header>
+  <div class="cover p-cover art-campaign reveal" aria-hidden="true"><div class="mini pins"><i style="--x:22%;--y:30%">1</i><i style="--x:64%;--y:52%">2</i><i style="--x:40%;--y:74%">3</i></div></div>
+  <section class="kpis" aria-label="In numbers"><div class="kpi reveal"><b><span data-count="322">322</span></b><span>commits</span><small>most of the codebase</small></div><div class="kpi reveal"><b><span data-count="24">24</span></b><span>security reviews</span><small>one per slice</small></div><div class="kpi reveal"><b><span data-count="84">84</span></b><span>findings</span><small>fixed and confirmed</small></div><div class="kpi reveal"><b><span data-count="5">5</span></b><span>apps</span><small>API, worker, web, docs, mobile</small></div><div class="kpi reveal"><b><span data-count="11">11</span></b><span>shared packages</span><small>typed end to end</small></div><div class="kpi reveal"><b><span data-count="2">2</span></b><span>sides</span><small>agency and client, one record</small></div></section>
+  <h2 class="p-h reveal">What I did</h2>
+  
+    <section class="did reveal">
+      <span class="no">01</span>
+      <div>
+        <h3>Client flows</h3>
+        <p>The client is in the room: either side writes the brief and the other decides, with discussions that are client-only, agency-only or shared.</p>
+        
+        <ul><li>Role-based home with next actions</li><li>A workspace per client, opened by agency admins</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">02</span>
+      <div>
+        <h3>Jira on steroids</h3>
+        <p>A campaign workboard with assignments, dependencies and drag between columns, built around the campaign rather than the ticket.</p>
+        
+        <ul><li>Ideas with branches and recorded decisions</li><li>Comments with mentions and change requests</li><li>Activity feed and an inbox with importance levels</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">03</span>
+      <div>
+        <h3>AI in the loop</h3>
+        <p>OpenRouter as the AI gateway: briefs drafted with AI on both sides, and assets found by meaning, not just keywords.</p>
+        
+        
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">04</span>
+      <div>
+        <h3>Assets done right</h3>
+        <p>Resumable uploads, each scanned for its real type, malware and checksum, then versioned and reviewed in place.</p>
+        
+        <ul><li>Immutable versions with compare</li><li>Review comments pinned to boxes, moments and quotes</li><li>Channel variants, export packages and Google Drive import with rights</li></ul>
+      </div>
+    </section>
+    <section class="did reveal">
+      <span class="no">05</span>
+      <div>
+        <h3>Security by default</h3>
+        <p>Every slice ships with a written security review; every finding is fixed and confirmed at a commit before merge.</p>
+        
+        <ul><li>Least-privilege container networks</li><li>Short-lived role credentials; staging on AWS with SSM deploys</li></ul>
+      </div>
+    </section>
+  <h2 class="p-h reveal">Stack</h2>
+  <section class="stackgrid glass reveal"><div class="sg"><h4>API</h4><p class="stack"><span>TypeScript</span><span>tRPC</span><span>Drizzle</span><span>PostgreSQL</span><span>BullMQ</span></p></div><div class="sg"><h4>Web</h4><p class="stack"><span>React</span><span>TanStack Router</span><span>Vite</span></p></div><div class="sg"><h4>Mobile</h4><p class="stack"><span>Expo</span><span>React Native</span></p></div><div class="sg"><h4>AI</h4><p class="stack"><span>OpenRouter</span><span>Embeddings</span></p></div><div class="sg"><h4>Docs</h4><p class="stack"><span>Astro</span></p></div><div class="sg"><h4>Cloud</h4><p class="stack"><span>AWS ECR</span><span>Systems Manager</span><span>S3</span><span>ClamAV</span></p></div><div class="sg"><h4>Ship</h4><p class="stack"><span>Docker</span><span>Nginx</span><span>GitHub Actions</span></p></div></section>
+  <a class="next glass lit reveal" href="/work/aura-arena/"><small>Next project</small><b>Aura Arena</b><span class="go">Open <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+</article>
+</main>
+
+<nav class="dock glass" aria-label="Pages">
+  <a class="brand" href="/" aria-label="Yash Sawarkar, home"><img src="/assets/mark.svg" alt="" width="30" height="30"></a>
+  <div class="tabs"><span class="hov" aria-hidden="true"></span><a href="/"><span>Home</span></a><a href="/what-i-do/"><span>What I do</span></a><a href="/work/" class="on" aria-current="page"><span class=ind></span><span>Work</span></a><a href="/projects/"><span>Projects</span></a><a href="/contact/"><span>Contact</span></a></div>
+</nav>
+<aside class="reach glass" aria-label="Reach me">
+  <a href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener" aria-label="GitHub, @theyashsawarkar" data-tip="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a href="https://www.linkedin.com/in/theyashsawarkar/" target="_blank" rel="noopener" aria-label="LinkedIn, theyashsawarkar" data-tip="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a>
+  <a href="https://x.com/theyashsawarkar" target="_blank" rel="noopener" aria-label="X, @theyashsawarkar" data-tip="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/></svg></a>
+  <a href="mailto:theyashsawarkar@gmail.com" aria-label="Email theyashsawarkar@gmail.com" data-tip="Email" data-email aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></a>
+</aside>
+
+<footer class="foot">
+  <span>Yash Sawarkar · full-stack developer</span>
+</footer>
+<div class="toast glass" id="toast" role="status"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

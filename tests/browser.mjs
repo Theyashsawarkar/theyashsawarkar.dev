@@ -6,7 +6,7 @@ const require = createRequire(process.env.PW_DIR || `${process.env.HOME}/.cache/
 const { chromium } = require("playwright-core");
 const BASE = (process.env.URL || "http://127.0.0.1:4173/").replace(/\/$/, "");
 const SHOTS = process.env.SHOTS;
-const browser = await chromium.launch({ executablePath: "/usr/bin/chromium" });
+const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", args: ["--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-blocklist", "--enable-gpu"] });
 const errors = [];
 for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport: vp, deviceScaleFactor: name === "phone" ? 2 : 1 });
@@ -26,9 +26,9 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   const on = () => page.evaluate(() => document.querySelector(".slot.on")?.dataset.i);
   assert.equal(await on(), "0");
   await shot("what");
-  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(900);
+  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(1600);
   assert.equal(await on(), "1");
-  await page.click('#dots button[data-i="4"]'); await page.waitForTimeout(1100);
+  await page.click('#dots button[data-i="4"]'); await page.waitForTimeout(2400);
   assert.equal(await on(), "4");
   await shot("what-4");
 

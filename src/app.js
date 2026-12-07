@@ -165,37 +165,77 @@ document.addEventListener("pointermove", (e) => {
 }, { passive: true });
 
 
-requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(pointer: fine)").matches;
+const lerp = (a, b, t) => a + (b - a) * t;
 
-/* ── Home: the name leans toward the pointer, a little ── */
+/* ── Home: the name arrives letter by letter, then leans toward the pointer ── */
 const name = $("#name");
-if (name && !still && matchMedia("(pointer: fine)").matches) {
-  document.body.style.perspective = "1400px";
-  addEventListener("pointermove", (e) => {
-    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    name.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 6}deg) translateZ(0)`;
-  }, { passive: true });
+if (name) {
+  let k = 0;
+  for (const w of $$(".w", name)) {
+    const host = w.querySelector("em") || w;
+    host.innerHTML = [...host.textContent].map((ch) => `<span class="ch" aria-hidden="true" style="--i:${k++}">${esc(ch)}</span>`).join("");
+  }
+  $$(".skills-line li").forEach((li, i) => li.style.setProperty("--i", i));
+  if (!still && fine) {
+    let tx = 0, ty = 0, x = 0, y = 0, run = false;
+    let last = 0;
+    const tick = (now) => {
+      const f = 1 - Math.exp(-Math.min(64, now - (last || now - 16)) / 260); last = now;
+      x = lerp(x, tx, f); y = lerp(y, ty, f);
+      name.style.transform = `perspective(1400px) rotateY(${x * 6}deg) rotateX(${-y * 5}deg) translate3d(${x * -10}px, ${y * -6}px, 0)`;
+      if (Math.abs(x - tx) + Math.abs(y - ty) > 0.0005) requestAnimationFrame(tick); else { run = false; last = 0; }
+    };
+    addEventListener("pointermove", (e) => {
+      tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
+      if (!run) { run = true; requestAnimationFrame(tick); }
+    }, { passive: true });
+  }
 }
 
-/* ── What I do: cards on an arc, scrolled sideways ── */
+/* ── The dock: a soft highlight glides to the tab under the pointer ── */
+const tabs = $(".tabs"), hov = $(".tabs .hov");
+if (tabs && hov && fine) {
+  for (const a of $$("a", tabs)) a.addEventListener("pointerenter", () => {
+    hov.style.width = `${a.offsetWidth}px`; hov.style.transform = `translateX(${a.offsetLeft}px)`;
+    if (!hov.classList.contains("on")) { hov.style.transition = "none"; hov.offsetWidth; hov.style.transition = ""; hov.classList.add("on"); }
+  });
+  tabs.addEventListener("pointerleave", () => hov.classList.remove("on"));
+}
+
+/* ── Magnetic buttons: they lean a little toward the pointer ── */
+if (fine && !still) for (const b of $$(".mag")) {
+  b.addEventListener("pointermove", (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+  });
+  b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+}
+
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
+
+/* ── What I do: cards on an arc. Mouse and trackpad glide (we animate); touch uses native snap. ── */
 const arc = $("#arc");
 if (arc) {
   const slots = $$(".slot", arc), dots = $$("#dots button");
+  slots.forEach((el, i) => el.firstElementChild.style.setProperty("--k", i));
   let cur = -1;
-  const R = 1800; // radius of the arc, px
+  const R = 1800; // the arc's radius, px
+  const step = () => (slots[1] ? slots[1].offsetLeft - slots[0].offsetLeft : 1);
+  const centre = (i) => slots[i].offsetLeft + slots[i].offsetWidth / 2 - arc.clientWidth / 2;
+  const maxLeft = () => arc.scrollWidth - arc.clientWidth;
+  const nearest = (left) => Math.max(0, Math.min(slots.length - 1, Math.round((left - centre(0)) / step())));
   function layout() {
-    const mid = arc.scrollLeft + arc.clientWidth / 2;
-    const step = slots[1] ? slots[1].offsetLeft - slots[0].offsetLeft : 1;
+    const mid = arc.scrollLeft + arc.clientWidth / 2, st = step();
     let best = 0, bestD = 1e9;
     slots.forEach((el, i) => {
-      const d = (el.offsetLeft + el.offsetWidth / 2 - mid) / step; // cards away from centre
+      const d = (el.offsetLeft + el.offsetWidth / 2 - mid) / st;
       if (Math.abs(d) < Math.abs(bestD)) { bestD = d; best = i; }
       if (still) return;
       const th = Math.max(-60, Math.min(60, d * 11)) * Math.PI / 180;
-      const x = 0, y = R * (1 - Math.cos(th));
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${th}rad) scale(${1 - Math.min(Math.abs(d), 3) * 0.05})`;
-      el.style.opacity = String(Math.max(0.15, 1 - Math.abs(d) * 0.28));
+      el.style.transform = `translate3d(0, ${(R * (1 - Math.cos(th))).toFixed(2)}px, 0) rotate(${th.toFixed(4)}rad) scale(${(1 - Math.min(Math.abs(d), 3) * 0.05).toFixed(4)})`;
+      el.style.opacity = (Math.max(0.12, 1 - Math.abs(d) * 0.3)).toFixed(3);
     });
     if (best !== cur) {
       cur = best;
@@ -203,37 +243,50 @@ if (arc) {
       dots.forEach((b, i) => { b.classList.toggle("on", i === cur); b.setAttribute("aria-current", String(i === cur)); });
     }
   }
-  const go = (i) => {
-    i = Math.max(0, Math.min(slots.length - 1, i));
-    const el = slots[i];
-    arc.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - arc.clientWidth / 2, behavior: still ? "auto" : "smooth" });
+  // one animation loop that runs only while moving
+  let pos = arc.scrollLeft, target = pos, running = false, settle = 0, last = 0;
+  const loop = (now) => {
+    const dt = Math.min(64, now - (last || now - 16)); last = now;
+    pos = lerp(pos, target, 1 - Math.exp(-dt / 190)); // same feel at 60 Hz and 120 Hz
+    if (Math.abs(target - pos) < 0.4) pos = target;
+    arc.scrollLeft = pos; layout();
+    if (pos !== target) requestAnimationFrame(loop); else { running = false; last = 0; }
   };
-  let raf = 0;
-  arc.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; layout(); }); }, { passive: true });
-  addEventListener("resize", () => { layout(); go(cur); });
-  // a vertical wheel turns the arc
-  arc.addEventListener("wheel", (e) => {
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    e.preventDefault();
-    arc.scrollBy({ left: e.deltaY * (e.deltaMode === 1 ? 40 : 1), behavior: "auto" });
-  }, { passive: false });
-  // drag with the mouse (touch scrolls natively)
-  let drag = null;
-  arc.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    drag = { x: e.clientX, left: arc.scrollLeft, moved: false };
-  });
-  addEventListener("pointermove", (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; arc.classList.add("drag"); }
-    if (drag.moved) arc.scrollLeft = drag.left - dx;
-  });
-  addEventListener("pointerup", () => {
-    if (!drag) return;
-    const moved = drag.moved; drag = null;
-    if (moved) { arc.classList.remove("drag"); layout(); go(cur); arc.addEventListener("click", (e) => e.stopPropagation(), { capture: true, once: true }); }
-  });
+  const glide = (to) => { target = Math.max(0, Math.min(maxLeft(), to)); if (still) { pos = target; arc.scrollLeft = pos; layout(); return; } if (!running) { running = true; pos = arc.scrollLeft; requestAnimationFrame(loop); } };
+  const go = (i) => glide(centre(Math.max(0, Math.min(slots.length - 1, i))));
+  const settleSoon = (ms = 140) => { clearTimeout(settle); settle = setTimeout(() => go(nearest(target)), ms); };
+
+  arc.addEventListener("scroll", () => { if (!running) { pos = target = arc.scrollLeft; layout(); } }, { passive: true });
+  addEventListener("resize", () => { go(cur); });
+  if (fine) {
+    arc.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      glide(target + d * (e.deltaMode === 1 ? 32 : 1) * 1.1);
+      settleSoon(160);
+    }, { passive: false });
+    let drag = null;
+    arc.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, start: target, moved: false, vx: 0, lx: e.clientX, lt: performance.now() };
+    });
+    addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, now = performance.now();
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; arc.classList.add("drag"); clearTimeout(settle); }
+      if (!drag.moved) return;
+      drag.vx = lerp(drag.vx, (e.clientX - drag.lx) / Math.max(1, now - drag.lt), 0.4); drag.lx = e.clientX; drag.lt = now;
+      glide(drag.start - dx);
+    });
+    addEventListener("pointerup", () => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!d.moved) return;
+      arc.classList.remove("drag");
+      go(nearest(target - d.vx * 260)); // a flick carries on, then settles on a card
+      arc.addEventListener("click", (e) => e.stopPropagation(), { capture: true, once: true });
+    });
+  }
   arc.addEventListener("click", (e) => { const s = e.target.closest(".slot"); if (s) go(+s.dataset.i); });
   dots.forEach((b) => b.addEventListener("click", () => go(+b.dataset.i)));
   $("#prev").addEventListener("click", () => go(cur - 1));

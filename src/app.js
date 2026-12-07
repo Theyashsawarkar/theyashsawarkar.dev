@@ -330,3 +330,34 @@ if (tip && fine) {
   }
   addEventListener("scroll", () => { if (curEl) hide(); }, { passive: true });
 }
+
+/* ── Fluid scrolling: the wheel glides on long pages (trackpads and touch stay native) ── */
+if (fine && !still && document.body.classList.contains("inner")) {
+  const root = document.scrollingElement;
+  let y = root.scrollTop, goal = y, run = false, last = 0;
+  const max = () => root.scrollHeight - innerHeight;
+  const step = (now) => {
+    const dt = Math.min(64, now - (last || now - 16)); last = now;
+    y += (goal - y) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(goal - y) < 0.5) y = goal;
+    root.scrollTop = y;
+    if (y !== goal) requestAnimationFrame(step); else { run = false; last = 0; }
+  };
+  const inScroller = (el) => {
+    for (; el && el !== document.body; el = el.parentElement) {
+      const s = getComputedStyle(el);
+      if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight) return true;
+    }
+    return false;
+  };
+  addEventListener("wheel", (e) => {
+    // a mouse wheel moves in big notches; a trackpad sends small, fractional steps: leave those native
+    const notch = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+    if (e.ctrlKey || !notch || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.body.style.overflow === "hidden" || inScroller(e.target)) return;
+    e.preventDefault();
+    if (!run) { y = root.scrollTop; goal = y; }
+    goal = Math.max(0, Math.min(max(), goal + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
+    if (!run) { run = true; requestAnimationFrame(step); }
+  }, { passive: false });
+  addEventListener("scroll", () => { if (!run) y = goal = root.scrollTop; }, { passive: true });
+}

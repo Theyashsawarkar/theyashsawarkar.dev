@@ -57,6 +57,15 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   // work: a card opens its details, Escape closes them
   await page.goto(BASE + "/work/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
   await shot("work");
+  if (name === "desktop") { // the wheel glides to where it was sent
+    await page.mouse.move(700, 400); await page.mouse.wheel(0, 300); await page.waitForTimeout(150);
+    const mid = await page.evaluate(() => scrollY);
+    await page.waitForTimeout(1500);
+    const end = await page.evaluate(() => scrollY);
+    assert.ok(end > 280 && end < 320, `wheel landed at ${end}`);
+    assert.ok(mid < end, "the scroll eases in, not jumps");
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+  }
   await page.click('[data-work="aura"]'); await page.waitForTimeout(700);
   assert.ok(await page.isVisible("#detail"));
   assert.match(await page.textContent("#detail h2"), /challenge platform/);

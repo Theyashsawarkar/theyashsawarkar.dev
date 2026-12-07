@@ -392,7 +392,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .js .name .ch{opacity:0;transform:translate3d(0,.32em,0) rotate(4deg);filter:blur(14px);transition:opacity 1.1s var(--out),transform 1.6s var(--out),filter 1.2s var(--out);transition-delay:calc(.15s + var(--i) * 45ms)}
 .js.ready .name .ch{opacity:1;transform:none;filter:blur(0)}
 .brief{color:var(--ink2);font-size:clamp(17px,1.45vw,21px);line-height:1.55;max-width:40ch;margin:30px auto 0;text-wrap:balance}
-.skills-line{list-style:none;margin:34px 0 38px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;max-width:640px}
+.skills-line{list-style:none;margin:34px 0 38px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;max-width:600px}
 .skills-line li{font:500 12.5px var(--mono);color:var(--ink3);display:flex;align-items:center}
 .js .hello > :not(.name),.js .skills-line li,.js .shloka,.js .horizon{opacity:0;transform:translate3d(0,16px,0);transition:opacity 1.2s var(--out),transform 1.5s var(--out)}
 .js .hello > .eyebrow{transition-delay:.05s}.js .skills-line{opacity:1;transform:none}
@@ -500,3 +500,25 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .js .contact > :nth-child(2){transition-delay:.1s}.js .contact > :nth-child(3){transition-delay:.2s}.js .contact > :nth-child(4){transition-delay:.3s}
 .js.ready .contact > *{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .contact > *{opacity:1;transform:none}}
+
+/* reach me: a glass column at the bottom right, on every page */
+.reach{position:fixed;right:22px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:999px}
+.reach a{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);transition:background .35s var(--out),color .35s var(--out),transform .5s var(--spring)}
+.reach a:hover,.reach a:focus-visible{background:var(--glass-hi);color:var(--ink)}
+.reach a:active{transform:scale(.9)}
+.reach a::after{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:7px 12px;border-radius:999px;font:500 12.5px var(--sans);color:var(--ink);
+  background:rgba(30,31,36,.88);border:1px solid var(--rim);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);opacity:0;pointer-events:none;transition:opacity .3s var(--out),transform .45s var(--out)}
+.reach a:hover::after,.reach a:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+.js .reach{opacity:0;translate:16px 0;transition:opacity 1s 1.1s var(--out),translate 1.3s 1.1s var(--out)}
+.js.ready .reach{opacity:1;translate:0 0}
+.inner .reach,.whatido .reach,.full .reach{transition-delay:.2s}
+.foot{justify-content:center}
+@media (max-width:700px){
+  .reach{flex-direction:row;right:50%;transform:translateX(50%);bottom:calc(86px + env(safe-area-inset-bottom));padding:4px}
+  .reach a{width:40px;height:40px}
+  .reach a::after{display:none}
+  .home .shloka{bottom:calc(150px + env(safe-area-inset-bottom))}
+  .home .horizon{height:42svh}
+  .whatido .arc-nav{margin-bottom:56px}
+}
+@media (prefers-reduced-motion:reduce){.js .reach{opacity:1;translate:none}}

@@ -1,7 +1,7 @@
 // Search, filter and sort for the tools list. Pure functions, so tests can run them in Node.
 
 export const GROUPS = {
-  agents: { label: "AI agents", names: ["vishvakarma", "dvarapala", "sutradhar", "darshan"] },
+  agents: { label: "AI agents", names: ["vishvakarma", "dvarapala", "sutradhar", "darshan", "pranali", "kirti", "sarathi"] },
   terminal: { label: "Terminal", names: ["narada", "nauka", "pattan", "sangam", "vesha", "vyakarana", "raga"] },
   phone: { label: "Phone", names: ["ekatva", "darpana", "vagdevi", "doot"] },
   media: { label: "Media", names: ["nada", "drishya"] },
@@ -14,7 +14,7 @@ export function groupOf(name) {
 }
 GROUPS.desktop = { label: "Desktop panels", names: [] };
 
-const fold = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+export const fold = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export const SORTS = {
   newest: { label: "Newest", cmp: (a, b) => b.since.localeCompare(a.since) },

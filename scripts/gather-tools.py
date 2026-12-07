@@ -11,6 +11,8 @@ EXTRA = {
     "ekatva": dict(sanskrit="एकत्व", meaning="oneness", kind="phone & laptop",
                    tagline="Your phone and your laptop as one device: pair by QR, control each other near or far, end-to-end encrypted.",
                    lang="TypeScript"),
+    "sarathi": dict(kind="life system"),
+    "kirti": dict(kind="posts & network"),
 }
 
 def first_commit(repo: Path) -> str:

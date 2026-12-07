@@ -122,6 +122,17 @@ export const TOOLS = [
   "repo": "https://github.com/Theyashsawarkar/kendra"
  },
  {
+  "name": "kirti",
+  "sanskrit": "कीर्ति",
+  "meaning": "renown, a good name",
+  "kind": "posts & network",
+  "tagline": "Your posts and network, on time, on their own: Vayu's changes become LinkedIn and X posts at the hour they reach the most people, and the right people hear of you.",
+  "lang": "Python",
+  "since": "2026-12-02",
+  "url": "https://kirti.theyashsawarkar.dev/",
+  "repo": "https://github.com/Theyashsawarkar/kirti"
+ },
+ {
   "name": "kosha",
   "sanskrit": "कोश",
   "meaning": "treasury",
@@ -181,7 +192,7 @@ export const TOOLS = [
   "sanskrit": "पात्र",
   "meaning": "vessel",
   "kind": "a Vyom tool",
-  "tagline": "Docker containers: grouped by compose project, live CPU and memory, logs in the preview; restart, stop, start, shell, logs.",
+  "tagline": "Docker containers, triage first: what needs you and why, stacks that fold, a live card; restart, stop, start, shell, logs.",
   "lang": "Python",
   "since": "2026-10-19",
   "url": "https://patra.theyashsawarkar.dev/",
@@ -210,6 +221,17 @@ export const TOOLS = [
   "repo": "https://github.com/Theyashsawarkar/pramana"
  },
  {
+  "name": "pranali",
+  "sanskrit": "प्रणाली",
+  "meaning": "channel, conduit",
+  "kind": "MCP pipe for AI agents",
+  "tagline": "One tiny pipe from any AI agent to a tool's long-running daemon.",
+  "lang": "Rust",
+  "since": "2026-11-26",
+  "url": "https://pranali.theyashsawarkar.dev/",
+  "repo": "https://github.com/Theyashsawarkar/pranali"
+ },
+ {
   "name": "raga",
   "sanskrit": "राग",
   "meaning": "melody",
@@ -230,6 +252,17 @@ export const TOOLS = [
   "since": "2026-10-19",
   "url": "https://sangam.theyashsawarkar.dev/",
   "repo": "https://github.com/Theyashsawarkar/sangam"
+ },
+ {
+  "name": "sarathi",
+  "sanskrit": "सारथि",
+  "meaning": "the charioteer: Kṛṣṇa was Arjuna's",
+  "kind": "life system",
+  "tagline": "Your charioteer: a life system that plans your days, watches, and guides you, as Kṛṣṇa guided Arjuna.",
+  "lang": "TypeScript",
+  "since": "2026-11-30",
+  "url": "https://sarathi.theyashsawarkar.dev/",
+  "repo": "https://github.com/Theyashsawarkar/sarathi"
  },
  {
   "name": "setu",

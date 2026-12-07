@@ -89,7 +89,7 @@ nav .sep{width:1px;height:22px;background:var(--rim);margin:0 6px;flex:none}
 .cover{position:relative;overflow:hidden;background:#09090b;isolation:isolate}
 .cover::before{content:"";position:absolute;inset:-25%;background:var(--art);filter:blur(30px) saturate(115%);transition:transform 1.6s var(--out);z-index:-1}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));pointer-events:none;z-index:1}
-.art-aura{--art:radial-gradient(circle at 30% 30%,#5b4a6e,transparent 55%),radial-gradient(circle at 80% 75%,#6a5446,transparent 55%),#0e0d13}
+.art-challenge{--art:radial-gradient(circle at 30% 30%,#5b4a6e,transparent 55%),radial-gradient(circle at 80% 75%,#6a5446,transparent 55%),#0e0d13}
 .art-campaign{--art:radial-gradient(circle at 70% 30%,#4c5670,transparent 55%),radial-gradient(circle at 20% 80%,#3b3a52,transparent 60%),#0d0f14}
 .art-feed{--art:radial-gradient(circle at 30% 70%,#6a4f52,transparent 55%),radial-gradient(circle at 80% 20%,#3e4456,transparent 60%),#110d0e}
 .art-ops{--art:radial-gradient(circle at 60% 40%,#3e5650,transparent 55%),radial-gradient(circle at 15% 85%,#33404a,transparent 60%),#0b100f}
@@ -811,3 +811,68 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .p-cover .mini.pins{inset:28px 28px 28px}
 @media (max-width:980px){.did .flow li:nth-child(4)::before{display:none}}
 @media (max-width:700px){.did .flow li::before{display:none}}
+
+/* ── Work v3: whole cards are links; numbers lead to their story; logos for the stack ── */
+.wcard{position:relative}
+.wcard h2 em,.next b em,.p-hero .big em{color:var(--ink3)}
+.wgo{position:absolute;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--ink2);
+  transition:background .45s var(--out),color .45s var(--out),transform .6s var(--spring)}
+.wcard:hover .wgo{background:#f4f4f2;color:#000;transform:translateX(3px)}
+.wcard .wbody{padding-right:80px}
+
+.kpi{position:relative;cursor:pointer;transition:background .45s var(--out)}
+.kpi:hover{background:linear-gradient(180deg,rgba(255,255,255,.035),transparent)}
+.kpi em{position:absolute;right:20px;top:30px;display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);font-style:normal;color:var(--ink3);
+  padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);opacity:0;transform:translateY(-4px);transition:opacity .35s var(--out),transform .5s var(--out)}
+.kpi:hover em,.kpi:focus-visible em{opacity:1;transform:none}
+.kpi:focus-visible{outline-offset:-2px;border-radius:12px}
+
+.did{scroll-margin-top:40px;position:relative}
+.did::before{content:"";position:absolute;inset:0 -28px;border-radius:32px;background:rgba(255,255,255,.04);opacity:0;pointer-events:none;transition:opacity 1.4s var(--out)}
+.did.flash::before{opacity:1;transition:opacity .25s var(--out)}
+.pts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;max-width:860px}
+.wh{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin-top:22px;max-width:900px}
+.wh-col{padding:20px 22px;border-radius:24px;background:rgba(255,255,255,.03);border:1px solid var(--rim)}
+.wh-col h4{margin:0 0 12px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.wh-col:first-child h4{color:var(--peach)}
+.wh-col:last-child h4{color:var(--green)}
+.wh ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.did .wh li,.did .pts li{display:flex;gap:12px;font-size:14.5px;color:var(--ink2);line-height:1.55}
+.did .wh li::before,.did .pts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink3);flex:none;margin-top:9px}
+
+.shrink .sh-row{display:grid;grid-template-columns:80px 1fr 64px;align-items:center;gap:16px;margin-bottom:12px}
+.shrink span{font-size:14px;color:var(--ink2)}
+.shrink i{height:18px;border-radius:999px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.shrink i::after{content:"";position:absolute;inset:0;width:calc(var(--v) * 100%);border-radius:999px;background:rgba(255,255,255,.3);transform-origin:0 50%;transition:transform 1.5s var(--out) .2s}
+.shrink .now i::after{background:#f4f4f2;transition-delay:.45s}
+.shrink b{font:400 26px var(--serif);text-align:right}
+.shrink .now b{color:var(--green)}
+.js .shrink i::after{transform:scaleX(0)}
+.js .did.in .shrink i::after{transform:none}
+.js .did.in .flow li,.js .did.in .wbar span{opacity:1;transform:none}
+.flow .fi{width:26px;height:26px;color:var(--ink);margin-bottom:6px}
+.flow .fi svg{width:100%;height:100%}
+
+.stackgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 36px;padding:34px}
+.techs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tech{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--rim);
+  transition:color .35s var(--out),background .35s var(--out),border-color .35s var(--out),transform .55s var(--spring);cursor:default}
+.tech svg{width:26px;height:26px;display:block}
+.tech:hover,.tech:focus-visible{color:var(--ink);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+.tech:focus-visible{outline:2px solid #f4f4f2;outline-offset:2px;border-radius:18px}
+.js .stackgrid .tech{opacity:0;transform:translate3d(0,10px,0) scale(.92);transition:opacity .6s var(--out),transform .8s var(--spring),color .35s,background .35s,border-color .35s}
+.js .stackgrid.in .tech{opacity:1;transform:none}
+.next{grid-template-columns:1fr auto}
+.next .nx{grid-column:2;grid-row:1/3;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#f4f4f2;color:#000;transition:transform .6s var(--spring)}
+.next:hover .nx{transform:translateX(4px)}
+@media (max-width:700px){
+  .wh{grid-template-columns:1fr}.pts{grid-template-columns:1fr}
+  .kpi em{display:none}
+  .wcard .wbody{padding-right:22px;padding-bottom:76px}
+  .tech{width:50px;height:50px;border-radius:16px}.tech svg{width:22px;height:22px}
+  .stackgrid{padding:24px}
+  .next .nx{grid-column:1;grid-row:auto;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.js .stackgrid .tech{opacity:1;transform:none}.js .shrink i::after{transform:none}}
+.did .wh ul{display:grid;grid-template-columns:1fr;gap:10px;margin:0;max-width:none}
+.st-live{color:var(--teal);background:rgba(130,221,213,.1)}

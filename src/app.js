@@ -479,3 +479,23 @@ if (counters.length) {
   const co = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), { threshold: 0.6 });
   counters.forEach((el) => co.observe(el));
 }
+
+/* ── A number leads to its story: glide down, then light the section up for a moment ── */
+function glideTo(el) {
+  const root = document.scrollingElement, from = root.scrollTop;
+  const to = Math.max(0, Math.min(root.scrollHeight - innerHeight, el.getBoundingClientRect().top + from - 40));
+  const flash = () => { el.classList.add("in", "flash"); setTimeout(() => el.classList.remove("flash"), 900); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); };
+  if (still) { root.scrollTop = to; flash(); return; }
+  const dur = Math.min(1300, 500 + Math.abs(to - from) * 0.35), t0 = performance.now();
+  const ease = (t) => 1 - Math.pow(1 - t, 4);
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    root.scrollTop = from + (to - from) * ease(p);
+    if (p < 1) requestAnimationFrame(step); else flash();
+  };
+  requestAnimationFrame(step);
+}
+for (const a of $$("[data-goto]")) a.addEventListener("click", (e) => {
+  const el = document.getElementById(a.dataset.goto); if (!el) return;
+  e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.goto); glideTo(el);
+});

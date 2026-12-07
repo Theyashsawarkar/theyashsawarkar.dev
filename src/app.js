@@ -298,3 +298,35 @@ if (arc) {
   });
   layout();
 }
+
+/* ── Tooltips: one glass pill, placed beside whatever has data-tip ── */
+const tip = $("#tip");
+if (tip && fine) {
+  let showT = 0, hideT = 0, curEl = null;
+  const place = (el) => {
+    const r = el.getBoundingClientRect(), side = el.closest(".reach") ? "left" : "top";
+    tip.textContent = el.dataset.tip;
+    const w = tip.offsetWidth, h = tip.offsetHeight, gap = 10;
+    let x, y;
+    if (side === "left") { x = r.left - w - gap - 4; y = r.top + r.height / 2 - h / 2; tip.style.setProperty("--o", "100% 50%"); }
+    else { x = r.left + r.width / 2 - w / 2; y = r.top - h - gap; tip.style.setProperty("--o", "50% 100%"); }
+    x = Math.max(8, Math.min(innerWidth - w - 8, x));
+    tip.style.setProperty("--x", `${x}px`); tip.style.setProperty("--y", `${y}px`);
+  };
+  const show = (el) => {
+    clearTimeout(hideT); clearTimeout(showT);
+    const moving = tip.classList.contains("on"); // already open: glide to the next one
+    showT = setTimeout(() => {
+      if (!moving) { tip.classList.add("instant"); place(el); tip.offsetWidth; tip.classList.remove("instant"); } else place(el);
+      tip.classList.add("on"); curEl = el;
+    }, moving ? 0 : 140);
+  };
+  const hide = () => { clearTimeout(showT); hideT = setTimeout(() => { tip.classList.remove("on"); curEl = null; }, 60); };
+  for (const el of $$("[data-tip]")) {
+    el.addEventListener("pointerenter", () => show(el));
+    el.addEventListener("pointerleave", hide);
+    el.addEventListener("focus", () => show(el));
+    el.addEventListener("blur", hide);
+  }
+  addEventListener("scroll", () => { if (curEl) hide(); }, { passive: true });
+}

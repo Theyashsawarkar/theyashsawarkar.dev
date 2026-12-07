@@ -77,8 +77,8 @@ PROJECTS = [
                          "1,105 commits and 250 pull requests, each through CI before it merged"]),
         ],
         stack=[("Backend", ["node", "express", "mongo", "redis"]), ("Web", ["react", "tailwind", "vite"]), ("Mobile", ["flutter", "dart"]),
-               ("AI", ["gemini"]), ("Payments", ["razorpay", "payu"]),
-               ("Cloud", ["aws", "ec2", "ecr", "ssm", "s3", "mediaconvert", "lambda", "cloudwatch", "sns"]), ("Ship", ["docker", "gha", "nginx"])],
+               ("AI", ["gemini"]), ("Payments", ["razorpay", "payu"]), ("Ship", ["docker", "gha", "nginx"])],
+        aws=[("Run", ["ec2", "ecr", "ssm"]), ("Media", ["s3", "mediaconvert", "lambda"]), ("Watch", ["cloudwatch", "sns"])],
     ),
     dict(
         slug="social-commerce", title="Social", em="video commerce.", status="Shipped", period="Nov 2025 – May 2026", art="art-feed",
@@ -107,7 +107,8 @@ PROJECTS = [
                  points=["347 commits", "Over 500 files touched across the backend"]),
         ],
         stack=[("Backend", ["node", "express", "mongo", "redis"]), ("Payments", ["appstore", "play", "stripe"]),
-               ("Video", ["s3", "lambda", "mediaconvert", "eventbridge", "cloudfront"]), ("Data", ["bigquery", "firebase"]), ("Other", ["puppeteer"])],
+               ("Data", ["bigquery", "firebase"]), ("Documents", ["puppeteer"])],
+        aws=[("Media", ["s3", "mediaconvert"]), ("Events", ["lambda", "eventbridge"]), ("Delivery", ["cloudfront"])],
     ),
     dict(
         slug="agency-workspace", title="AI agency", em="workspace.", status="Building", period="Oct 2026 – now", art="art-campaign",
@@ -138,7 +139,8 @@ PROJECTS = [
                  points=["5 apps (API, worker, web, docs, mobile) on 11 shared packages", "74 documentation pages, from architecture to runbooks", "Phase 2 of the plan, delivered slice by slice"]),
         ],
         stack=[("API", ["ts", "trpc", "drizzle", "pg", "redis"]), ("Web", ["react", "tanstack", "vite"]), ("Mobile", ["expo", "rn"]),
-               ("AI", ["openrouter"]), ("Docs", ["astro"]), ("Cloud", ["aws", "ecr", "ssm", "s3", "clamav"]), ("Ship", ["docker", "nginx", "gha"])],
+               ("AI", ["openrouter"]), ("Docs", ["astro"]), ("Security", ["clamav"]), ("Ship", ["docker", "nginx", "gha"])],
+        aws=[("Run", ["ecr", "ssm"]), ("Storage", ["s3"])],
     ),
 ]
 
@@ -164,9 +166,13 @@ def svg_of(key):
     return svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1).strip()
 
 
-def icon(key):
-    return (f'<li class="tech xf{" mono" if key in MONO else ""}" tabindex="0" aria-label="{E(T[key])}">'
-            f'<span class="xf-ico tlogo">{svg_of(key)}</span><span class="xf-label" aria-hidden="true">{E(T[key])}</span></li>')
+SHORT = {"ec2": "EC2 Graviton", "ecr": "ECR", "ssm": "Systems Manager", "s3": "S3", "mediaconvert": "MediaConvert", "lambda": "Lambda",
+         "cloudwatch": "CloudWatch", "sns": "SNS", "eventbridge": "EventBridge", "cloudfront": "CloudFront"}
+
+
+def icon(key, short=False):
+    name = SHORT.get(key, T[key]) if short else T[key]
+    return f'<li class="chip{" mono" if key in MONO else ""}" title="{E(T[key])}"><span class="ci">{svg_of(key)}</span><b>{E(name)}</b></li>'
 
 
 def visual(kind):
@@ -221,7 +227,9 @@ def project_page(p, nxt):
         {f'<ul class="pts">{pts}</ul>' if pts else ''}
       </div>
     </section>'''
-    stack = "".join(f'<div class="sg"><h4>{E(g)}</h4><ul class="techs">{"".join(icon(k) for k in ks)}</ul></div>' for g, ks in p["stack"])
+    stack = "".join(f'<div class="sg"><h4>{E(g)}</h4><ul class="chips">{"".join(icon(k) for k in ks)}</ul></div>' for g, ks in p["stack"])
+    stack += ('<div class="sg aws"><h4><span class="awsl">' + svg_of("aws") + '</span>Cloud</h4><div class="awsg">'
+              + "".join(f'<div><small>{E(g)}</small><ul class="chips">{"".join(icon(k, True) for k in ks)}</ul></div>' for g, ks in p["aws"]) + "</div></div>")
     return f'''<article class="proj">
   <a class="back pill glass" href="/work/">{BACK} All work</a>
   <header class="p-hero">

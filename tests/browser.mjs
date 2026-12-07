@@ -65,38 +65,17 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
     const first = await page.locator(".kpi [data-count]").first();
     assert.equal(await first.textContent(), Number(await first.getAttribute("data-count")).toLocaleString("en-US"), "the count lands on the real number");
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-p-${slug}-full.png`, fullPage: true });
-    if (name === "desktop") { // a hovered logo grows with its name on the right; the next one is pushed, keeping the gap
-      await page.locator(".tech >> nth=1").scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
-      { // hover intent: a quick pass doesn't open a tile
-        const q = await page.locator(".tech >> nth=2").boundingBox();
-        await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.waitForTimeout(90); await page.mouse.move(5, 5); await page.waitForTimeout(400);
-        assert.ok(!(await page.locator(".tech >> nth=2").evaluate((el) => el.classList.contains("open"))), "a quick pass doesn't open it");
-      }
-      await page.hover(".tech >> nth=0"); await page.waitForTimeout(2400);
-      assert.ok(await page.locator(".tech >> nth=0 >> .xf-label").isVisible(), "the name slides out on hover");
-      const [r0, r1] = await page.evaluate(() => [...document.querySelectorAll(".tech")].slice(0, 2).map((t) => { const r = t.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top }; }));
-      assert.ok(r1.t > r0.t + 10 || r1.l >= r0.r + 11, `pushed, not covered (${JSON.stringify([r0, r1])})`);
-      if (SHOTS && slug === "challenge-platform") await page.screenshot({ path: `${SHOTS}/${name}-stack-hover.png` });
-      // sweep the pointer slowly across a row: hover only ever moves forward (a bounce back is the flicker)
-      const a = await page.locator(".tech >> nth=0").boundingBox();
-      const seen = [];
-      for (let x = a.x + 10; x <= a.x + 520; x += 5) {
-        await page.mouse.move(x, a.y + a.height / 2); await page.waitForTimeout(45);
-        const i = await page.evaluate(() => [...document.querySelectorAll(".tech")].findIndex((t) => t.classList.contains("open")));
-        if (i >= 0 && seen.at(-1) !== i) seen.push(i);
-      }
-      assert.deepEqual(seen, [...seen].sort((x, y) => x - y), `hover moved forward only: ${seen}`);
-      // rest the pointer on the last logo of a full row: it may wrap, but it must settle, not toggle
-      const groups = await page.locator(".techs").count();
-      for (let g = 0; g < groups; g++) {
-        const last = page.locator(".techs").nth(g).locator(".tech").last();
-        const b = await last.boundingBox(); if (!b) continue;
-        await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-        let toggles = 0, prev = null;
-        for (let t = 0; t < 40; t++) { const o = await last.evaluate((el) => el.classList.contains("open")); if (prev !== null && o !== prev) toggles++; prev = o; await page.waitForTimeout(40); }
-        assert.ok(toggles <= 1, `group ${g}: settled (${toggles} toggles)`);
-      }
-      await page.mouse.move(5, 5); await page.waitForTimeout(800);
+    if (name === "desktop") { // the stack: every logo named; hover only lightens, nothing moves
+      assert.ok((await page.locator(".stackgrid .chip").count()) >= 8, "named chips");
+      assert.ok((await page.locator(".stackgrid .sg.aws .chip").count()) >= 1, "AWS has its own card");
+      const chips = page.locator(".stackgrid .chip");
+      await chips.nth(0).scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
+      const before = await page.evaluate(() => [...document.querySelectorAll(".stackgrid .chip")].map((c) => { const r = c.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
+      const n = Math.min(await chips.count(), 10);
+      for (let k = 0; k < n; k++) { await chips.nth(k).hover(); await page.waitForTimeout(80); }
+      const after = await page.evaluate(() => [...document.querySelectorAll(".stackgrid .chip")].map((c) => { const r = c.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
+      assert.deepEqual(after, before, "hovering moves nothing");
+      if (SHOTS) await page.locator(".stackgrid").screenshot({ path: `${SHOTS}/${name}-stack-${slug}.png` });
       await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await page.waitForTimeout(500);
       assert.ok(await page.isVisible("#totop.on"), "back-to-top shows after scrolling");
       await page.click("#totop"); await page.waitForTimeout(1600);

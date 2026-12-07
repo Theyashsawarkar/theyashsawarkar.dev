@@ -144,29 +144,33 @@ $$(".cloud .cl").forEach((a) => xf(a, a.dataset.tip));
   const lay = (el) => { let x = 0, y = 0, n = el; x = el.offsetLeft; y = el.offsetTop; return [x, y]; };
   function settle(now) {
     const dt = Math.min(64, now - (last || now - 16)); last = now;
-    const k = xfStill ? 1 : 1 - Math.exp(-dt / 120);
+    const k = xfStill ? 1 : 1 - Math.exp(-dt / 150);
     let moving = false;
     for (const g of groups) {
       for (const el of g.querySelectorAll(".xf")) {
         const [lx, ly] = lay(el); let s = state.get(el);
-        if (!s) { s = { vx: lx, vy: ly }; state.set(el, s); }
-        s.vx += (lx - s.vx) * k; s.vy += (ly - s.vy) * k;
+        if (!s) { s = { vx: lx, vy: ly, sx: 0, sy: 0 }; state.set(el, s); }
+        if (xfStill) { s.vx = lx; s.vy = ly; } else {
+          const w = 9, h = dt / 1000; // ~0.7 s, critically damped
+          s.sx += (w * w * (lx - s.vx) - 2 * w * (s.sx || 0)) * h; s.vx += s.sx * h;
+          s.sy += (w * w * (ly - s.vy) - 2 * w * (s.sy || 0)) * h; s.vy += s.sy * h;
+        }
         const dx = s.vx - lx, dy = s.vy - ly;
-        if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3) { s.vx = lx; s.vy = ly; el.style.transform = ""; }
+        if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3 && Math.abs(s.sx || 0) + Math.abs(s.sy || 0) < 2) { s.vx = lx; s.vy = ly; s.sx = s.sy = 0; el.style.transform = ""; }
         else { el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`; moving = true; }
       }
-      const want = g.scrollHeight; let h = state.get(g);
-      if (h == null) h = g.offsetHeight;
-      h += (want - h) * k;
-      if (Math.abs(want - h) < 0.5) { h = want; g.style.height = ""; } else { g.style.height = h + "px"; moving = true; }
-      state.set(g, h);
+      const want = g.scrollHeight; let hs = state.get(g);
+      if (typeof hs !== "object" || hs === null) hs = { h: g.offsetHeight, v: 0 };
+      if (xfStill) hs.h = want; else { const w = 9, t = dt / 1000; hs.v += (w * w * (want - hs.h) - 2 * w * hs.v) * t; hs.h += hs.v * t; }
+      if (Math.abs(want - hs.h) < 0.5 && Math.abs(hs.v) < 2) { hs.h = want; hs.v = 0; g.style.height = ""; } else { g.style.height = hs.h + "px"; moving = true; }
+      state.set(g, hs);
     }
     if (moving || now - openedAt < 800) requestAnimationFrame(settle); else { running = false; last = 0; }
   }
   let openedAt = 0;
   const kick = () => { openedAt = performance.now(); if (!running) { running = true; requestAnimationFrame(settle); } };
   // seed positions so the first move starts from where things are
-  for (const g of groups) { state.set(g, g.offsetHeight); for (const el of g.querySelectorAll(".xf")) { const [x, y] = lay(el); state.set(el, { vx: x, vy: y }); } }
+  for (const g of groups) { state.set(g, { h: g.offsetHeight, v: 0 }); for (const el of g.querySelectorAll(".xf")) { const [x, y] = lay(el); state.set(el, { vx: x, vy: y, sx: 0, sy: 0 }); } }
   function setOpen(el) {
     if (open === el) return;
     if (open) { open.classList.remove("open"); }
@@ -179,13 +183,22 @@ $$(".cloud .cl").forEach((a) => xf(a, a.dataset.tip));
     kick();
   }
   if (xfFine) {
+    // hover intent: open only after the pointer rests on a tile; close only after it has really left
+    const OPEN_AFTER = 200, CLOSE_AFTER = 140;
+    let want = null, openT = 0, closeT = 0;
     addEventListener("pointermove", (e) => {
       const x = e.clientX, y = e.clientY;
-      if (open && !inside(rectOf(open), x, y) && !inside(origin, x, y)) setOpen(null);
+      const away = open && !inside(rectOf(open), x, y) && !inside(origin, x, y);
+      if (away) { if (!closeT) closeT = setTimeout(() => { closeT = 0; setOpen(null); }, CLOSE_AFTER); }
+      else if (closeT) { clearTimeout(closeT); closeT = 0; }
       const t = e.target.closest?.(".xf");
-      if (t && t !== open && (!open || (!inside(rectOf(open), x, y) && !inside(origin, x, y)))) setOpen(t);
+      const target = t && t !== open && (!open || away) ? t : null;
+      if (target !== want) {
+        clearTimeout(openT); want = target;
+        if (target) openT = setTimeout(() => { want = null; clearTimeout(closeT); closeT = 0; setOpen(target); }, OPEN_AFTER);
+      }
     }, { passive: true });
-    document.addEventListener("pointerleave", () => setOpen(null));
+    document.addEventListener("pointerleave", () => { clearTimeout(openT); want = null; setOpen(null); });
     addEventListener("scroll", () => { if (open) origin = rectOf(open); }, { passive: true });
   }
   for (const el of $$(".xf")) {
@@ -360,10 +373,12 @@ if (arc) {
   }
   // one animation loop that runs only while moving
   let pos = arc.scrollLeft, target = pos, running = false, settle = 0, last = 0;
+  let vel = 0;
   const loop = (now) => {
-    const dt = Math.min(64, now - (last || now - 16)); last = now;
-    pos = lerp(pos, target, 1 - Math.exp(-dt / 190)); // same feel at 60 Hz and 120 Hz
-    if (Math.abs(target - pos) < 0.4) pos = target;
+    const dt = Math.min(64, now - (last || now - 16)) / 1000; last = now;
+    const w = 7.5; // critically damped: eases in, eases out, no overshoot; same at 60 and 120 Hz
+    vel += (w * w * (target - pos) - 2 * w * vel) * dt; pos += vel * dt;
+    if (Math.abs(target - pos) < 0.4 && Math.abs(vel) < 4) { pos = target; vel = 0; }
     arc.scrollLeft = pos; layout();
     if (pos !== target) requestAnimationFrame(loop); else { running = false; last = 0; }
   };
@@ -574,7 +589,7 @@ function glideTo(el) {
   const flash = () => { el.classList.add("in", "flash"); setTimeout(() => el.classList.remove("flash"), 900); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); };
   if (still) { root.scrollTop = to; flash(); return; }
   const dur = Math.min(1300, 500 + Math.abs(to - from) * 0.35), t0 = performance.now();
-  const ease = (t) => 1 - Math.pow(1 - t, 4);
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const step = (now) => {
     const p = Math.min(1, (now - t0) / dur);
     root.scrollTop = from + (to - from) * ease(p);
@@ -597,7 +612,7 @@ if (totop) {
     const from = root.scrollTop; if (!from) return;
     if (still) { root.scrollTop = 0; return; }
     const dur = Math.min(1100, 450 + from * 0.25), t0 = performance.now();
-    const step = (now) => { const p = Math.min(1, (now - t0) / dur); root.scrollTop = from * (1 - (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(step); };
+    const step = (now) => { const p = Math.min(1, (now - t0) / dur); root.scrollTop = from * (1 - (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2)); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
     ($("#main") || document.body).focus?.({ preventScroll: true });
   });

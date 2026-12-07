@@ -67,7 +67,12 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-p-${slug}-full.png`, fullPage: true });
     if (name === "desktop") { // a hovered logo grows with its name on the right; the next one is pushed, keeping the gap
       await page.locator(".tech >> nth=1").scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
-      await page.hover(".tech >> nth=0"); await page.waitForTimeout(1200);
+      { // hover intent: a quick pass doesn't open a tile
+        const q = await page.locator(".tech >> nth=2").boundingBox();
+        await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.waitForTimeout(90); await page.mouse.move(5, 5); await page.waitForTimeout(400);
+        assert.ok(!(await page.locator(".tech >> nth=2").evaluate((el) => el.classList.contains("open"))), "a quick pass doesn't open it");
+      }
+      await page.hover(".tech >> nth=0"); await page.waitForTimeout(2400);
       assert.ok(await page.locator(".tech >> nth=0 >> .xf-label").isVisible(), "the name slides out on hover");
       const [r0, r1] = await page.evaluate(() => [...document.querySelectorAll(".tech")].slice(0, 2).map((t) => { const r = t.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top }; }));
       assert.ok(r1.t > r0.t + 10 || r1.l >= r0.r + 11, `pushed, not covered (${JSON.stringify([r0, r1])})`);
@@ -76,7 +81,7 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
       const a = await page.locator(".tech >> nth=0").boundingBox();
       const seen = [];
       for (let x = a.x + 10; x <= a.x + 520; x += 5) {
-        await page.mouse.move(x, a.y + a.height / 2); await page.waitForTimeout(30);
+        await page.mouse.move(x, a.y + a.height / 2); await page.waitForTimeout(45);
         const i = await page.evaluate(() => [...document.querySelectorAll(".tech")].findIndex((t) => t.classList.contains("open")));
         if (i >= 0 && seen.at(-1) !== i) seen.push(i);
       }

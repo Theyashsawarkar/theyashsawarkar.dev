@@ -1052,3 +1052,10 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .xp:hover .xp-label,.xp:focus-visible .xp-label{transition:max-width var(--fluid-t) var(--fluid),opacity .45s .08s var(--fluid)}
 @media (prefers-reduced-motion:reduce){.xf-label,.xp-label,.xp-in{transition:none}}
 .profiles a.xf{flex-direction:row;gap:0}.cloud .cl.xf{aspect-ratio:auto;flex-direction:row}.tech.xf{flex-direction:row}
+/* a calmer pace: tiles open a touch slower, and edge pills wait a moment before opening */
+:root{--fluid-t:.85s}
+.xp .xp-in,.xp .xp-label{transition-delay:0s}
+.xp:hover .xp-in,.xp:focus-visible .xp-in{transition-delay:.2s}
+.xp:hover .xp-label,.xp:focus-visible .xp-label{transition-delay:.2s,.28s}
+/* ease in and out, everywhere: start gently, speed up, settle softly */
+:root{--out:cubic-bezier(.65,.05,.36,1);--spring:cubic-bezier(.65,.05,.36,1);--fluid:cubic-bezier(.65,.05,.36,1)}

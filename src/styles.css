@@ -1200,3 +1200,13 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 /* back to top sits above the column, so no sphere ever opens into it */
 .totop{right:22px;bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
 @media (max-width:700px){.totop{right:16px;bottom:calc(150px + env(safe-area-inset-bottom))}}
+
+/* project pages: the pager takes the bottom-right corner; the spheres and back-to-top stack above it */
+.pager{left:auto;right:22px}
+body.project .reach{bottom:calc(18px + 56px + 14px + env(safe-area-inset-bottom))}
+body.project .totop{bottom:calc(18px + 56px + 14px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
+@media (max-width:700px){.pager{right:16px;left:auto;bottom:calc(140px + env(safe-area-inset-bottom))}body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}body.project .totop{bottom:calc(196px + env(safe-area-inset-bottom))}}
+@media (max-width:700px){
+  .pager{left:50%;right:auto;transform:translateX(-50%);bottom:calc(142px + env(safe-area-inset-bottom))}
+  body.project .totop{right:16px;bottom:calc(206px + env(safe-area-inset-bottom))}
+}

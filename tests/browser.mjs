@@ -85,6 +85,18 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await page.goto(BASE + "/work/", { waitUntil: "networkidle" });
   await page.click('a.wcard[href="/work/challenge-platform/"] h2'); await page.waitForURL(/\/work\/challenge-platform\/$/);
   assert.match(await page.textContent("h1"), /challenge/i);
+  // the pager: arrows, keys, and the order loops
+  assert.ok(await page.isVisible(".pager"), "pager is there");
+  assert.match(await page.textContent(".pager .count"), /1 \/ 3/);
+  await page.keyboard.press("ArrowRight"); await page.waitForURL(/\/work\/social-commerce\/$/);
+  await page.keyboard.press("ArrowLeft"); await page.waitForURL(/\/work\/challenge-platform\/$/);
+  await page.click('.pager [rel="prev"]'); await page.waitForURL(/\/work\/agency-workspace\/$/);
+  if (name === "desktop" && (await page.evaluate(() => innerWidth)) > 1280) {
+    await page.hover('.pager [rel="next"]'); await page.waitForTimeout(1300);
+    assert.ok(await page.locator('.pager [rel="next"] .pg-lab').isVisible(), "the next project's name slides out");
+    await shot("pager");
+  }
+  await page.goto(BASE + "/work/challenge-platform/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
   // a number leads to its story
   await page.waitForTimeout(800);
   await page.click('.kpi[data-goto="cost"]'); await page.waitForTimeout(1800);

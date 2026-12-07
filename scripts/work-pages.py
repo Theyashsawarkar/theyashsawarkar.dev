@@ -244,8 +244,22 @@ def project_page(p, nxt):
   {did}
   <h2 class="p-h reveal">Stack</h2>
   <section class="stackgrid glass reveal">{stack}</section>
-  <a class="next glass lit reveal" href="/work/{nxt["slug"]}/"><small>Next project</small><b>{E(nxt["title"])} <em>{E(nxt["em"])}</em></b><span class="nx">{ARROW}</span></a>
-</article>'''
+</article>
+{pager(p)}'''
+
+
+PREV_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
+
+
+def pager(p):
+    i = PROJECTS.index(p); n = len(PROJECTS)
+    prv, nxt = PROJECTS[(i - 1) % n], PROJECTS[(i + 1) % n]
+    name = lambda q: f'{q["title"]} {q["em"].rstrip(".")}'
+    dots = "".join(f'<a href="/work/{q["slug"]}/" class="{"on" if q is p else ""}" aria-label="{E(name(q))}"{" aria-current=page" if q is p else ""}></a>' for q in PROJECTS)
+    return (f'<nav class="pager glass" aria-label="Projects">'
+            f'<a class="pg" rel="prev" href="/work/{prv["slug"]}/" aria-label="Previous project: {E(name(prv))}"><span class="pg-ic">{PREV_ICON}</span><span class="pg-lab">{E(name(prv))}</span></a>'
+            f'<span class="dots">{dots}</span><span class="count">{i + 1} / {n}</span>'
+            f'<a class="pg" rel="next" href="/work/{nxt["slug"]}/" aria-label="Next project: {E(name(nxt))}"><span class="pg-ic">{ARROW}</span><span class="pg-lab">{E(name(nxt))}</span></a></nav>')
 
 
 def cards():

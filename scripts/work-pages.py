@@ -265,7 +265,7 @@ def pager(p):
         arrow_l = icon if rel == "prev" else ""
         arrow_r = icon if rel == "next" else ""
         return (f'<a class="pn {rel}" rel="{rel}" href="/work/{q["slug"]}/" aria-label="{word} project: {E(q["title"])} {E(q["em"].rstrip("."))}">'
-                f'<span class="cover th {q["art"]}" aria-hidden="true"></span>'
+                f'<span class="cover th {q["art"]}" aria-hidden="true"><span class="th-in">{COVERS[q["slug"]]}</span></span>'
                 f'<span class="pn-t"><small>{arrow_l}{word}{arrow_r}</small><b>{E(q["title"])} <em>{E(q["em"])}</em></b></span></a>')
     dots = "".join(f'<a href="/work/{q["slug"]}/" class="{"on" if q is p else ""}" aria-label="{E(q["title"])} {E(q["em"].rstrip("."))}"{" aria-current=page" if q is p else ""}></a>' for q in PROJECTS)
     return (f'<nav class="pnav reveal" aria-label="More projects">{side(prv, "prev", "Previous", PREV_ICON)}'

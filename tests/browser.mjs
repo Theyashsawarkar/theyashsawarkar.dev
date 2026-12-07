@@ -88,24 +88,22 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await page.click('a.wcard[href="/work/challenge-platform/"] h2'); await page.waitForURL(/\/work\/challenge-platform\/$/);
   assert.match(await page.textContent("h1"), /challenge/i);
   // the pager: arrows, keys, and the order loops
-  assert.ok(await page.isVisible(".pager"), "pager is there");
-  assert.match(await page.textContent(".pager .count"), /1 \/ 3/);
-  assert.equal(await page.locator('.pager [rel="prev"]').count(), 0, "the first project has no previous");
+  assert.equal(await page.locator(".pnav").count(), 1, "previous and next at the end of the page");
+  assert.match(await page.textContent(".pnav .count"), /1 \/ 3/);
+  assert.equal(await page.locator('.pnav [rel="prev"]').count(), 0, "the first project has no previous");
   await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(500);
   assert.match(page.url(), /\/work\/challenge-platform\/$/, "← on the first project stays put");
   await page.keyboard.press("ArrowRight"); await page.waitForURL(/\/work\/social-commerce\/$/);
   await page.keyboard.press("ArrowLeft"); await page.waitForURL(/\/work\/challenge-platform\/$/);
-  await page.click('.pager [rel="next"]'); await page.waitForURL(/\/work\/social-commerce\/$/);
-  await page.click('.pager [rel="next"]'); await page.waitForURL(/\/work\/agency-workspace\/$/);
-  assert.equal(await page.locator('.pager [rel="next"]').count(), 0, "the last project has no next");
+  await page.locator('.pnav [rel="next"]').scrollIntoViewIfNeeded(); await page.click('.pnav [rel="next"]'); await page.waitForURL(/\/work\/social-commerce\/$/);
+  await page.locator('.pnav [rel="next"]').scrollIntoViewIfNeeded(); await page.click('.pnav [rel="next"]'); await page.waitForURL(/\/work\/agency-workspace\/$/);
+  assert.equal(await page.locator('.pnav [rel="next"]').count(), 0, "the last project has no next");
   await page.keyboard.press("ArrowRight"); await page.waitForTimeout(500);
   assert.match(page.url(), /\/work\/agency-workspace\/$/, "→ on the last project stays put");
-  if (name === "desktop" && (await page.evaluate(() => innerWidth)) > 1280) {
-    const w0 = (await page.locator(".pager").boundingBox()).width;
-    await page.hover('.pager [rel="prev"]'); await page.waitForTimeout(900);
-    assert.ok(await page.isVisible("#tip.on"), "the neighbouring project's name shows above the arrow");
-    assert.ok(Math.abs((await page.locator(".pager").boundingBox()).width - w0) < 1, "the pager keeps its size");
-    await shot("pager");
+  if (name === "desktop") {
+    await page.locator(".pnav").scrollIntoViewIfNeeded(); await page.waitForTimeout(1200);
+    assert.match(await page.textContent(".pnav .pn.prev"), /Social/, "previous names the project");
+    await shot("pnav");
   }
   await page.goto(BASE + "/work/challenge-platform/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
   // a number leads to its story

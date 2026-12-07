@@ -246,26 +246,31 @@ def project_page(p, nxt):
   {did}
   <h2 class="p-h reveal">Stack</h2>
   <section class="stackgrid glass reveal"{f' style="--cols:{p["stack_cols"]}"' if p.get("stack_cols") else ""}>{stack}</section>
-</article>
-{pager(p)}'''
+  {pager(p)}
+</article>'''
 
 
 PREV_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
 
 
 def pager(p):
+    """The end of a project page: where to go next. Not circular: the ends lead back to all work."""
     i = PROJECTS.index(p); n = len(PROJECTS)
-    prv = PROJECTS[i - 1] if i > 0 else None          # not circular: the first has no previous,
-    nxt = PROJECTS[i + 1] if i < n - 1 else None      # the last has no next
-    name = lambda q: f'{q["title"]} {q["em"].rstrip(".")}'
-    def arrow(q, rel, icon, word):
+    prv = PROJECTS[i - 1] if i > 0 else None
+    nxt = PROJECTS[i + 1] if i < n - 1 else None
+    def side(q, rel, word, icon):
         if not q:
-            return f'<span class="pg off" aria-disabled="true" aria-label="No {word.lower()} project"><span class="pg-ic">{icon}</span></span>'
-        return (f'<a class="pg" rel="{rel}" href="/work/{q["slug"]}/" aria-label="{word} project: {E(name(q))}" data-tip="{word}: {E(name(q))}">'
-                f'<span class="pg-ic">{icon}</span><span class="pg-lab">{E(name(q))}</span></a>')
-    dots = "".join(f'<a href="/work/{q["slug"]}/" class="{"on" if q is p else ""}" aria-label="{E(name(q))}"{" aria-current=page" if q is p else ""}></a>' for q in PROJECTS)
-    return (f'<nav class="pager glass" aria-label="Projects">{arrow(prv, "prev", PREV_ICON, "Previous")}'
-            f'<span class="dots">{dots}</span><span class="count">{i + 1} / {n}</span>{arrow(nxt, "next", ARROW, "Next")}</nav>')
+            return (f'<a class="pn {rel} all" href="/work/"><small>{icon if rel == "prev" else ""}All work{icon if rel == "next" else ""}</small>'
+                    f'<b>Back to <em>every project.</em></b></a>')
+        arrow_l = icon if rel == "prev" else ""
+        arrow_r = icon if rel == "next" else ""
+        return (f'<a class="pn {rel}" rel="{rel}" href="/work/{q["slug"]}/" aria-label="{word} project: {E(q["title"])} {E(q["em"].rstrip("."))}">'
+                f'<span class="cover th {q["art"]}" aria-hidden="true"></span>'
+                f'<span class="pn-t"><small>{arrow_l}{word}{arrow_r}</small><b>{E(q["title"])} <em>{E(q["em"])}</em></b></span></a>')
+    dots = "".join(f'<a href="/work/{q["slug"]}/" class="{"on" if q is p else ""}" aria-label="{E(q["title"])} {E(q["em"].rstrip("."))}"{" aria-current=page" if q is p else ""}></a>' for q in PROJECTS)
+    return (f'<nav class="pnav reveal" aria-label="More projects">{side(prv, "prev", "Previous", PREV_ICON)}'
+            f'<div class="pn-mid"><span class="dots">{dots}</span><span class="count">{i + 1} / {n}</span></div>'
+            f'{side(nxt, "next", "Next", ARROW)}</nav>')
 
 
 def cards():

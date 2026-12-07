@@ -299,7 +299,7 @@ def shell(path, title, desc, body, cls):
     head = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", head)
     for attr in ('name="description"', 'property="og:title"', 'property="og:description"', 'property="og:url"'):
         val = {"name=\"description\"": desc, "property=\"og:title\"": title, "property=\"og:description\"": desc,
-               "property=\"og:url\"": "https://portfolio.theyashsawarkar.dev" + path}[attr]
+               "property=\"og:url\"": "https://theyashsawarkar.dev" + path}[attr]
         head = re.sub(rf'(<meta {attr} content=")[^"]*', lambda m: m.group(1) + E(val), head)
     return head + '<main id="main" class="wrap">\n' + body + "\n</main>" + tail
 

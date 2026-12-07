@@ -16,7 +16,11 @@ CRAFTS = [
     ("Backend and APIs", "var(--blue)", '<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
      "The part nobody sees and everybody depends on: schemas, APIs, payments, queues, and the security around them.",
      ["1,100+ commits of APIs across three client products", "Payments, leaderboards, feeds and rate limits that hold under load"],
-     ["node", "express", "trpc", "pg", "mongo", "redis"], ["System Design"]),
+     ["node", "express", "trpc", "pg", "mongo", "redis"], []),
+    ("System design", "var(--teal)", '<rect x="3" y="3" width="7" height="6" rx="2"/><rect x="14" y="3" width="7" height="6" rx="2"/><rect x="8.5" y="15" width="7" height="6" rx="2"/><path d="M6.5 9v2.5h11V9M12 11.5V15"/>',
+     "Shaping the whole before writing the parts: how services talk, where state lives, what happens when something fails, and why each choice was made.",
+     ["169 architecture decision records on one platform", "An event-driven video pipeline and an analytics-driven feed, designed end to end"],
+     ["redis", "aws", "docker"], ["Event-driven", "Caching", "Queues", "Monorepos", "Trade-offs"]),
     ("Web apps", "var(--blue)", '<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3M8 9l-2 2 2 2M16 9l2 2-2 2"/>',
      "Admin panels and product screens that stay fast, and honest about every number they show.",
      ["An admin panel and a brand portal shipped as one product", "A review tool where comments are pinned to the picture"],
@@ -52,6 +56,7 @@ def card(i, c):
     return f'''
       <li class="slot" data-i="{i}"><article class="craft" style="--c:{color}" aria-label="{E(title)}">
         <div class="c-top"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ic}</svg></span><span class="no">0{i + 1} / 0{len(CRAFTS)}</span></div>
+        <span class="numeral" aria-hidden="true">0{i + 1}</span>
         <h2>{E(title)}</h2>
         <p>{E(text)}</p>
         <ul class="proof">{"".join(f"<li>{E(x)}</li>" for x in proofs)}</ul>

@@ -1138,3 +1138,14 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .craft .chips .chip{display:inline-flex;align-items:center;padding:0 13px 0 9px;border:1px solid var(--rim);border-radius:999px;color:var(--ink);line-height:1}
 .craft .chips .chip.word{padding:0 13px}
 @media (max-width:700px){.craft .proof{display:none}.craft h2{font-size:32px}.craft > p{font-size:14.5px!important}.craft .chip{height:32px;font-size:12.5px}.craft .chips{padding-top:6px}}
+
+/* ── What I do, cinematic: wide panels, a giant faint numeral, an aura in the craft's colour; neighbours recede into blur ── */
+.track{--cw:min(780px,88vw);--gap:44px}
+.craft{position:relative;overflow:hidden;height:min(480px,58svh);padding:38px 42px 32px;isolation:isolate}
+.craft::before{content:"";position:absolute;z-index:-1;width:120%;height:140%;right:-45%;top:-60%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 24%,transparent),transparent 72%);opacity:.55;transition:opacity 1s var(--fluid)}
+.slot.on .craft::before{opacity:1}
+.craft .numeral{position:absolute;z-index:-1;right:30px;bottom:-46px;font:400 270px/1 var(--serif);letter-spacing:-.06em;color:rgba(255,255,255,.04);pointer-events:none;user-select:none}
+.craft h2{font-size:clamp(42px,4.2vw,58px)}
+.craft > p{max-width:52ch}
+@media (max-width:700px){.craft .numeral{font-size:170px;bottom:-30px;right:14px}.craft{padding:26px 22px 22px}}

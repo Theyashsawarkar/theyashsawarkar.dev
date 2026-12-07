@@ -22,7 +22,7 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await shot("home");
 
   // what I do: arrows and dots move the arc
-  await page.goto(BASE + "/what-i-do/", { waitUntil: "networkidle" }); await page.waitForTimeout(1600);
+  await page.goto(BASE + "/skills/", { waitUntil: "networkidle" }); await page.waitForTimeout(1600);
   const on = () => page.evaluate(() => document.querySelector(".slot.on")?.dataset.i);
   assert.equal(await on(), "0");
   await shot("what");

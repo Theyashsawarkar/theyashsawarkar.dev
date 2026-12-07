@@ -1149,3 +1149,13 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .craft h2{font-size:clamp(42px,4.2vw,58px)}
 .craft > p{max-width:52ch}
 @media (max-width:700px){.craft .numeral{font-size:170px;bottom:-30px;right:14px}.craft{padding:26px 22px 22px}}
+/* What I do: a quiet line under the title; the panels sit in the middle of the space */
+.w-head .sub{margin:14px 0 0;font:italic 400 clamp(19px,1.6vw,24px) var(--serif);color:var(--ink3)}
+.js .w-head .sub{transition-delay:.15s}
+.whatido main{justify-content:center;gap:0}
+.w-head{margin-top:0}
+.arc{margin-top:1vh}
+/* Skills: a bigger headline, nothing under it */
+.w-head .big{font-size:clamp(56px,7.4vw,112px);line-height:.92;letter-spacing:-.035em}
+.w-head .big em{color:var(--ink3)}
+@media (max-width:700px){.w-head .big{font-size:clamp(44px,12vw,60px)}}

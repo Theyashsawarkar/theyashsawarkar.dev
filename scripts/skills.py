@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Rebuilds the cards on what-i-do/index.html (a straight row, moved by scrolling, dragging or the arrow keys).
-Logos come from assets/tech through scripts/work-pages.py. Run: python3 scripts/what-i-do.py"""
+"""Rebuilds the cards on skills/index.html (a straight row, moved by scrolling, dragging or the arrow keys).
+Logos come from assets/tech through scripts/work-pages.py. Run: python3 scripts/skills.py"""
 import html
 import importlib.util
 import re
@@ -65,12 +65,13 @@ def card(i, c):
 
 
 def main():
-    f = ROOT / "what-i-do/index.html"
+    f = ROOT / "skills/index.html"
     s = f.read_text()
     track = '<ol class="track">' + "".join(card(i, c) for i, c in enumerate(CRAFTS)) + "\n  </ol>"
     s = re.sub(r'<ol class="track">.*?</ol>', lambda m: track, s, count=1, flags=re.S)
     s = re.sub(r'\n<div class="arc-nav">.*?\n</div>', "", s, count=1, flags=re.S)  # no arrows, no dots: motion only
-    s = s.replace('<p class="hint">Scroll sideways, drag, or use <kbd>←</kbd> <kbd>→</kbd></p>', '<p class="hint">Scroll, drag, or use <kbd>←</kbd> <kbd>→</kbd></p>')
+    s = re.sub(r'\s*<p class="(hint|sub)">.*?</p>', "", s, count=1, flags=re.S)  # no instructions: motion speaks
+    s = re.sub(r'<h1 class="big">.*?</h1>', '<h1 class="big">Seven crafts. <em>One engineer.</em></h1>', s, count=1, flags=re.S)
     f.write_text(s)
     print("cards:", len(CRAFTS))
 

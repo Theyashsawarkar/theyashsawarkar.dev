@@ -242,3 +242,15 @@ nav.addEventListener("focusin", () => nav.classList.remove("hide"));
 document.fonts?.ready.then(spy); spy();
 
 requestAnimationFrame(() => document.documentElement.classList.add("ready"));
+
+/* ── The tagline's last words take turns ── */
+const rot = [...document.querySelectorAll("#rot b")];
+if (rot.length) {
+  let k = 0; rot[0].classList.add("on");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+    if (document.hidden) return;
+    const a = rot[k], b = rot[(k = (k + 1) % rot.length)];
+    a.classList.replace("on", "out"); b.classList.remove("out"); b.classList.add("on");
+    setTimeout(() => a.classList.remove("out"), 900);
+  }, 2600);
+}

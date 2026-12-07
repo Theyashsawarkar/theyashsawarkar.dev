@@ -1270,3 +1270,10 @@ body.project .totop{bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-are
 .pn .th-in .mini.pins i{transform:scale(2.4)}
 .pn:hover .th::before{transform:scale(1.1) rotate(2deg)}
 @media (max-width:900px){.pn .th{width:112px;height:75px}.pn .th-in{transform:scale(.1436)}}
+/* end bar: paint each card once on its own layer and move that, so its borders never re-render mid-lift (no shimmer, no seam) */
+.pnav .pn{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translate3d(0,0,0)}
+.pnav .pn:hover,.pnav .pn:focus-visible,.pnav .pn.next:hover{transform:translate3d(0,-4px,0)}
+.pnav .pn .th{isolation:isolate;transform:translateZ(0);backface-visibility:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.pnav .pn .th::before{transition:transform 1.2s var(--fluid)}
+.pnav .pn:hover .th::before{transform:scale(1.08)}
+.pnav .pn .th::after{inset:-1px}

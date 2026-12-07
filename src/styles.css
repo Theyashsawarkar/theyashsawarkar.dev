@@ -1159,3 +1159,24 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .w-head .big{font-size:clamp(56px,7.4vw,112px);line-height:.92;letter-spacing:-.035em}
 .w-head .big em{color:var(--ink3)}
 @media (max-width:700px){.w-head .big{font-size:clamp(44px,12vw,60px)}}
+
+/* ── Contact: bigger type; the email button dissolves into its choices in place ── */
+.contact .big{font-size:clamp(64px,10vw,152px)}
+.contact .lede{font-size:clamp(18px,1.6vw,22px);margin-top:22px}
+.contact .mail{margin-top:38px}
+.morph{display:grid;place-items:center;height:66px}
+.morph > .em,.morph > .acts{grid-area:1/1;transition:opacity .45s var(--fluid),transform .6s var(--fluid),filter .45s var(--fluid)}
+.contact .go.lg.em{height:66px;padding:0 10px 0 30px;font-size:18px}
+.contact .go.lg.em i{width:46px;height:46px}
+.morph > .acts{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(40,42,48,.72);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 50px -16px rgba(0,0,0,.9);opacity:0;transform:scale(.92);filter:blur(6px);pointer-events:none}
+.morph.open > .em{opacity:0;transform:scale(1.05);filter:blur(6px);pointer-events:none}
+.morph.open > .acts{opacity:1;transform:none;filter:none;pointer-events:auto}
+.acts > [data-act]{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);transition:background .4s var(--fluid),color .4s var(--fluid)}
+.acts > [data-act]:hover,.acts > [data-act]:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.acts > .back{width:52px;padding:0;justify-content:center;color:var(--ink3)}
+.acts > .done{color:var(--green)}
+.acts > .busy svg{animation:mm-send .9s var(--fluid) infinite alternate}
+.profiles{margin-top:48px}
+@media (max-width:700px){.contact .go.lg.em{font-size:14px;padding-left:18px;height:56px}.morph{height:56px}.acts > [data-act]{height:46px;padding:0 13px;font-size:13.5px}.acts > .back{width:46px}}
+@media (prefers-reduced-motion:reduce){.morph > *{transition:opacity .2s!important;filter:none!important;transform:none!important}}

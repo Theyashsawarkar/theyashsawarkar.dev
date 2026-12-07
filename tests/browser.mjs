@@ -118,18 +118,17 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   await page.goto(BASE + "/contact/", { waitUntil: "networkidle" }); await page.waitForTimeout(1000);
   assert.match(await page.textContent("h1"), /build/);
   await shot("contact");
-  // the email opens a menu at once; copy confirms; Escape closes
+  // the email button becomes its choices in place; nothing covers the icons; copy confirms; Escape brings it back
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
-  await page.click(".contact [data-email]"); await page.waitForTimeout(450);
-  assert.ok(await page.isVisible(".mailmenu.on"), "email menu opens");
-  await shot("mailmenu");
-  await page.click('.mailmenu [data-act="copy"]'); await page.waitForTimeout(200);
-  assert.match(await page.textContent('.mailmenu [data-act="copy"]'), /Copied/);
-  await page.waitForTimeout(1400);
-  assert.ok(!(await page.isVisible(".mailmenu.on")), "menu closes after copying");
-  await page.click(".contact [data-email]"); await page.waitForTimeout(300);
-  await page.keyboard.press("Escape"); await page.waitForTimeout(500);
-  assert.ok(!(await page.isVisible(".mailmenu.on")), "Escape closes the menu");
+  await page.click("#em"); await page.waitForTimeout(800);
+  assert.ok(await page.isVisible("#acts"), "the choices appear");
+  const ab = await page.locator("#acts").boundingBox(), ib = await page.locator(".profiles").boundingBox();
+  assert.ok(ab.y + ab.height <= ib.y, "the choices don't cover the icons");
+  await shot("contact-open");
+  await page.click('#acts [data-act="copy"]'); await page.waitForTimeout(200);
+  assert.match(await page.textContent('#acts [data-act="copy"]'), /Copied/);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(800);
+  assert.ok(await page.isHidden("#acts"), "Escape brings the address back");
   await page.close();
 }
 await browser.close();

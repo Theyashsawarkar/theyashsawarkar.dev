@@ -627,3 +627,34 @@ if ($(".pager")) document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" && pgPrev) { e.preventDefault(); pgPrev.click(); }
   if (e.key === "ArrowRight" && pgNext) { e.preventDefault(); pgNext.click(); }
 });
+
+/* ── Contact: the email button becomes its choices, right where it is ── */
+const morph = $("#morph");
+if (morph) {
+  const em = $("#em"), acts = $("#acts");
+  const EMAIL = "theyashsawarkar@gmail.com";
+  let busy = 0;
+  const open = () => {
+    acts.hidden = false; requestAnimationFrame(() => { morph.classList.add("open"); em.setAttribute("aria-expanded", "true"); });
+    setTimeout(() => acts.querySelector("[data-act]").focus({ preventScroll: true }), 120);
+  };
+  const close = (focus = true) => {
+    morph.classList.remove("open"); em.setAttribute("aria-expanded", "false");
+    setTimeout(() => { if (!morph.classList.contains("open")) acts.hidden = true; }, 600);
+    if (focus) em.focus({ preventScroll: true });
+  };
+  em.addEventListener("click", (e) => { e.preventDefault(); open(); });
+  const label = (el, txt) => { const s = el.querySelector("span"); const old = s.dataset.old || s.textContent; s.dataset.old = old; s.textContent = txt; };
+  const reset = (el) => { el.classList.remove("done", "busy"); const s = el.querySelector("span"); if (s.dataset.old) s.textContent = s.dataset.old; };
+  acts.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const act = b.dataset.act;
+    if (act === "back") return close();
+    if (act === "copy") {
+      try { await navigator.clipboard.writeText(EMAIL); } catch { const ta = Object.assign(document.createElement("textarea"), { value: EMAIL }); document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+      b.classList.add("done"); label(b, "Copied"); clearTimeout(busy); busy = setTimeout(() => reset(b), 1600);
+    }
+    if (act === "app") { b.classList.add("busy"); label(b, "Opening…"); clearTimeout(busy); busy = setTimeout(() => reset(b), 2200); }
+  });
+  morph.addEventListener("keydown", (e) => { if (e.key === "Escape" && morph.classList.contains("open")) { e.preventDefault(); e.stopPropagation(); close(); } });
+}

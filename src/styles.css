@@ -876,3 +876,45 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 @media (prefers-reduced-motion:reduce){.js .stackgrid .tech{opacity:1;transform:none}.js .shrink i::after{transform:none}}
 .did .wh ul{display:grid;grid-template-columns:1fr;gap:10px;margin:0;max-width:none}
 .st-live{color:var(--teal);background:rgba(130,221,213,.1)}
+
+/* ── Project pages v4 ── */
+.badges{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.badges li{height:34px;padding:0 14px 0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);
+  background:rgba(255,255,255,.05);border:1px solid var(--rim)}
+.badges li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.js .badges li{opacity:0;transform:translate3d(0,8px,0);transition:opacity .9s var(--out),transform 1.1s var(--out)}
+.js.ready .badges li{opacity:1;transform:none}
+.badges li:nth-child(2){transition-delay:.08s}.badges li:nth-child(3){transition-delay:.16s}.badges li:nth-child(4){transition-delay:.24s}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.kpis.k4 .kpi:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+.kpis.k4 .kpi:not(:nth-child(4n+1)){padding-left:24px;border-left:1px solid var(--rim)}
+.kpis.k4 .kpi b{font-size:clamp(48px,5vw,72px)}
+
+.modes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.modes li{display:flex;align-items:baseline;gap:10px;padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--rim)}
+.modes span{font-size:14px;color:var(--ink2)}
+.modes i{font-style:normal;color:var(--peach)}
+.modes b{font:400 26px/1 var(--serif)}
+.js .modes li{opacity:0;transform:translate3d(0,10px,0);transition:opacity .8s var(--out),transform 1s var(--out);transition-delay:calc(.2s + var(--k) * .1s)}
+.js .did.in .modes li{opacity:1;transform:none}
+.flow.owned ol{grid-template-columns:repeat(5,1fr)}
+.flow.owned li{padding:16px 16px 14px}
+.flow.owned li:last-child{background:rgba(142,226,166,.08);border-color:rgba(142,226,166,.25)}
+.flow.owned li:last-child b{color:var(--green)}
+
+/* stack: colourful logos; a tile slides open to name itself */
+.techs{gap:10px}
+.tech{width:auto;min-width:58px;height:58px;padding:0 16px;border-radius:18px;display:flex;align-items:center;gap:0;color:var(--c);
+  background:color-mix(in srgb,var(--c) 9%,rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);
+  transition:background .4s var(--out),border-color .4s var(--out),gap .55s var(--out),transform .6s var(--spring)}
+.tlogo{width:26px;height:26px;flex:none;display:grid;place-items:center}
+.tlogo svg{width:26px;height:26px;display:block}
+.tname{max-width:0;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:500;color:var(--ink);opacity:0;transition:max-width .6s var(--out),opacity .35s var(--out)}
+.tech:hover,.tech:focus-visible{gap:10px;background:color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.04));border-color:color-mix(in srgb,var(--c) 45%,transparent);transform:translateY(-2px)}
+.tech:hover .tname,.tech:focus-visible .tname{max-width:220px;opacity:1}
+.tech:hover svg,.tech:focus-visible svg{color:var(--c)}
+@media (hover:none){.tech{gap:10px}.tname{max-width:none;opacity:1}}
+@media (max-width:980px){.kpis.k4{grid-template-columns:repeat(2,1fr)}.kpis.k4 .kpi:not(:nth-child(4n+1)){padding-left:0;border-left:0}.kpis.k4 .kpi:nth-child(even){padding-left:22px;border-left:1px solid var(--rim)}
+  .modes ol{grid-template-columns:repeat(2,1fr)}.flow.owned ol{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.js .badges li,.js .modes li{opacity:1;transform:none}}
+.modes i{margin:0 2px}.modes li{gap:12px}

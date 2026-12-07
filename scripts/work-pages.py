@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TECH = ROOT / "assets/tech"
 E = html.escape
+import json
+COLORS = json.loads((ROOT / "assets/tech/colors.json").read_text())
 
 # logo file in assets/tech -> name shown on hover
 T = {
@@ -31,39 +33,50 @@ T = {
 PROJECTS = [
     dict(
         slug="challenge-platform", title="Video challenge", em="platform.", status="Live", period="Jun 2026 – now", art="art-challenge",
-        pitch="Players take on video challenges, creators earn from every player, and brands run AI-made ad contests, on the web and on phones.",
-        stats=[("77", "−", "%", "cloud cost", "same app, same traffic", "cost"),
-               ("1", "", "", "auth bypass closed", "found and fixed", "security"),
-               ("5", "", "", "alarms, every minute", "memory, disk, containers", "observability"),
+        badges=["AI-driven", "Test-driven", "Fully documented", "Idea to production"],
+        pitch="A creator economy built on video: players take on challenges, creators earn from every play, brands commission AI-generated ad contests, and a daily arcade keeps everyone coming back.",
+        stats=[("4", "", "", "generative AI modes", "text and image into video", "ai"),
+               ("77", "−", "%", "cloud cost", "same app, same traffic", "cost"),
+               ("16", "", "", "arcade games", "scored on the server", "games"),
+               ("990", "", "", "test files", "API, admin and app", "craft"),
+               ("169", "", "", "decision records", "every why, written down", "craft"),
                ("2", "", "", "payment gateways", "one-click failover", "payments"),
-               ("8", "", "", "AI rubric scores", "per contest entry", "ai"),
-               ("169", "", "", "decision records", "every why, written down", "craft")],
+               ("5", "", "", "alarms, every minute", "memory, disk, containers", "observability"),
+               ("1", "", "", "critical bypass closed", "found in review", "security")],
         did=[
-            dict(id="ai", title="An AI creator studio", text="Creators go from a script to images to a finished video inside the app, and brands run contests on what they make.",
-                 points=["Every AI action is metered and billed from provider prices that keep themselves in sync",
-                         "Gemini judges each entry on up to 8 rubric categories, held to a strict output schema",
-                         "When the model fails, the brand writes the categories itself", "Storyboard keyframes pinned one per scene"]),
-            dict(id="payments", title="Payments that never lose an order", text="Brand payments go through Razorpay, with PayU waiting on standby.",
-                 why=["A paid order must survive a webhook that arrives twice, late or never", "One gateway going down shouldn't stop brands from paying"],
+            dict(id="owned", title="From business idea to production", viz="owned",
+                 text="I worked directly with the client: sat in on the business idea, shaped it into a specification and a decision record, wrote the tests first, built it, shipped it, and stayed with it in production."),
+            dict(id="ai", title="A generative AI studio", viz="modes",
+                 text="Creators turn a prompt into a finished advert inside the app. Text becomes images, text becomes video, a still becomes motion, and a reference keeps a brand's look across every shot.",
+                 why=["Brands wanted ad contests without hiring a production team", "Every generation costs real money, so every action has to be accounted for"],
+                 how=["Video generation through Higgsfield, Seedance and fal.ai behind one provider interface",
+                      "Every AI action metered and billed from provider prices that keep themselves in sync",
+                      "Gemini judges each entry on up to 8 rubric categories, held to a strict output schema",
+                      "Storyboards with one keyframe pinned per scene, and a time estimate while videos render"]),
+            dict(id="games", title="A daily arcade", text="Sixteen reflex games that bring players back every day, from Flash Tap to Catch the Aura, each with search, sort and a personal best.",
+                 points=["Scores verified on the server, so a best can't be forged", "A new personal best earns Aura, the app's own currency", "Built into Home, one tap from any section"]),
+            dict(id="payments", title="Payments that never lose an order", text="Brand payments run through Razorpay, with PayU held in reserve.",
+                 why=["A paid order must survive a webhook that arrives twice, late or never", "One gateway going down shouldn't stop a brand from paying"],
                  how=["The webhook reads every payment back from Razorpay before trusting it", "Razorpay's own record decides a purchase, so a paid order is always kept",
-                      "PayU is wired in as a standby gateway that an admin switches live in one click"]),
-            dict(id="cost", title="77% lower cloud cost", text="The same app on the same traffic, for under a quarter of what it cost before.", viz="cost",
+                      "PayU wired in as a standby gateway that an admin switches live in one click"]),
+            dict(id="cost", title="77% lower cloud cost", text="The same application on the same traffic, for under a quarter of what it cost before.", viz="cost",
                  why=["Docker builds ran on the production server: CPU hit 100% and the build cache filled 96% of the disk",
                       "An idle server and a stopped one were still being billed, with no traffic for two weeks",
                       "The x86 server cost more than an ARM one of the same size doing the same work"],
                  how=["Moved production to ARM (AWS Graviton) and shipped prebuilt images", "Moved builds into GitHub Actions, so the server only runs the app",
-                      "Removed the idle servers, keeping their disks as snapshots for a month",
+                      "Retired the idle servers, keeping their disks as snapshots for a month",
                       "Staged the new server first, then switched with one cutover script and a rollback ready"]),
-            dict(id="security", title="Security, tightened", text="Found and closed a full authentication bypass, then made roles hold up everywhere.",
+            dict(id="security", title="Security, hardened", text="Found and closed a critical authentication bypass, then made roles hold everywhere.",
                  why=["A sign-in shortcut meant for app-store reviewers could be used to skip authentication entirely"],
-                 how=["Closed the shortcut, and refused expired tokens even on public reads", "Promotion hands out fresh tokens with the new role",
-                      "Super admin and scoped admins, with audit logs", "Rate limits; blocked accounts stay hidden", "Deploys over AWS Systems Manager, so no SSH is open"]),
-            dict(id="observability", title="Problems seen before users see them", text="Every minute the server reports its memory, disk and each container, and five alarms watch them.",
+                 how=["Closed the shortcut, and refused expired tokens even on public reads", "Promotion issues fresh tokens carrying the new role",
+                      "Super admin and scoped admins, with a full audit log", "Rate limits; blocked accounts stay hidden", "Deploys over AWS Systems Manager, so no SSH port is open"]),
+            dict(id="observability", title="Problems seen before users see them", text="Every minute the server reports its memory, its disk and each container, and five alarms stand watch.",
                  why=["Builds were quietly filling the disk, and nobody knew until something broke"],
                  how=["Memory, disk and container metrics every minute, with a dashboard, at no extra cost", "5 CloudWatch alarms",
                       "Structured logs through the media pipeline", "CI checks every deploy, alarms on failure and rolls back on its own"]),
-            dict(id="craft", title="How it was built", text="Small pull requests, tests in CI before every merge, and every decision written down so the next person knows why.",
-                 points=["1,105 commits across the API, the admin panel and the Flutter app", "250 pull requests merged", "169 architecture decision records"]),
+            dict(id="craft", title="AI-driven, test-driven, fully documented", text="Built AI-first, with agents working inside written guardrails; tests written before the code; and every decision recorded so the next engineer knows why.",
+                 points=["990 test files across the API, the admin panel and the Flutter app", "169 architecture decision records and 213 documentation pages",
+                         "1,105 commits and 250 pull requests, each through CI before it merged"]),
         ],
         stack=[("Backend", ["node", "express", "mongo", "redis"]), ("Web", ["react", "tailwind", "vite"]), ("Mobile", ["flutter", "dart"]),
                ("AI", ["gemini"]), ("Payments", ["razorpay", "payu"]),
@@ -71,7 +84,7 @@ PROJECTS = [
     ),
     dict(
         slug="social-commerce", title="Social", em="video commerce.", status="Shipped", period="Nov 2025 – May 2026", art="art-feed",
-        pitch="A social commerce app whose feed is short videos: uploaded, processed, ranked and paid for, on phones and on the web.",
+        pitch="A social commerce app whose heart is a short-video feed: every clip uploaded, transcoded, ranked by how people actually watch, and paid for, on phones and on the web.",
         stats=[("3", "", "", "payment rails", "App Store, Google Play, Stripe", "payments"),
                ("0", "", "", "servers in the video path", "fully event-driven", "pipeline"),
                ("6", "", "", "ranking signals", "from real viewing data", "ranking"),
@@ -100,28 +113,31 @@ PROJECTS = [
     ),
     dict(
         slug="agency-workspace", title="AI agency", em="workspace.", status="Building", period="Oct 2026 – now", art="art-campaign",
-        pitch="Jira on steroids for an ad agency and its clients: briefs, reviews and approvals in one shared place, with AI doing the first draft.",
+        badges=["AI-driven", "Test-driven", "Fully documented", "Idea to production"],
+        pitch="Jira on steroids for an advertising agency and its clients: briefs, reviews and approvals in one shared, versioned record, with AI drafting the first word.",
         stats=[("24", "", "", "security reviews", "one for every slice", "security"),
                ("84", "", "", "findings fixed", "each confirmed at a commit", "security"),
                ("2", "", "", "sides, one record", "agency and client", "flows"),
                ("3", "", "", "checks on every upload", "type, malware, checksum", "assets"),
                ("5", "", "", "apps, one monorepo", "API, worker, web, docs, mobile", "craft"),
-               ("11", "", "", "shared packages", "typed end to end", "craft")],
+               ("74", "", "", "documentation pages", "architecture to runbooks", "craft")],
         did=[
-            dict(id="flows", title="Client flows", text="The client is in the room: either side writes the brief and the other decides.",
-                 points=["Discussions that are client-only, agency-only or shared", "A role-based home with next actions", "A workspace per client"]),
-            dict(id="board", title="Jira on steroids", text="A campaign workboard with assignments, dependencies and drag between columns, built around the campaign rather than the ticket.",
+            dict(id="owned", title="From business idea to production", viz="owned",
+                 text="I work with the client directly: each feature starts as their business idea, becomes a slice with its own decision record and tests, and only ships once its security review is closed."),
+            dict(id="flows", title="Client flows", text="The client is in the room: either side writes the brief and the other decides, with nothing lost between versions.",
+                 points=["Discussions that are client-only, agency-only or shared", "A role-based home with the next actions", "A workspace per client, opened by agency admins"]),
+            dict(id="board", title="Jira on steroids", text="A campaign workboard with assignments, dependencies and drag between columns, organised around the campaign rather than the ticket.",
                  points=["Ideas with branches and recorded decisions", "Comments with mentions and change requests", "An activity feed and an inbox with importance levels"]),
-            dict(id="ai", title="AI in the loop", text="One AI gateway for every model: briefs drafted with AI on both sides, and assets found by meaning, not only by keywords."),
-            dict(id="assets", title="Assets done right", text="Every upload is resumable, and checked before anyone sees it.",
-                 why=["Client files come from anywhere, and a bad one shouldn't reach anyone's screen"],
-                 how=["Each upload is checked for its real type, for malware and against its checksum", "Immutable versions with compare",
-                      "Review comments pinned to boxes, moments and quotes", "Channel variants, export packages and Google Drive import with rights"]),
+            dict(id="ai", title="AI in the loop", text="One AI gateway in front of every model: briefs drafted with AI on both sides of the table, and assets found by meaning, not only by keywords."),
+            dict(id="assets", title="Assets, handled properly", text="Every upload is resumable, and checked before anyone sees it.",
+                 why=["Client files come from anywhere, and a bad one should never reach anyone's screen"],
+                 how=["Each upload checked for its real type, for malware and against its checksum", "Immutable versions with side-by-side compare",
+                      "Review comments pinned to boxes, moments and quotes", "Channel variants, export packages and Google Drive import with usage rights"]),
             dict(id="security", title="Security by default", text="Every slice ships with a written security review, and every finding is fixed and confirmed at a commit before it merges.",
                  why=["Briefs, files and approvals belong to the client; a leak costs trust, not just time"],
                  how=["24 reviews so far, 84 findings fixed and confirmed", "Least-privilege container networks", "Short-lived role credentials; staging deploys over SSM"]),
-            dict(id="craft", title="How it's built", text="One typed monorepo, from the database to the screen.",
-                 points=["5 apps: API, worker, web, docs and a mobile app", "11 shared packages", "Phase 2 of the plan, built slice by slice"]),
+            dict(id="craft", title="AI-driven, test-driven, fully documented", text="One typed monorepo from the database to the screen, built AI-first inside written guardrails, with tests first and a documentation site that ships with the code.",
+                 points=["5 apps (API, worker, web, docs, mobile) on 11 shared packages", "74 documentation pages, from architecture to runbooks", "Phase 2 of the plan, delivered slice by slice"]),
         ],
         stack=[("API", ["ts", "trpc", "drizzle", "pg", "redis"]), ("Web", ["react", "tanstack", "vite"]), ("Mobile", ["expo", "rn"]),
                ("AI", ["openrouter"]), ("Docs", ["astro"]), ("Cloud", ["aws", "ecr", "ssm", "s3", "clamav"]), ("Ship", ["docker", "nginx", "gha"])],
@@ -144,7 +160,8 @@ def icon(key):
     svg = re.sub(r"<title>.*?</title>", "", svg, flags=re.S)
     svg = re.sub(r'\s(width|height)="[^"]*"', "", svg, count=2)
     svg = svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
-    return f'<li class="tech" data-tip="{E(name)}" aria-label="{E(name)}" tabindex="0">{svg}</li>'
+    c = COLORS.get(f, "#f4f4f2")
+    return f'<li class="tech" style="--c:{c}" tabindex="0"><span class="tlogo">{svg}</span><span class="tname">{E(name)}</span></li>'
 
 
 def visual(kind):
@@ -156,6 +173,14 @@ def visual(kind):
             svg = re.sub(r"<title>.*?</title>", "", (TECH / f"{T[k][0]}.svg").read_text(), flags=re.S)
             items += f'<li style="--k:{i}"><span class="fi">{svg}</span><b>{E(a)}</b><small>{E(b)}</small></li>'
         return f'<figure class="viz flow" aria-label="Video pipeline"><ol>{items}</ol><figcaption>Each step is an event; nothing waits on a server.</figcaption></figure>'
+    if kind == "modes":
+        modes = [("Text", "Image"), ("Text", "Video"), ("Image", "Video"), ("Reference", "Video")]
+        items = "".join(f'<li style="--k:{i}"><span>{a}</span><i>→</i><b>{b}</b></li>' for i, (a, b) in enumerate(modes))
+        return f'<figure class="viz modes" aria-label="Generation modes"><ol>{items}</ol><figcaption>Four ways in, one finished advert out</figcaption></figure>'
+    if kind == "owned":
+        steps = [("Business idea", "with the client"), ("Specification", "and a decision record"), ("Tests first", "then the code"), ("Review", "code and security"), ("Production", "and watched there")]
+        items = "".join(f'<li style="--k:{i}"><b>{E(a)}</b><small>{E(b)}</small></li>' for i, (a, b) in enumerate(steps))
+        return f'<figure class="viz flow owned" aria-label="From idea to production"><ol>{items}</ol></figure>'
     if kind == "ranking":
         w = [("Completion", 45), ("Watch time", 20), ("Likes", 15), ("Shares", 10), ("Rewatches", 10)]
         segs = "".join(f'<span style="--w:{p};--k:{i}"><b>{p}%</b><small>{E(n)}</small></span>' for i, (n, p) in enumerate(w))
@@ -199,9 +224,10 @@ def project_page(p, nxt):
     <p class="eyebrow">Client project · {E(p["period"])} · <span class="st st-{p["status"].lower()}">{E(p["status"])}</span></p>
     <h1 class="big">{E(p["title"])} <em>{E(p["em"])}</em></h1>
     <p class="lede">{E(p["pitch"])}</p>
+    {('<ul class="badges">' + "".join(f"<li>{E(b)}</li>" for b in p.get("badges", [])) + "</ul>") if p.get("badges") else ""}
   </header>
   <div class="cover p-cover {p["art"]} reveal" aria-hidden="true">{COVERS[p["slug"]]}</div>
-  <section class="kpis" aria-label="In numbers">{stats}</section>
+  <section class="kpis{" k4" if len(p["stats"]) == 8 else ""}" aria-label="In numbers">{stats}</section>
   <h2 class="p-h reveal">What I did</h2>
   {did}
   <h2 class="p-h reveal">Stack</h2>
@@ -243,7 +269,7 @@ def shell(path, title, desc, body, cls):
 
 def main():
     total = 1105 + 347 + 322
-    work = f'''<header class="p-head"><h1 class="big">Client <em>work.</em></h1><p class="lede">{total:,} commits across three products: a video challenge platform, a social video app and an AI workspace for an ad agency.</p></header>
+    work = f'''<header class="p-head"><h1 class="big">Client <em>work.</em></h1><p class="lede">{total:,} commits across three products, each taken from a client's business idea to production: a video challenge platform, a social video commerce app and an AI workspace for an ad agency.</p></header>
 <section class="wgrid">{cards()}
 </section>'''
     index = shell("/work/", "Work · Yash Sawarkar", "Client work by Yash Sawarkar: a video challenge platform, a social video commerce app and an AI agency workspace.", work, "inner work-index")

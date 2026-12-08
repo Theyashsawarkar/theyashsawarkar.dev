@@ -144,14 +144,19 @@ function glide(host, items, { pill = (el) => el, colour = () => "#f4f4f2" } = {}
     const still = !cur || Object.values(v).every((x) => Math.abs(x) < 0.5);
     raf = live || !still ? requestAnimationFrame(step) : 0;
   };
-  items.forEach((el) => el.addEventListener("pointerenter", () => {
+  // the item under the pointer is picked from real pointer movement only: an item sliding under a still pointer
+    // (as names open and close) changes nothing, so the bar never jumps
+    host.classList.add("js-hot");
+    const pick = (el) => {
     clearTimeout(idle);
     if (!cur) { p = at(el); v = { x: 0, y: 0, w: 0, h: 0 };
       lens.style.transition = "none"; lens.style.setProperty("--lc", colour(el)); void lens.offsetWidth; lens.style.transition = ""; }
     cur = el; live = true; host.classList.add("gliding"); lens.style.setProperty("--lc", colour(el));
     if (!raf) { last = 0; raf = requestAnimationFrame(step); }
-  }));
-  host.addEventListener("pointerleave", () => { host.classList.remove("gliding"); idle = setTimeout(() => { live = false; cur = null; }, 1100); });
+    items.forEach((i) => i.classList.toggle("hot", i === el));
+    };
+    host.addEventListener("pointermove", (e) => { const el = items.find((i) => i.contains(e.target)); if (el && (el !== cur || !host.classList.contains("gliding"))) pick(el); });
+  host.addEventListener("pointerleave", () => { host.classList.remove("gliding"); items.forEach((i) => i.classList.remove("hot")); idle = setTimeout(() => { live = false; cur = null; }, 1100); });
 }
 const reachEl = $(".reach");
 if (reachEl) glide(reachEl, $$("a", reachEl), { pill: (a) => a.querySelector(".xp-in") || a, colour: (a) => getComputedStyle(a).getPropertyValue("--b").trim() || "#f4f4f2" });

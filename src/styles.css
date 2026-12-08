@@ -1460,3 +1460,15 @@ nav .brand{transition:background-color .8s var(--fluid)}
 .totop,.totop.on{transition:opacity var(--fluid-t) var(--fluid),transform var(--fluid-t) var(--fluid),visibility 0s var(--fluid-t)}
 .totop.on{transition:opacity var(--fluid-t) var(--fluid),transform var(--fluid-t) var(--fluid)}
 .totop.xp.xp:hover > .xp-in,.totop.xp.xp:focus-visible > .xp-in{gap:2px}
+/* nav tabs open on the tab picked by real pointer movement (.hot, set in app.js), never on a tab sliding under a
+   still pointer; plain :hover is only the fallback when the script isn't running */
+nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible){gap:0;padding:0 13px}
+nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible) .lb{max-width:0;opacity:0}
+.tabs a.hot{gap:9px;padding:0 18px 0 15px}
+.tabs a.hot .lb{max-width:var(--lw,110px);opacity:1}
+.tabs a.hot,.tabs a.hot .lb{transition-delay:.2s}
+nav.dock{width:max-content}
+
+/* ── the text caret only where you type, the I-beam only over text meant to be read (a rule for every page) ── */
+:is(nav.dock,.reach,.totop,.pager,.dots,.count,.chip,.chips,.tip,.menu,.cloud,.tech,button){-webkit-user-select:none;user-select:none;cursor:default}
+:is(nav.dock,.reach,.pager,.dots,.chips,.menu,.cloud) :is(a[href],button,[role=button]),.totop,button,a[href].chip,a[href].tech{cursor:pointer}

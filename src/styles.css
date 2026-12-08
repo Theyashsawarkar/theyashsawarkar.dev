@@ -1405,3 +1405,9 @@ img.bk-cover{width:100%;height:100%;padding:0;object-fit:cover;display:block;bac
 .bk-3d::after{content:"";position:absolute;inset:0;border-radius:6px 14px 14px 6px;transform:translateZ(15px);pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.08) 4%,transparent 9%),linear-gradient(160deg,rgba(255,255,255,.14),transparent 40%)}
 @media (min-width:981px){.bk-3d{width:220px;height:330px}}
+/* a post with its own image (Kīrti's 16:9 cover): shown whole, nothing drawn over it */
+.bcover.has-img{height:auto;aspect-ratio:16/9;background:#0b0b0d}
+.bcover.has-img::before{display:none}
+.bcover.has-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform 1.2s var(--fluid)}
+.bcard:hover .bcover.has-img img{transform:scale(1.02)}
+.bcard.feat .bcover.has-img{min-height:0;align-self:center}

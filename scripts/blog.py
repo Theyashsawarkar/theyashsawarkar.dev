@@ -65,8 +65,10 @@ def card(p, featured=False):
     cat = p.get("ct") or CATS.get(p["c"], (p["c"],))[0]
     cls = "bcard glass lit reveal" + (" feat" if featured else "")
     return (f'<a class="{cls}" href="{BLOG}/p/{E(p["s"])}/" aria-label="{E(p["t"])}, on the blog">'
-            f'<div class="bcover art-{E(p["c"])}" aria-hidden="true"><span class="bglyph glass">{glyph(p["c"])}</span></div>'
-            f'<div class="bbody"><span class="cat">{E(cat)}</span><h2>{E(p["t"])}</h2><p>{E(p["d"])}</p>'
+            + (f'<div class="bcover has-img" aria-hidden="true"><img src="{E(p["i"])}" alt="" width="1600" height="900" '
+               f'loading="{"eager" if featured else "lazy"}" decoding="async"></div>' if p.get("i") else
+               f'<div class="bcover art-{E(p["c"])}" aria-hidden="true"><span class="bglyph glass">{glyph(p["c"])}</span></div>')
+            + f'<div class="bbody"><span class="cat">{E(cat)}</span><h2>{E(p["t"])}</h2><p>{E(p["d"])}</p>'
             f'<span class="bmeta"><time datetime="{E(p["date"])}">{date(p["date"])}</time><i></i>{p["m"]} min read</span></div>'
             f'<span class="wgo" aria-hidden="true">{OUT}</span></a>')
 

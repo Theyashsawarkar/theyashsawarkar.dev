@@ -1,3 +1,4 @@
+@property --lc{syntax:"<color>";inherits:true;initial-value:#f4f4f2}
 /* Portfolio: Spatial on true black, the same glass as Vāṅmaya. Graphite glass that floats, very round, colour only where it means something. */
 @font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -1411,3 +1412,37 @@ img.bk-cover{width:100%;height:100%;padding:0;object-fit:cover;display:block;bac
 .bcover.has-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform 1.2s var(--fluid)}
 .bcard:hover .bcover.has-img img{transform:scale(1.02)}
 .bcard.feat .bcover.has-img{min-height:0;align-self:center}
+
+/* ── Same motion as the blog: slow in, slow out, the same on both sides, at a calm pace ── */
+:root{--fluid:cubic-bezier(.65,0,.35,1);--out:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.65,0,.35,1);--fluid-t:1s}
+
+/* ── Edge spheres (reach me, back to top): the name opens to exactly its width (a 0fr→1fr grid, not a guessed
+   max-width), so the whole slow-in, slow-out curve is seen; the icon leads, the name sits on its right ── */
+.reach a.xp .xp-in,.totop.xp .xp-in{width:max-content}
+.reach a.xp .xp-label,.totop.xp .xp-label{display:grid;grid-template-columns:0fr;max-width:none;opacity:1;transition:grid-template-columns var(--fluid-t) var(--fluid)}
+.reach a.xp .xp-label .t,.totop.xp .xp-label .t{min-width:0;overflow:hidden;opacity:0;transition:opacity .8s var(--fluid)}
+.reach a.xp:hover .xp-label,.reach a.xp:focus-visible .xp-label,.totop.xp:hover .xp-label,.totop.xp:focus-visible .xp-label{grid-template-columns:1fr;max-width:none;transition:grid-template-columns var(--fluid-t) var(--fluid)}
+.reach a.xp:hover .xp-label .t,.reach a.xp:focus-visible .xp-label .t,.totop.xp:hover .xp-label .t,.totop.xp:focus-visible .xp-label .t{opacity:1;transition-delay:.25s}
+.reach a.xp .xp-in,.reach a.xp .xp-label,.totop.xp .xp-in,.totop.xp .xp-label{transition-delay:0s}
+.reach a.xp .xp-in{transition:background .8s var(--fluid),color .8s var(--fluid),border-color .8s var(--fluid),opacity var(--fluid-t) var(--fluid),gap var(--fluid-t) var(--fluid),padding var(--fluid-t) var(--fluid)}
+
+/* the gliding lens: tinted glass in the colour of the sphere under it; the sphere itself keeps its glass, the others step back */
+.reach .lens{position:absolute;right:0;top:0;width:52px;height:52px;border-radius:999px;pointer-events:none;z-index:25;opacity:0;
+  background:linear-gradient(180deg,color-mix(in oklch,var(--lc) 34%,transparent),color-mix(in oklch,var(--lc) 12%,transparent));
+  border:1px solid color-mix(in oklch,var(--lc) 55%,transparent);box-shadow:inset 0 1px 0 color-mix(in oklch,var(--lc) 50%,#fff 30%);
+  transition:opacity var(--fluid-t) var(--fluid),--lc 1.1s var(--fluid)}
+.reach.lit .lens{opacity:1}
+.reach a.xp.xp:hover > .xp-in,.reach a.xp.xp:focus-visible > .xp-in{transform:none;color:color-mix(in oklch,var(--b) 65%,#fff);border-color:rgba(255,255,255,.12);
+  background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%),rgba(30,31,36,.74)}
+.reach a.xp:hover .xp-label,.reach a.xp:focus-visible .xp-label{color:inherit}
+.reach.lit a.xp:not(:hover) > .xp-in{opacity:.5}
+
+/* back to the top: a solid near-white sphere with a dark arrow, as on the blog */
+.totop.xp{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.totop.xp .xp-in,.totop.xp.xp:hover > .xp-in,.totop.xp.xp:focus-visible > .xp-in{background:#f4f4f2;color:#141518;border:1px solid rgba(255,255,255,.9);border-radius:999px;
+  box-shadow:inset 0 -5px 12px rgba(0,0,0,.14),inset 0 1px 0 #fff,0 14px 30px -12px rgba(0,0,0,.9);transition:padding var(--fluid-t) var(--fluid),gap var(--fluid-t) var(--fluid)}
+.totop.xp .xp-label{color:#141518}
+.totop.xp:hover{color:#000}
+.totop,.totop.on{transition:opacity var(--fluid-t) var(--fluid),transform var(--fluid-t) var(--fluid),visibility 0s var(--fluid-t)}
+.totop.on{transition:opacity var(--fluid-t) var(--fluid),transform var(--fluid-t) var(--fluid)}
+.totop.xp.xp:hover > .xp-in,.totop.xp.xp:focus-visible > .xp-in{gap:2px}

@@ -113,13 +113,49 @@ function xp(el, label, left = false) {
   if (!el || el.classList.contains("xp")) return;
   const inner = document.createElement("span"); inner.className = "xp-in";
   while (el.firstChild) inner.append(el.firstChild);
-  const l = document.createElement("span"); l.className = "xp-label"; l.setAttribute("aria-hidden", "true"); l.textContent = label;
+  const l = document.createElement("span"); l.className = "xp-label"; l.setAttribute("aria-hidden", "true");
+  const lt = document.createElement("span"); lt.className = "t"; lt.textContent = label; l.append(lt);   // the name, in a box that opens to exactly its width
   inner.append(l); el.append(inner);
   el.classList.add("xp"); if (left) el.classList.add("left");
   el.removeAttribute("data-tip");
 }
 $$(".reach a").forEach((a) => xp(a, a.dataset.tip || a.getAttribute("aria-label"), true));
 xp($("#totop"), "Back to top", true);
+
+/* ── The gliding lens (as on the blog): tinted glass that travels to the sphere you point at, in its colour, and fits its
+   name as it opens. A critically damped spring moves it in small fixed steps (the same glide at any frame rate; it bends
+   toward a new sphere instead of restarting) and it stretches a little along its path, like a drop. ── */
+(() => {
+  const reach = $(".reach");
+  if (!reach || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lens = document.createElement("span"); lens.className = "lens"; lens.setAttribute("aria-hidden", "true"); reach.append(lens);   // last, so the spheres keep their nth-child colours
+  const W = 2 * Math.PI;   // settles in about a second
+  let cur = null, raf = 0, last = 0, y = 0, vy = 0, w = 52, vw = 0, live = false, idle = 0;
+  const pill = (a) => a.querySelector(".xp-in") || a;
+  const colour = (a) => getComputedStyle(a).getPropertyValue("--b").trim() || "#f4f4f2";
+  const step = (now) => {
+    let dt = Math.min(0.25, (now - (last || now)) / 1000); last = now;
+    if (cur) {
+      const ty = cur.offsetTop, tw = pill(cur).offsetWidth;
+      while (dt > 0) { const h = Math.min(1 / 120, dt); dt -= h;
+        vy += (W * W * (ty - y) - 2 * W * vy) * h; y += vy * h;
+        vw += (W * W * (tw - w) - 2 * W * vw) * h; w += vw * h; }
+    }
+    const s = Math.min(22, Math.abs(vy) * 0.045), size = cur ? cur.offsetHeight : 52;
+    lens.style.transform = `translateY(${(y - s / 2).toFixed(2)}px)`;
+    lens.style.width = w.toFixed(2) + "px"; lens.style.height = (size + s).toFixed(2) + "px";
+    const still = !cur || (Math.abs(vy) < 0.5 && Math.abs(vw) < 0.5 && Math.abs(cur.offsetTop - y) < 0.3);
+    raf = live || !still ? requestAnimationFrame(step) : 0;
+  };
+  $$("a", reach).forEach((a) => a.addEventListener("pointerenter", () => {
+    clearTimeout(idle);
+    if (!cur) { y = a.offsetTop; w = pill(a).offsetWidth; vy = vw = 0;
+      lens.style.transition = "none"; lens.style.setProperty("--lc", colour(a)); void lens.offsetWidth; lens.style.transition = ""; }
+    cur = a; live = true; reach.classList.add("lit"); lens.style.setProperty("--lc", colour(a));
+    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+  }));
+  reach.addEventListener("pointerleave", () => { reach.classList.remove("lit"); idle = setTimeout(() => { live = false; cur = null; }, 1100); });
+})();
 
 /* ── Growing icons (inside boxes): the tile itself widens with its name on the right. Neighbours are pushed, never covered;
    rows may wrap and the box grows. Every move glides like water, and a tile stays open until the pointer leaves both

@@ -5,10 +5,12 @@ Yash Sawarkar's portfolio (plain HTML/CSS/ES modules, no build step; work pages 
 Rules the user set:
 - **Every animation is fluid, like water, and eases in and out.** One ease-in-out curve (`--fluid`/`--out`) and one calm pace (`--fluid-t`); JS motion uses critically damped springs (start from rest, settle without overshoot); anything that moves glides, nothing snaps or jumps. When an element grows, neighbours are pushed smoothly (keeping their gap), rows may wrap and boxes may grow taller, but never overlap and never flicker. Frame-rate independent JS easing (`1 - exp(-dt/τ)`), `prefers-reduced-motion` respected.
 - Hover has intent: a tile opens only after the pointer rests ~200 ms, and closes ~140 ms after it leaves.
-- Hover labels appear on the **right** of their icon. At the screen edge the pill grows left and the icon leads.
+- Hover labels appear on the **right** of their icon. At the screen edge (the reach spheres, back to the top) the icon stays on the right and the name opens out to its left, as on the blog.
 - Client products are never named; no money amounts; optimisations as percentages with Why and How.
 - Tech logos are the brands' real full-colour logos (never tinted by us); black-only brands use their white dark-mode form.
 - Contact: theyashsawarkar@gmail.com; handle theyashsawarkar everywhere.
 - Spatial look: true black, graphite glass, very round, colour only for meaning (plus real brand logos).
 
-Tests: `npm test` (list logic), `scripts/test-browser.sh` (headless walk incl. a flicker sweep). Test the look headless, never on the user's screen.
+- The site must look and move the same in every browser and system (Chromium, Firefox/Zen, Safari/WebKit; Linux, macOS, Windows, iOS): standard JS/CSS only, never a one-browser feature. Moving between pages never reloads (src/app.js: site-wide parts start once, page parts mount into #main and are taken down with their listeners via AbortController); the nav's pill travels and carries a dark copy of the tabs. Anything that must happen (showing the page, the pill, scroll glides) runs on `frame()`, never on requestAnimationFrame alone.
+
+Tests: `npm test` (list logic, stylesheet braces), `scripts/test-browser.sh` (headless walk incl. a flicker sweep and page travel; `BROWSER=firefox`/`webkit`; CI runs all three on Linux, macOS and Windows in `.github/workflows/browsers.yml`; WebKit can't run on Arch, so run it locally in Docker with the `mcr.microsoft.com/playwright` image matching playwright-core). Test the look headless, never on the user's screen.

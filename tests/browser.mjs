@@ -1,12 +1,20 @@
-// Walks every page in headless Chromium: no console errors, the arc turns, tools search/filter/sort, the work sheet.
+// Walks every page in a headless browser: no console errors, the arc turns, tools search/filter/sort, the work sheet,
+// and moving between pages without reloading. BROWSER=chromium (default) | firefox | webkit; the CI runs all three on
+// Linux, macOS and Windows (.github/workflows/browsers.yml).
 // Run with scripts/test-browser.sh; SHOTS=dir keeps screenshots.
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 const require = createRequire(process.env.PW_DIR || `${process.env.HOME}/.cache/vanmaya/node_modules/`);
-const { chromium } = require("playwright-core");
+const pw = require("playwright-core");
+import fs from "node:fs";
+const ENGINE = process.env.BROWSER || "chromium";
 const BASE = (process.env.URL || "http://127.0.0.1:4173/").replace(/\/$/, "");
 const SHOTS = process.env.SHOTS;
-const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", args: ["--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-blocklist", "--enable-gpu"] });
+const local = process.env.CHROMIUM || (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
+const browser = ENGINE === "chromium"
+  ? await pw.chromium.launch({ executablePath: local, args: local ? ["--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-blocklist", "--enable-gpu"] : [] })
+  : await pw[ENGINE].launch();
+console.log("engine " + ENGINE + " " + browser.version());
 const errors = [];
 for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport: vp, deviceScaleFactor: name === "phone" ? 2 : 1 });
@@ -20,6 +28,43 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   assert.match(await page.textContent(".shloka blockquote"), /कर्मण्येवाधिकारस्ते/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways overflow");
   await shot("home");
+
+  // moving between pages never reloads: the nav, its pill and the background stay; the pill travels; Back works
+  if (name === "desktop") {
+    await page.evaluate(() => { window.__alive = 1; });
+    const tab = page.locator("nav.dock .tabs:not(.pill-ink) a").first(), href = await tab.getAttribute("href");
+    await tab.click(); await page.waitForTimeout(450);
+    const mid = await page.evaluate(() => ({ leaving: document.documentElement.classList.contains("leaving"), path: location.pathname }));
+    await page.waitForFunction((h) => location.pathname === h && !document.documentElement.classList.contains("leaving"), href, { timeout: 6000 });
+    await page.waitForTimeout(1600);
+    const there = await page.evaluate(() => { const on = document.querySelector("nav.dock .tabs:not(.pill-ink) a.on"), pill = document.querySelector("nav.dock .dock-pill");
+      const a = on && on.getBoundingClientRect(), b = pill && pill.getBoundingClientRect();
+      return { alive: window.__alive === 1, on: on && on.getAttribute("href"), fit: a && b ? Math.round(Math.abs(a.left - b.left) + Math.abs(a.width - b.width)) : -1, h1: !!document.querySelector("main h1, main h2") }; });
+    assert.ok(mid.leaving && mid.path === "/", "a tab click glides out before arriving " + JSON.stringify(mid));
+    assert.ok(there.alive && there.on === href && there.fit <= 2 && there.h1, "a tab opens its page without reloading, the pill on its tab " + JSON.stringify(there));
+    await page.goBack();
+    await page.waitForFunction(() => location.pathname === "/" && !document.documentElement.classList.contains("leaving"), null, { timeout: 6000 });
+    await page.waitForTimeout(600);
+    const home = await page.evaluate(() => ({ alive: window.__alive === 1, brandOn: document.querySelector("nav.dock .brand")?.classList.contains("on"), h1: document.querySelector("h1")?.textContent }));
+    assert.ok(home.alive && home.brandOn && /Yash/.test(home.h1), "Back returns home without reloading " + JSON.stringify(home));
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fluid").trim()), "cubic-bezier(.65,0,.35,1)", "one ease-in-out curve");
+    // pointing at other tabs never moves the current page's capsule (the bar keeps its width); their names float above
+    { await page.goto(BASE + "/contact/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+      const cap = () => page.evaluate(() => ({ on: Math.round(document.querySelector("nav.dock .tabs:not(.pill-ink) a.on").getBoundingClientRect().left), w: Math.round(document.querySelector("nav.dock").getBoundingClientRect().width),
+        tag: document.querySelector("nav.dock .dock-tag.on")?.textContent || null }));
+      const start = await cap(), seen = [];
+      for (const el of (await page.$$("nav.dock .tabs:not(.pill-ink) a:not(.on)")).slice(0, 3)) { await el.hover(); await page.waitForTimeout(700); seen.push(await cap()); }
+      assert.ok(seen.every((x) => x.on === start.on && x.w === start.w) && seen.every((x) => x.tag), "hovering other tabs never moves the capsule " + JSON.stringify({ start, seen }));
+      await page.mouse.move(5, 300); }
+    // the latest click wins: a second tab clicked during a trip is where you land, and the pill ends on it
+    const t = page.locator("nav.dock .tabs:not(.pill-ink) a"), second = await t.last().getAttribute("href");
+    await t.nth(1).click(); await page.waitForTimeout(200); await t.last().click();
+    await page.waitForFunction((h) => location.pathname === h && !document.documentElement.classList.contains("leaving"), second, { timeout: 6000 });
+    await page.waitForTimeout(2200);
+    const end = await page.evaluate(() => { const on = document.querySelector("nav.dock .tabs:not(.pill-ink) a.on"), p = document.querySelector("nav.dock .dock-pill");
+      return { path: location.pathname, fit: on && p ? Math.round(Math.abs(on.getBoundingClientRect().left - p.getBoundingClientRect().left)) : -1 }; });
+    assert.ok(end.path === second && end.fit <= 2, "the latest click wins and the pill ends on its tab " + JSON.stringify(end));
+  }
 
   // what I do: arrows and dots move the arc
   await page.goto(BASE + "/skills/", { waitUntil: "networkidle" }); await page.waitForTimeout(1600);
@@ -80,7 +125,7 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
       if (SHOTS) await page.locator(".stackgrid").screenshot({ path: `${SHOTS}/${name}-stack-${slug}.png` });
       await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await page.waitForTimeout(500);
       assert.ok(await page.isVisible("#totop.on"), "back-to-top shows after scrolling");
-      await page.click("#totop"); await page.waitForTimeout(1600);
+      await page.click("#totop"); await page.waitForFunction(() => scrollY < 5, null, { timeout: 4000 }).catch(() => {});   // the glide takes up to 2.2 s
       assert.ok((await page.evaluate(() => scrollY)) < 5, "back at the top");
     }
   }

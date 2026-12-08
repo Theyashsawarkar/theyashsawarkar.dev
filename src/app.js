@@ -122,40 +122,45 @@ function xp(el, label, left = false) {
 $$(".reach a").forEach((a) => xp(a, a.dataset.tip || a.getAttribute("aria-label"), true));
 xp($("#totop"), "Back to top", true);
 
-/* ── The gliding lens (as on the blog): tinted glass that travels to the sphere you point at, in its colour, and fits its
-   name as it opens. A critically damped spring moves it in small fixed steps (the same glide at any frame rate; it bends
-   toward a new sphere instead of restarting) and it stretches a little along its path, like a drop. ── */
-(() => {
-  const reach = $(".reach");
-  if (!reach || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const lens = document.createElement("span"); lens.className = "lens"; lens.setAttribute("aria-hidden", "true"); reach.append(lens);   // last, so the spheres keep their nth-child colours
+/* ── The gliding lens (as on the blog), used by every group of buttons (the nav, the reach spheres): tinted glass that
+   travels to the item you point at, in its colour, and fits it (and its name, as it opens). A critically damped spring
+   moves it in small fixed steps (the same glide at any frame rate; it bends toward a new item instead of restarting),
+   and it stretches a little along its path, like a drop. ── */
+function glide(host, items, { pill = (el) => el, colour = () => "#f4f4f2" } = {}) {
+  if (!host || !items.length || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lens = document.createElement("span"); lens.className = "glide-lens"; lens.setAttribute("aria-hidden", "true"); host.append(lens);   // last, so nth-child colours stay
   const W = 2 * Math.PI;   // settles in about a second
-  let cur = null, raf = 0, last = 0, y = 0, vy = 0, w = 52, vw = 0, live = false, idle = 0;
-  const pill = (a) => a.querySelector(".xp-in") || a;
-  const colour = (a) => getComputedStyle(a).getPropertyValue("--b").trim() || "#f4f4f2";
+  const at = (el) => { const h = host.getBoundingClientRect(), r = pill(el).getBoundingClientRect();
+    return { x: r.left - h.left - host.clientLeft, y: r.top - h.top - host.clientTop, w: r.width, h: r.height }; };
+  let cur = null, raf = 0, last = 0, idle = 0, live = false, p = null, v = { x: 0, y: 0, w: 0, h: 0 };
   const step = (now) => {
     let dt = Math.min(0.25, (now - (last || now)) / 1000); last = now;
-    if (cur) {
-      const ty = cur.offsetTop, tw = pill(cur).offsetWidth;
-      while (dt > 0) { const h = Math.min(1 / 120, dt); dt -= h;
-        vy += (W * W * (ty - y) - 2 * W * vy) * h; y += vy * h;
-        vw += (W * W * (tw - w) - 2 * W * vw) * h; w += vw * h; }
-    }
-    const s = Math.min(22, Math.abs(vy) * 0.045), size = cur ? cur.offsetHeight : 52;
-    lens.style.transform = `translateY(${(y - s / 2).toFixed(2)}px)`;
-    lens.style.width = w.toFixed(2) + "px"; lens.style.height = (size + s).toFixed(2) + "px";
-    const still = !cur || (Math.abs(vy) < 0.5 && Math.abs(vw) < 0.5 && Math.abs(cur.offsetTop - y) < 0.3);
+    if (cur) { const g = at(cur);
+      while (dt > 0) { const s = Math.min(1 / 120, dt); dt -= s;
+        for (const k of ["x", "y", "w", "h"]) { v[k] += (W * W * (g[k] - p[k]) - 2 * W * v[k]) * s; p[k] += v[k] * s; } } }
+    const sx = Math.min(22, Math.abs(v.x) * 0.045), sy = Math.min(22, Math.abs(v.y) * 0.045);
+    lens.style.transform = `translate(${(p.x - sx / 2).toFixed(2)}px,${(p.y - sy / 2).toFixed(2)}px)`;
+    lens.style.width = (p.w + sx).toFixed(2) + "px"; lens.style.height = (p.h + sy).toFixed(2) + "px";
+    const still = !cur || Object.values(v).every((x) => Math.abs(x) < 0.5);
     raf = live || !still ? requestAnimationFrame(step) : 0;
   };
-  $$("a", reach).forEach((a) => a.addEventListener("pointerenter", () => {
+  items.forEach((el) => el.addEventListener("pointerenter", () => {
     clearTimeout(idle);
-    if (!cur) { y = a.offsetTop; w = pill(a).offsetWidth; vy = vw = 0;
-      lens.style.transition = "none"; lens.style.setProperty("--lc", colour(a)); void lens.offsetWidth; lens.style.transition = ""; }
-    cur = a; live = true; reach.classList.add("lit"); lens.style.setProperty("--lc", colour(a));
+    if (!cur) { p = at(el); v = { x: 0, y: 0, w: 0, h: 0 };
+      lens.style.transition = "none"; lens.style.setProperty("--lc", colour(el)); void lens.offsetWidth; lens.style.transition = ""; }
+    cur = el; live = true; host.classList.add("gliding"); lens.style.setProperty("--lc", colour(el));
     if (!raf) { last = 0; raf = requestAnimationFrame(step); }
   }));
-  reach.addEventListener("pointerleave", () => { reach.classList.remove("lit"); idle = setTimeout(() => { live = false; cur = null; }, 1100); });
-})();
+  host.addEventListener("pointerleave", () => { host.classList.remove("gliding"); idle = setTimeout(() => { live = false; cur = null; }, 1100); });
+}
+const reachEl = $(".reach");
+if (reachEl) glide(reachEl, $$("a", reachEl), { pill: (a) => a.querySelector(".xp-in") || a, colour: (a) => getComputedStyle(a).getPropertyValue("--b").trim() || "#f4f4f2" });
+const navDock = $("nav.dock");
+if (navDock) {
+  // each tab's name opens to exactly its width, so the whole slow-in, slow-out curve is seen
+  $$(".tabs a .lb", navDock).forEach((lb) => lb.style.setProperty("--lw", Math.ceil(lb.scrollWidth) + 1 + "px"));
+  glide(navDock, $$(".brand, .tabs a", navDock));
+}
 
 /* ── Growing icons (inside boxes): the tile itself widens with its name on the right. Neighbours are pushed, never covered;
    rows may wrap and the box grows. Every move glides like water, and a tile stays open until the pointer leaves both

@@ -594,8 +594,6 @@ function mount() {
       clearTimeout(dlT); dlT = setTimeout(() => t.classList.remove("on"), 2200);
     }, on);
 
-    // Home: the nav's lens glides between the three buttons in their capsule
-    const cap = $(".cta-cap"); if (cap) glide(cap, $$(".go, .cta-it", cap));
     $("[data-print]")?.addEventListener("click", () => print(), on);
     // the resume's contact icons get the nav's gliding lens
     // the PDF's own print layout, and links that work from a file (the site's own pages, at its real address)

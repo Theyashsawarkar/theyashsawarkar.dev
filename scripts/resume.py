@@ -23,8 +23,9 @@ CONTACT = [
     ("Blog", "#d7b8ff", "blogs.theyashsawarkar.dev", "https://blogs.theyashsawarkar.dev/", '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>'),
 ]
 # short, results first; numbers only where they are real
+ROLE = {"title": "Software Engineer", "company": "Nimap Infotech LLP", "when": "Dec 2024 – now", "length": "2 years"}
 EXPERIENCE = [
-    {"what": "Video challenge platform", "role": "Full-stack developer · client product", "when": "Jun 2026 – now", "state": ("done", "Live"),
+    {"what": "Video challenge platform", "role": "Full stack · client product", "when": "Jun 2026 – now", "state": ("done", "Live"),
      "href": "/work/challenge-platform/",
      "points": [
          "Cut cloud costs by 77% by moving production to ARM, with CI-built images and SSH-free deploys.",
@@ -32,7 +33,7 @@ EXPERIENCE = [
          "Automated contest judging with Gemini across 8 scoring rubrics.",
          "Built fault-tolerant payments: Razorpay with PayU failover and server-verified webhooks.",
      ]},
-    {"what": "AI agency workspace", "role": "Full-stack developer · client product", "when": "Oct 2026 – now", "state": ("wait", "Building"),
+    {"what": "AI agency workspace", "role": "Full stack · client product", "when": "Oct 2026 – now", "state": ("wait", "Building"),
      "href": "/work/agency-workspace/",
      "points": [
          "Architected a typed monorepo: 5 apps on 11 shared packages, from database to UI.",
@@ -40,7 +41,7 @@ EXPERIENCE = [
          "Integrated an AI gateway for multi-model drafting and semantic asset search.",
          "Ran a security review on every release: 84 issues fixed before shipping.",
      ]},
-    {"what": "Social video commerce", "role": "Backend developer · client product", "when": "Nov 2025 – May 2026", "state": ("done", "Shipped"),
+    {"what": "Social video commerce", "role": "Backend · client product", "when": "Nov 2025 – May 2026", "state": ("done", "Shipped"),
      "href": "/work/social-commerce/",
      "points": [
          "Built a serverless video pipeline (S3, Lambda, MediaConvert, EventBridge), taking transcoding off the API servers.",
@@ -91,7 +92,7 @@ SKILLS = [
     ("Payments", ["Stripe", "Razorpay", "PayU", "App Store and Google Play billing"]),
     ("AI", ["LangChain", "LangGraph", "LangSmith", "LangServe", "Gemini API", "Claude API", "OpenRouter", "Embeddings and RAG", "MCP servers"]),
     ("Practices", ["TDD", "AI-driven development", "Event-driven design", "Caching", "Architecture decision records", "Security reviews"]),
-    ("Learning", ["System design", "Kubernetes", "Rust"]),
+    ("Learning", ["Kubernetes", "Rust"]),
 ]
 
 DOWN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg>'
@@ -125,8 +126,10 @@ def page():
     contact = "".join(f'<li><a href="{E(h)}"{"" if h.startswith("mailto") else " target=\"_blank\" rel=\"noopener\""} aria-label="{E(n)}: {E(t)}" style="--b:{c}">'
                       f'{icon(p)}'
                       f'<span class="lb" aria-hidden="true">{E(n)}</span><span class="rv-addr">{E(t)}</span></a></li>' for n, c, t, h, p in CONTACT)
-    jobs = "".join(f'''<article class="rv-job">
-      <header><h3>{link(j["what"], j["href"])}</h3><span class="rv-when">{E(j["when"])} · <span class="st st-{j["state"][0]}">{E(j["state"][1])}</span></span></header>
+    role = (f'<div class="rv-co"><h3>{E(ROLE["title"])}<span class="rv-at"> · {E(ROLE["company"])}</span></h3>'
+            f'<span class="rv-when">{E(ROLE["when"])} · {E(ROLE["length"])}</span></div>')
+    jobs = role + "".join(f'''<article class="rv-job rv-proj">
+      <header><h4>{link(j["what"], j["href"])}</h4><span class="rv-when">{E(j["when"])} · <span class="st st-{j["state"][0]}">{E(j["state"][1])}</span></span></header>
       <p class="rv-role">{E(j["role"])}</p>
       <ul>{"".join(f"<li>{E(p)}</li>" for p in j["points"])}</ul>
     </article>''' for j in EXPERIENCE)

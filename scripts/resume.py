@@ -17,15 +17,15 @@ PDF = "/assets/yash-sawarkar-resume.pdf"
 CONTACT = [
     ("Email", "#f7b07d", "theyashsawarkar@gmail.com", "mailto:theyashsawarkar@gmail.com", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'),
     ("Website", "#82ddd5", "theyashsawarkar.dev", "https://theyashsawarkar.dev/", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
-    ("GitHub", "#f4f4f2", "Theyashsawarkar", "https://github.com/Theyashsawarkar", '<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.7 0C5.7 1.1 4.6 1.4 4.6 1.4a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 3 8.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V21"/>'),
-    ("LinkedIn", "#4ca3f0", "theyashsawarkar", "https://www.linkedin.com/in/theyashsawarkar/", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'),
-    ("X", "#f4f4f2", "@theyashsawarkar", "https://x.com/theyashsawarkar", 'FILL<path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/>'),
+    ("GitHub", "#f4f4f2", "github.com/Theyashsawarkar", "https://github.com/Theyashsawarkar", '<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.7 0C5.7 1.1 4.6 1.4 4.6 1.4a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 3 8.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V21"/>'),
+    ("LinkedIn", "#4ca3f0", "linkedin.com/in/theyashsawarkar", "https://www.linkedin.com/in/theyashsawarkar/", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'),
+    ("X", "#f4f4f2", "x.com/theyashsawarkar", "https://x.com/theyashsawarkar", 'FILL<path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/>'),
     ("Blog", "#d7b8ff", "blogs.theyashsawarkar.dev", "https://blogs.theyashsawarkar.dev/", '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>'),
 ]
 # short, results first; numbers only where they are real
-ROLE = {"title": "Software Engineer", "company": "Nimap Infotech LLP", "when": "Dec 2024 – now", "length": "2 years"}
+ROLE = {"title": "Software Engineer", "company": "Nimap Infotech LLP", "when": "Dec 2024 – Present", "length": "2 years"}
 EXPERIENCE = [
-    {"what": "Video challenge platform", "role": "Full stack · client product", "when": "Jun 2026 – now", "state": ("done", "Live"),
+    {"what": "Video challenge platform", "role": "Full stack · client product", "when": "Jun 2026 – Present", "state": ("done", "Live"),
      "href": "/work/challenge-platform/",
      "points": [
          "Cut cloud costs by 77% by moving production to ARM, with CI-built images and SSH-free deploys.",
@@ -33,7 +33,7 @@ EXPERIENCE = [
          "Automated contest judging with Gemini across 8 scoring rubrics.",
          "Built fault-tolerant payments: Razorpay with PayU failover and server-verified webhooks.",
      ]},
-    {"what": "AI agency workspace", "role": "Full stack · client product", "when": "Oct 2026 – now", "state": ("wait", "Building"),
+    {"what": "AI agency workspace", "role": "Full stack · client product", "when": "Oct 2026 – Present", "state": ("wait", "Building"),
      "href": "/work/agency-workspace/",
      "points": [
          "Architected a typed monorepo: 5 apps on 11 shared packages, from database to UI.",
@@ -169,7 +169,7 @@ def page():
 
 
 def main():
-    out = wp.shell("/resume/", "Resume · Yash Sawarkar",
+    out = wp.shell("/resume/", "Yash Sawarkar – Full Stack Engineer – Resume",
                    "The resume of Yash Sawarkar, full stack engineer: client work, products, skills, education and writing.",
                    page(), "inner resume")
     out = out.replace('<a href="/work/" class="on" aria-current="page"><span class=ind></span>', '<a href="/work/">')

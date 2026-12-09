@@ -1731,17 +1731,23 @@ button.tipx,a.tipx{cursor:pointer}
   .rv-edu{grid-template-columns:1fr}.rv-edu b{font:600 11.5px/1.3 var(--sans)}
 }
 
-/* ── Home: Skills is the white pill; Say hello and Resume are glass spheres that open their names beside the icon when
-   you rest on them (as the side buttons do), and close again when you leave ── */
+/* ── Home: Skills is the white pill; Say hello and Resume are glass spheres. Resting on one opens its name to exactly
+   its width (a grid track from 0fr to 1fr, not a guessed max-width), so the sphere and its neighbours move on one curve
+   at one pace; the name fades in once there is room and fades out first when you leave. Hover has intent (~0.2 s). ── */
 .cta{align-items:center}
-.cta-orb{position:relative;display:inline-flex;align-items:center;height:50px;min-width:50px;padding:0 16px;border-radius:999px;color:var(--ink);font:500 14.5px var(--sans);
+.cta-orb{position:relative;display:inline-flex;align-items:center;gap:0;height:50px;padding:0 16.5px;border-radius:999px;color:var(--ink2);font:500 14.5px/1 var(--sans);
   -webkit-backdrop-filter:blur(30px) saturate(165%) !important;backdrop-filter:blur(30px) saturate(165%) !important;
-  transition:padding var(--fluid-t) var(--fluid),background-color .6s var(--fluid)}
+  transition:padding var(--fluid-t) var(--fluid),gap var(--fluid-t) var(--fluid),color .8s var(--fluid),background-color .8s var(--fluid),border-color .8s var(--fluid)}
 .cta-orb svg{flex:none}
-.cta-orb .lb{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width var(--fluid-t) var(--fluid),opacity .5s var(--fluid),margin-left var(--fluid-t) var(--fluid)}
-.cta-orb:hover,.cta-orb:focus-visible{padding-right:21px;background-color:rgba(58,60,68,.6)}
-.cta-orb:hover .lb,.cta-orb:focus-visible .lb{max-width:110px;opacity:1;margin-left:9px}
-.cta-orb:hover,.cta-orb:hover .lb{transition-delay:.15s}
+.cta-orb .lb{display:grid;grid-template-columns:0fr;transition:grid-template-columns var(--fluid-t) var(--fluid)}
+.cta-orb .lb .t{min-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:opacity .35s var(--fluid)}
+.cta-orb:hover,.cta-orb:focus-visible{gap:9px;padding-right:21px;color:var(--ink);background-color:rgba(58,60,68,.55);border-color:var(--rim-top)}
+.cta-orb:hover .lb,.cta-orb:focus-visible .lb{grid-template-columns:1fr}
+.cta-orb:hover .lb .t,.cta-orb:focus-visible .lb .t{opacity:1;transition:opacity .8s var(--fluid) .42s}
+/* opening waits for intent; closing starts at once, the name first and the sphere just after */
+.cta-orb:hover,.cta-orb:hover .lb{transition-delay:.2s}
+.cta-orb:not(:hover):not(:focus-visible),.cta-orb:not(:hover):not(:focus-visible) .lb{transition-delay:.08s}
+@media (prefers-reduced-motion:reduce){.cta-orb,.cta-orb .lb,.cta-orb .lb .t{transition:none}}
 
 /* ── Resume experience: the employer and role on one line, the client products under it as its projects, held by a fine
    line down the left ── */

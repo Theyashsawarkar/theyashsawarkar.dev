@@ -67,7 +67,7 @@ def book(b):
     <p>{E(b["pitch"])}</p>
     <div class="wnums">{nums}</div>
     <ul class="bk-parts" aria-label="What's inside">{parts}</ul>
-    <div class="bk-get"><a class="go" href="{href}" download data-book="{E(name)}">Download {E(b["kind"])} <i>{DOWN}</i></a><small>{sz}{" · " + E(b["note"]) if b.get("note") else " · opens in any e-reader"}</small></div>
+    <div class="bk-get"><a class="go ink" href="{href}" download data-book="{E(name)}">Download {E(b["kind"])} <i>{DOWN}</i></a><small>{sz}{" · " + E(b["note"]) if b.get("note") else " · opens in any e-reader"}</small></div>
   </div>
 </article>'''
 

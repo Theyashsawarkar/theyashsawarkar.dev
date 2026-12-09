@@ -96,7 +96,7 @@ def page():
   <span class="cat">Resume</span>
   <h1 class="big">Yash <em>Sawarkar.</em></h1>
   <p class="lede">Full-stack developer: APIs, apps, cloud and AI, from a client's idea to production.</p>
-  <div class="cta rv-acts"><a class="go" href="{PDF}" download data-book="the resume">Download PDF <i>{DOWN}</i></a><button class="pill glass" type="button" data-print><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1.5"/></svg>Print</button></div>
+  <div class="cta rv-acts"><a class="go ink" href="{PDF}" download data-book="the resume">Download PDF <i>{DOWN}</i></a><button class="pill glass" type="button" data-print><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1.5"/></svg>Print</button></div>
 </header>
 <article class="rv-sheet glass reveal" aria-label="Resume">
   <div class="rv-top">

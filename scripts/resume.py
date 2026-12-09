@@ -58,14 +58,20 @@ WRITING = [
     ("Kubernetes, Hands-On", "/books/", "a hands-on web book, in progress"),
     ("The blog", "https://blogs.theyashsawarkar.dev/", "notes from building Vayu and client work"),
 ]
+# by kind: a language is a language, a database a database, a practice a practice. An item may carry a detail
+# (shown small after it on screen, in brackets on paper). Learning is drawn apart (dashed).
 SKILLS = [
-    ("Backend", "Node.js, Express, tRPC, PostgreSQL, MongoDB, Redis"),
-    ("Web", "TypeScript, React, Next.js, Tailwind CSS, Vite"),
-    ("Mobile", "React Native, Expo, Flutter"),
-    ("Cloud and DevOps", "AWS, Docker, GitHub Actions, Nginx, Cloudflare, Kubernetes (learning)"),
-    ("System design", "Event-driven services, Queues, Caching, Decision records"),
-    ("Generative AI", "Gemini, Claude, OpenRouter, Embeddings, RAG"),
-    ("AI agents", "MCP servers, Go, Rust"),
+    ("Languages", ["TypeScript", "JavaScript", "SQL", "Go", "Python", "Dart"]),
+    ("Backend", ["Node.js", "Express", "tRPC", "REST APIs"]),
+    ("Frontend", ["React", "Next.js", "TanStack Router", "Tailwind CSS", "Vite"]),
+    ("Mobile", ["React Native", "Expo", "Flutter"]),
+    ("Databases", ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "pgvector", "BigQuery", "Firebase"]),
+    ("ORMs and ODMs", ["Prisma", "Sequelize", "Drizzle ORM", "Mongoose"]),
+    ("Cloud and DevOps", [("AWS", "EC2 · S3 · Lambda · CloudFront · MediaConvert · EventBridge"), "Docker", "GitHub Actions", "Nginx", "Cloudflare"]),
+    ("Payments", ["Stripe", "Razorpay", "PayU", "App Store and Google Play billing"]),
+    ("AI", ["Gemini API", "Claude API", "OpenRouter", "Embeddings and RAG", "MCP servers"]),
+    ("Practices", ["Event-driven design", "Caching", "Architecture decision records", "Security reviews", "Integration tests"]),
+    ("Learning", ["Kubernetes", "Rust"]),
 ]
 
 DOWN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg>'
@@ -95,7 +101,11 @@ def page():
     </article>''' for j in EXPERIENCE)
     oss = "".join(f'<p class="rv-line"><b>{link(n, h)}</b> {E(d)}</p>' for n, h, d in OPEN_SOURCE)
     writing = "".join(f'<li><b>{link(n, h)}</b>, {E(d)}</li>' for n, h, d in WRITING)
-    skills = "".join(f'<div><dt>{E(k)}</dt><dd>{"".join(f"<span>{E(x.strip())}</span>" for x in v.split(","))}</dd></div>' for k, v in SKILLS)
+    def chip(x):
+        if isinstance(x, tuple):
+            return f'<span>{E(x[0])} <small>{E(x[1])}</small></span>'
+        return f"<span>{E(x)}</span>"
+    skills = "".join(f'<div{" class=\"learn\"" if k == "Learning" else ""}><dt>{E(k)}</dt><dd>{"".join(chip(x) for x in v)}</dd></div>' for k, v in SKILLS)
     return f'''<header class="p-head rv-head">
   <span class="cat">Resume</span>
   <h1 class="big">Yash <em>Sawarkar.</em></h1>

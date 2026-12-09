@@ -48,10 +48,17 @@ EXPERIENCE = [
      ]},
 ]
 
-OPEN_SOURCE = [
+# products I made and run, each name linked
+PRODUCTS = [
     ("Vayu", "https://vayu.theyashsawarkar.dev/",
-     "A keyboard-driven Arch Linux desktop rebuilt with one command: 37 tools, each with its own repo, site and release, "
-     "and MCP servers that let AI agents use mail, a real browser and a phone, asking before anything risky."),
+     "A keyboard-driven Arch Linux desktop rebuilt with one command: 37 open-source tools, each with its own repo, site "
+     "and release, and MCP servers that let AI agents use mail, a real browser and a phone, asking before anything risky."),
+    ("Sārathi", "https://sarathi.theyashsawarkar.dev/",
+     "An AI life planner, open source: it plans each day from your goals, learns from how the day went, and re-plans "
+     "every night; chat and voice on the laptop and the phone."),
+    ("Sambandh", "https://sambandh.app/",
+     "A backlink service, live as a sign-up: it finds the sites that should link to yours, does the outreach in a real "
+     "browser, and keeps checking every link stays live. The web and phone apps are being built."),
 ]
 WRITING = [
     ("AWS, Understood", "/books/", "a concept-first book: 23 chapters, 45 diagrams"),
@@ -102,7 +109,7 @@ def page():
       <p class="rv-role">{E(j["role"])}</p>
       <ul>{"".join(f"<li>{E(p)}</li>" for p in j["points"])}</ul>
     </article>''' for j in EXPERIENCE)
-    oss = "".join(f'<p class="rv-line"><b>{link(n, h)}</b> {E(d)}</p>' for n, h, d in OPEN_SOURCE)
+    oss = "".join(f'<p class="rv-line"><b>{link(n, h)}</b> {E(d)}</p>' for n, h, d in PRODUCTS)
     edu = "".join(f'<div class="rv-edu"><b>{E(d)}</b><span>{E(c)}</span><span class="rv-when">{E(y)}</span></div>' for d, c, y in EDUCATION)
     writing = "".join(f'<li><b>{link(n, h)}</b>, {E(d)}</li>' for n, h, d in WRITING)
     def chip(x):
@@ -123,7 +130,7 @@ def page():
   <div class="rv-cols">
     <div class="rv-main">
       <section><h2 class="rv-h">Experience</h2>{jobs}</section>
-      <section><h2 class="rv-h">Open source</h2>{oss}</section>
+      <section><h2 class="rv-h">Products</h2>{oss}</section>
       <section><h2 class="rv-h">Education</h2>{edu}</section>
     </div>
     <aside class="rv-side">
@@ -136,7 +143,7 @@ def page():
 
 def main():
     out = wp.shell("/resume/", "Resume · Yash Sawarkar",
-                   "The resume of Yash Sawarkar, full-stack developer: client products, open source, skills and writing.",
+                   "The resume of Yash Sawarkar, full stack engineer: client work, products, skills, education and writing.",
                    page(), "inner resume")
     out = out.replace('<a href="/work/" class="on" aria-current="page"><span class=ind></span>', '<a href="/work/">')
     (ROOT / "resume").mkdir(exist_ok=True)

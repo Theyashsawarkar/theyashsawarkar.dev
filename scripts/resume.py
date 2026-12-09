@@ -22,48 +22,46 @@ CONTACT = [
     ("X", "#f4f4f2", "@theyashsawarkar", "https://x.com/theyashsawarkar", 'FILL<path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/>'),
     ("Blog", "#d7b8ff", "blogs.theyashsawarkar.dev", "https://blogs.theyashsawarkar.dev/", '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>'),
 ]
+# short, results first; numbers only where they are real
 EXPERIENCE = [
     {"what": "Video challenge platform", "role": "Full-stack developer · client product", "when": "Jun 2026 – now", "state": ("done", "Live"),
      "href": "/work/challenge-platform/",
      "points": [
-         "Built a generative ad studio: text to image, text to video and image to video through Higgsfield, Seedance and fal.ai behind one provider interface, with every AI action metered and billed.",
-         "Gemini judges each contest entry on up to 8 rubric categories, held to a strict output schema.",
-         "Payments through Razorpay with PayU on standby; webhooks are read back from the gateway, so a paid order is never lost.",
-         "Moved production to ARM with CI-built images and deploys that need no SSH: the same traffic for 77% less.",
+         "Cut cloud costs by 77% by moving production to ARM, with CI-built images and SSH-free deploys.",
+         "Built a generative AI ad studio (text to image and video) behind one provider interface, with per-action metering and billing.",
+         "Automated contest judging with Gemini across 8 scoring rubrics.",
+         "Built fault-tolerant payments: Razorpay with PayU failover and server-verified webhooks.",
      ]},
     {"what": "AI agency workspace", "role": "Full-stack developer · client product", "when": "Oct 2026 – now", "state": ("wait", "Building"),
      "href": "/work/agency-workspace/",
      "points": [
-         "One typed monorepo from database to screen: 5 apps (API, worker, web, docs, mobile) on 11 shared packages, with 74 pages of documentation.",
-         "Resumable uploads checked for real type, malware and checksum; immutable versions with side-by-side compare and review comments pinned to the picture.",
-         "One AI gateway in front of every model; briefs drafted with AI and assets found by meaning.",
-         "A written security review for every slice: 24 reviews, 84 findings fixed and confirmed before merge.",
+         "Architected a typed monorepo: 5 apps on 11 shared packages, from database to UI.",
+         "Built resumable uploads with type, malware and checksum checks, and versioned review workflows.",
+         "Integrated an AI gateway for multi-model drafting and semantic asset search.",
+         "Ran a security review on every release: 84 issues fixed before shipping.",
      ]},
     {"what": "Social video commerce", "role": "Backend developer · client product", "when": "Nov 2025 – May 2026", "state": ("done", "Shipped"),
      "href": "/work/social-commerce/",
      "points": [
-         "A serverless video pipeline (S3, Lambda, MediaConvert, EventBridge) that took transcoding off the API server; HLS and MP4 behind signed CDN cookies.",
-         "A hybrid feed ranking from BigQuery analytics pushed to Firebase, with guardrails for freshness, creator diversity and language.",
-         "Store subscriptions, 3 payment rails and VAT invoices, with integration tests around payments; GDPR account deletion.",
+         "Built a serverless video pipeline (S3, Lambda, MediaConvert, EventBridge), taking transcoding off the API servers.",
+         "Designed feed ranking on BigQuery analytics, with freshness and creator-diversity rules.",
+         "Shipped subscriptions across App Store, Google Play and Stripe, with VAT invoicing and GDPR deletion.",
      ]},
 ]
 
 # products I made and run, each name linked
 PRODUCTS = [
     ("Vayu", "https://vayu.theyashsawarkar.dev/",
-     "A keyboard-driven Arch Linux desktop rebuilt with one command: 37 open-source tools, each with its own repo, site "
-     "and release, and MCP servers that let AI agents use mail, a real browser and a phone, asking before anything risky."),
+     "Keyboard-driven Linux desktop of 37 open-source tools, with MCP servers that let AI agents act safely."),
     ("Sārathi", "https://sarathi.theyashsawarkar.dev/",
-     "An AI life planner, open source: it plans each day from your goals, learns from how the day went, and re-plans "
-     "every night; chat and voice on the laptop and the phone."),
+     "Open-source AI life planner that plans, tracks and re-plans each day, by chat and voice."),
     ("Sambandh", "https://sambandh.app/",
-     "A backlink service, live as a sign-up: it finds the sites that should link to yours, does the outreach in a real "
-     "browser, and keeps checking every link stays live. The web and phone apps are being built."),
+     "Backlink service that automates outreach and monitors every link; live in early access."),
 ]
 WRITING = [
-    ("AWS, Understood", "/books/", "a concept-first book: 23 chapters, 45 diagrams"),
-    ("Kubernetes, Hands-On", "/books/", "a hands-on web book, in progress"),
-    ("The blog", "https://blogs.theyashsawarkar.dev/", "notes from building Vayu and client work"),
+    ("AWS, Understood", "/books/", "a book on how AWS fits together, with 45 diagrams"),
+    ("Kubernetes, Hands-On", "/books/", "a hands-on book, in progress"),
+    ("Blog", "https://blogs.theyashsawarkar.dev/", "engineering notes"),
 ]
 EDUCATION = [("BE, Aeronautical Engineering", "Priyadarshini College of Engineering", "Class of 2023")]
 

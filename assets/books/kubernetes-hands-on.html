@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes, Hands-On</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117; --bg2:#131a24; --card:#161f2c; --card2:#1c2738; --line:#26344a;
+  --text:#dfe7f2; --muted:#93a3b8; --accent:#5b8def; --accent2:#326ce5;
+  --green:#4ade80; --red:#f87171; --yellow:#facc15; --peach:#fb923c; --purple:#c084fc; --teal:#2dd4bf;
+  --code-bg:#0a0f16; --key:#7cb7ff; --str:#a5e075; --com:#6b7a90; --num:#f5a97f;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"]{
+  --bg:#f6f8fc; --bg2:#eef2f9; --card:#ffffff; --card2:#f3f6fb; --line:#dbe3ef;
+  --text:#1b2433; --muted:#5b6b82; --accent:#2f5fd8; --accent2:#326ce5;
+  --green:#15803d; --red:#dc2626; --yellow:#a16207; --peach:#c2410c; --purple:#7e22ce; --teal:#0f766e;
+  --code-bg:#0f1724; --key:#7cb7ff; --str:#a5e075; --com:#7d8ba1; --num:#f5a97f;
+  --shadow:0 10px 30px rgba(30,50,90,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--card2);border:1px solid var(--line);padding:.08em .4em;border-radius:6px}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em}
+h2{font-size:1.9rem;margin:0 0 .3rem}
+h3{font-size:1.25rem;margin:2rem 0 .6rem}
+h4{margin:1.4rem 0 .4rem}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.25rem 0}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent2),var(--teal));z-index:50;border-radius:0 3px 3px 0}
+
+/* layout */
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1320px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 18px;border-right:1px solid var(--line)}
+main{padding:0 48px 120px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;margin-bottom:6px}
+.brand svg{flex:none}
+.brand-sub{color:var(--muted);font-size:.82rem;margin-bottom:18px}
+.toolbar{display:flex;gap:8px;margin-bottom:18px}
+.btn{font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 12px;border-radius:10px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+nav .group{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:18px 8px 6px;font-weight:700}
+nav a{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:.9rem}
+nav a:hover{background:var(--card)}
+nav a.active{background:var(--card2);color:var(--accent);font-weight:600}
+nav a .dot{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.6rem;color:transparent}
+nav a.done .dot{background:var(--green);border-color:var(--green);color:#06210f}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.8rem;color:var(--muted)}
+.meter .bar{height:7px;background:var(--card2);border-radius:99px;margin-top:6px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding:64px 0 30px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.hero .tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:0 0 14px;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;color:var(--muted);max-width:720px}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.path div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.path b{display:block;font-size:.95rem}
+.path small{color:var(--muted)}
+.path .n{font-size:.72rem;font-weight:800;color:var(--accent)}
+
+/* sections */
+section.lesson{padding:56px 0 10px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.08rem;color:var(--muted);margin-top:.2rem}
+.done-row{display:flex;justify-content:flex-end;margin:34px 0 20px}
+.done-btn{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 16px;border-radius:12px}
+.done-btn.on{background:color-mix(in srgb,var(--green) 18%,transparent);border-color:var(--green);color:var(--green)}
+
+/* callouts */
+.callout{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);border-radius:12px;padding:12px 16px;margin:18px 0}
+.callout .t{font-weight:700;font-size:.85rem;display:block;margin-bottom:2px}
+.callout.analogy{border-left-color:var(--purple)} .callout.analogy .t{color:var(--purple)}
+.callout.try{border-left-color:var(--green)} .callout.try .t{color:var(--green)}
+.callout.warn{border-left-color:var(--peach)} .callout.warn .t{color:var(--peach)}
+.callout.danger{border-left-color:var(--red)} .callout.danger .t{color:var(--red)}
+.callout.info .t{color:var(--accent)}
+.callout p:first-of-type{margin-top:0} .callout p:last-child{margin-bottom:0}
+
+/* code */
+.code{position:relative;margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid #1f2b3d;background:var(--code-bg)}
+.code .head{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:#121b29;font:600 .74rem Inter,sans-serif;color:#8ea2bd;border-bottom:1px solid #1f2b3d}
+.code .head .copy{font:inherit;cursor:pointer;background:#1b2638;color:#c5d3e8;border:1px solid #2a3a52;border-radius:8px;padding:3px 10px}
+.code .head .copy.ok{color:#4ade80;border-color:#4ade80}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.65 "JetBrains Mono",monospace;color:#dbe6f5}
+.k{color:var(--key)} .s{color:var(--str)} .c{color:var(--com);font-style:italic} .n{color:var(--num)} .cmd{color:#f7d774}
+.out pre{color:#a9b8cc}
+
+/* tables */
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card2);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td code{white-space:nowrap}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h4{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+
+/* diagrams */
+figure{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.85rem;text-align:center;margin-top:8px}
+svg text{font-family:Inter,sans-serif}
+
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:22px 0}
+.quiz>b{display:block;padding-top:10px;font-size:.8rem;color:var(--yellow);text-transform:uppercase;letter-spacing:.08em}
+details{border-top:1px solid var(--line);padding:10px 0}
+.quiz details:first-of-type{border-top:none}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:.5rem 0 0}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:44px;margin:16px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.85rem}
+
+/* simulator */
+.sim{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0}
+.sim-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sim-state{font:600 .9rem "JetBrains Mono",monospace}
+.sim-state .want{color:var(--accent)} .sim-state .have{color:var(--green)}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.node{border:1px dashed var(--line);border-radius:14px;padding:10px;min-height:120px}
+.node .nm{font-size:.75rem;color:var(--muted);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.pods{display:flex;flex-wrap:wrap;gap:8px}
+.pod{width:62px;height:52px;border-radius:12px;display:grid;place-items:center;font:600 .68rem "JetBrains Mono",monospace;cursor:pointer;border:2px solid var(--green);background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--text);transition:transform .2s,opacity .3s}
+.pod:hover{transform:scale(1.06)}
+.pod.dying{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent);opacity:.5}
+.pod.pending{border-color:var(--yellow);background:color-mix(in srgb,var(--yellow) 15%,transparent)}
+.node.down{opacity:.4;border-color:var(--red)}
+.log{margin-top:12px;background:var(--code-bg);border-radius:12px;padding:10px 14px;font:12.5px/1.6 "JetBrains Mono",monospace;color:#a9b8cc;height:130px;overflow-y:auto}
+.log .ev-r{color:#f87171} .log .ev-g{color:#4ade80} .log .ev-y{color:#facc15}
+
+footer{color:var(--muted);text-align:center;padding:40px 0 0;font-size:.85rem}
+
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 auto 0 0;width:290px;background:var(--bg);z-index:40;transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow)}
+  aside.open{transform:none}
+  main{padding:0 16px 100px}
+  .menu-btn{display:block;position:fixed;right:16px;bottom:16px;z-index:45;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+  .hero{padding-top:40px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button class="btn primary menu-btn" id="menuBtn">☰ Lessons</button>
+
+<div class="layout">
+<aside id="side">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#326ce5"/><g stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="16" cy="16" r="5"/><path d="M16 5v6M16 21v6M5 16h6M21 16h6M8.2 8.2l4.3 4.3M19.5 19.5l4.3 4.3M8.2 23.8l4.3-4.3M19.5 12.5l4.3-4.3"/></g></svg>
+    Kubernetes, Hands-On
+  </div>
+  <div class="brand-sub">A practical course. Run everything you read.</div>
+  <div class="toolbar">
+    <button class="btn" id="themeBtn">◐ Theme</button>
+    <button class="btn" id="resetBtn">Reset progress</button>
+  </div>
+  <div class="meter"><span id="meterTxt">0 of 0 lessons done</span><div class="bar"><i id="meterBar"></i></div></div>
+  <nav id="nav"></nav>
+</aside>
+
+<main>
+<header class="hero">
+  <span class="tag">From zero to deploying a real app</span>
+  <h1>Learn <span>Kubernetes</span> by doing it.</h1>
+  <p>Every lesson has a plain-English explanation, a picture, the exact commands to type, what you should see, and a short quiz. Set up the lab in Lesson 2 and keep a terminal open next to this page.</p>
+  <div class="path">
+    <div><span class="n">PART 1</span><b>Foundations</b><small>Why K8s, lab setup, architecture</small></div>
+    <div><span class="n">PART 2</span><b>Core objects</b><small>Pods, Deployments, Services</small></div>
+    <div><span class="n">PART 3</span><b>Real apps</b><small>Config, storage, health, Ingress</small></div>
+    <div><span class="n">PART 4</span><b>Production skills</b><small>Scaling, security, debugging</small></div>
+    <div><span class="n">PART 5</span><b>Capstone</b><small>Deploy WordPress + MySQL</small></div>
+  </div>
+</header>
+
+<!-- ============ 1 WHY ============ -->
+<section class="lesson" id="why" data-group="Foundations" data-title="Why Kubernetes?">
+  <div class="kicker">Lesson 1</div>
+  <h2>Why Kubernetes exists</h2>
+  <p class="lead">Containers solved "it works on my machine". Kubernetes solves "now run 200 of them, across 20 machines, and keep them alive at 3 AM".</p>
+
+  <p>A <b>container</b> (Docker image) packages your app with everything it needs. Running <em>one</em> container is easy: <code>docker run</code>. But real systems ask harder questions:</p>
+  <div class="grid">
+    <div class="card"><h4>💥 A container crashes</h4><p>Who restarts it? What if the whole machine dies?</p></div>
+    <div class="card"><h4>📈 Traffic spikes</h4><p>How do you go from 3 copies to 30, and back?</p></div>
+    <div class="card"><h4>🚀 New version</h4><p>How do you update with zero downtime, and roll back if it's broken?</p></div>
+    <div class="card"><h4>🔎 Finding each other</h4><p>Containers get random IPs. How does the frontend find the API?</p></div>
+  </div>
+  <p><b>Kubernetes (K8s)</b> is a <em>container orchestrator</em>: you give it a cluster of machines and a description of what you want running, and it makes that true, and <b>keeps</b> it true.</p>
+
+  <div class="callout analogy"><span class="t">🧠 Analogy: the thermostat</span>
+    <p>You don't tell a thermostat "turn the heater on for 12 minutes". You set <b>22 °C</b> and it constantly compares the room to your target and fixes the difference. Kubernetes works exactly like this: you declare <b>desired state</b> ("3 copies of my web app"), and controllers loop forever making <b>actual state</b> match it.</p>
+  </div>
+
+  <h3>Imperative vs declarative</h3>
+  <div class="tbl"><table>
+    <tr><th>Imperative (scripts)</th><th>Declarative (Kubernetes)</th></tr>
+    <tr><td>"Start container A on server 1, then B on server 2…"</td><td>"I want 3 replicas of image <code>web:1.4</code>."</td></tr>
+    <tr><td>You handle every failure yourself</td><td>K8s notices drift and repairs it automatically</td></tr>
+    <tr><td>State lives in your head / scripts</td><td>State lives in YAML files you can version in Git</td></tr>
+  </table></div>
+
+  <h3>Feel the reconciliation loop</h3>
+  <p>This little simulator behaves like a real Deployment. <b>Click a pod to kill it</b>, change the replica count, or take a node down, and watch the controller fix things.</p>
+  <div class="sim" id="sim">
+    <div class="sim-top">
+      <div class="sim-state">desired: <span class="want" id="simWant">3</span> &nbsp; running: <span class="have" id="simHave">3</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-act="minus">− replica</button>
+        <button class="btn" data-act="plus">+ replica</button>
+        <button class="btn" data-act="node">Toggle node-2 down</button>
+      </div>
+    </div>
+    <div class="nodes" id="simNodes"></div>
+    <div class="log" id="simLog"></div>
+  </div>
+
+  <div class="quiz"><b>Quick check</b>
+    <details><summary>In one sentence, what does Kubernetes do?</summary><p>It runs containers across a cluster of machines and continuously reconciles what's actually running with the desired state you declared.</p></details>
+    <details><summary>Is Kubernetes a replacement for Docker images?</summary><p>No. You still build container images (with Docker, Podman, Buildah…). Kubernetes <em>runs and manages</em> them.</p></details>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="why">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 2 SETUP ============ -->
+<section class="lesson" id="setup" data-group="Foundations" data-title="Set up your lab">
+  <div class="kicker">Lesson 2</div>
+  <h2>Set up your lab (10 minutes)</h2>
+  <p class="lead">You'll run a real Kubernetes cluster on your laptop with <b>minikube</b>, and talk to it with <b>kubectl</b>.</p>
+
+  <div class="grid">
+    <div class="card"><h4>kubectl</h4><p>The command-line client. Every action in this course goes through it.</p></div>
+    <div class="card"><h4>minikube</h4><p>A one-node cluster running inside a Docker container. Comes with handy add-ons (Ingress, metrics).</p></div>
+    <div class="card"><h4>Docker</h4><p>minikube uses it as the "machine" that hosts the cluster.</p></div>
+  </div>
+
+  <h3>Install (Arch Linux)</h3>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>sudo pacman -S --needed docker kubectl minikube
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER      # then log out and back in</pre></div>
+  <p>Other systems: see <a href="https://kubernetes.io/docs/tasks/tools/" target="_blank">kubernetes.io/docs/tasks/tools</a> and <a href="https://minikube.sigs.k8s.io/docs/start/" target="_blank">minikube start</a>.</p>
+
+  <h3>Start the cluster</h3>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>minikube start --driver=docker --cpus=2 --memory=4g
+minikube addons enable metrics-server   # needed for autoscaling (Lesson 13)
+minikube addons enable ingress          # needed for Ingress (Lesson 11)
+
+kubectl get nodes</pre></div>
+  <div class="code out"><div class="head"><span>expected output</span><button class="copy">Copy</button></div><pre>NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   40s   v1.3x.x</pre></div>
+
+  <div class="callout try"><span class="t">✅ Make your life easier</span>
+    <p>Add an alias and shell completion. You'll type <code>kubectl</code> hundreds of times.</p>
+  </div>
+  <div class="code" data-lang="bash"><div class="head"><span>~/.zshrc</span><button class="copy">Copy</button></div><pre>alias k=kubectl
+source &lt;(kubectl completion zsh)
+compdef k=kubectl</pre></div>
+
+  <h3>Daily lab commands</h3>
+  <div class="tbl"><table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>minikube stop</code></td><td>Pause the cluster (keeps everything)</td></tr>
+    <tr><td><code>minikube start</code></td><td>Resume it</td></tr>
+    <tr><td><code>minikube delete</code></td><td>Throw it away and start fresh (great when you've made a mess)</td></tr>
+    <tr><td><code>minikube dashboard</code></td><td>Open a web UI to look around visually</td></tr>
+  </table></div>
+
+  <div class="callout info"><span class="t">ℹ️ Alternatives</span><p><b>kind</b> (Kubernetes in Docker) is great for multi-node clusters: <code>kind create cluster</code>. <b>k3d</b>/<b>k3s</b> are lightweight. Everything in this course works the same on any of them, except the <code>minikube addons</code> lines.</p></div>
+  <div class="done-row"><button class="done-btn" data-done="setup">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 3 ARCH ============ -->
+<section class="lesson" id="arch" data-group="Foundations" data-title="Architecture">
+  <div class="kicker">Lesson 3</div>
+  <h2>How a cluster is built</h2>
+  <p class="lead">A cluster has a <b>control plane</b> (the brain) and <b>worker nodes</b> (the muscle).</p>
+
+  <figure>
+  <svg viewBox="0 0 760 400" role="img" aria-label="Kubernetes architecture">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <rect x="10" y="10" width="300" height="380" rx="18" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="30" y="40" fill="var(--accent)" font-weight="800" font-size="15">CONTROL PLANE</text>
+    <rect x="35" y="60" width="250" height="60" rx="12" fill="var(--card2)" stroke="var(--accent)"/>
+    <text x="160" y="86" text-anchor="middle" fill="var(--text)" font-weight="700" font-size="14">kube-apiserver</text>
+    <text x="160" y="106" text-anchor="middle" fill="var(--muted)" font-size="11.5">the front door: everything talks to it</text>
+    <rect x="35" y="140" width="250" height="52" rx="12" fill="var(--card2)" stroke="var(--line)"/>
+    <text x="160" y="162" text-anchor="middle" fill="var(--text)" font-weight="700" font-size="14">etcd</text>
+    <text x="160" y="180" text-anchor="middle" fill="var(--muted)" font-size="11.5">database of all cluster state</text>
+    <rect x="35" y="210" width="250" height="52" rx="12" fill="var(--card2)" stroke="var(--line)"/>
+    <text x="160" y="232" text-anchor="middle" fill="var(--text)" font-weight="700" font-size="14">kube-scheduler</text>
+    <text x="160" y="250" text-anchor="middle" fill="var(--muted)" font-size="11.5">picks a node for each new pod</text>
+    <rect x="35" y="280" width="250" height="52" rx="12" fill="var(--card2)" stroke="var(--line)"/>
+    <text x="160" y="302" text-anchor="middle" fill="var(--text)" font-weight="700" font-size="14">controller-manager</text>
+    <text x="160" y="320" text-anchor="middle" fill="var(--muted)" font-size="11.5">the reconcile loops (desired → actual)</text>
+    <text x="160" y="370" text-anchor="middle" fill="var(--muted)" font-size="12">you → kubectl → apiserver</text>
+
+    <g>
+      <rect x="400" y="20" width="350" height="170" rx="18" fill="none" stroke="var(--teal)" stroke-width="2"/>
+      <text x="420" y="48" fill="var(--teal)" font-weight="800" font-size="14">WORKER NODE 1</text>
+      <rect x="420" y="62" width="150" height="40" rx="10" fill="var(--card2)" stroke="var(--line)"/><text x="495" y="87" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">kubelet</text>
+      <rect x="580" y="62" width="150" height="40" rx="10" fill="var(--card2)" stroke="var(--line)"/><text x="655" y="87" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">kube-proxy</text>
+      <rect x="420" y="112" width="310" height="28" rx="9" fill="var(--card2)" stroke="var(--line)"/><text x="575" y="131" text-anchor="middle" fill="var(--muted)" font-size="11.5">container runtime (containerd)</text>
+      <rect x="420" y="150" width="70" height="28" rx="9" fill="color-mix(in srgb,var(--green) 20%,transparent)" stroke="var(--green)"/><text x="455" y="169" text-anchor="middle" fill="var(--text)" font-size="11">pod</text>
+      <rect x="500" y="150" width="70" height="28" rx="9" fill="color-mix(in srgb,var(--green) 20%,transparent)" stroke="var(--green)"/><text x="535" y="169" text-anchor="middle" fill="var(--text)" font-size="11">pod</text>
+    </g>
+    <g>
+      <rect x="400" y="215" width="350" height="170" rx="18" fill="none" stroke="var(--teal)" stroke-width="2"/>
+      <text x="420" y="243" fill="var(--teal)" font-weight="800" font-size="14">WORKER NODE 2</text>
+      <rect x="420" y="257" width="150" height="40" rx="10" fill="var(--card2)" stroke="var(--line)"/><text x="495" y="282" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">kubelet</text>
+      <rect x="580" y="257" width="150" height="40" rx="10" fill="var(--card2)" stroke="var(--line)"/><text x="655" y="282" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">kube-proxy</text>
+      <rect x="420" y="307" width="310" height="28" rx="9" fill="var(--card2)" stroke="var(--line)"/><text x="575" y="326" text-anchor="middle" fill="var(--muted)" font-size="11.5">container runtime (containerd)</text>
+      <rect x="420" y="345" width="70" height="28" rx="9" fill="color-mix(in srgb,var(--green) 20%,transparent)" stroke="var(--green)"/><text x="455" y="364" text-anchor="middle" fill="var(--text)" font-size="11">pod</text>
+    </g>
+    <path d="M285 90 C 340 90, 350 82, 418 82" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+    <path d="M285 90 C 340 100, 350 277, 418 277" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  </svg>
+  <figcaption>kubelets on each node watch the API server and start the pods assigned to them.</figcaption>
+  </figure>
+
+  <h3>What happens when you create something</h3>
+  <ol class="steps">
+    <li>You run <code>kubectl apply -f web.yaml</code>. kubectl sends the YAML to the <b>API server</b>.</li>
+    <li>The API server validates it and stores it in <b>etcd</b>. Nothing is running yet. It's only a "wish".</li>
+    <li>The <b>Deployment controller</b> sees the new Deployment and creates Pod objects to match.</li>
+    <li>The <b>scheduler</b> sees pods with no node and assigns each one to a node with enough CPU/memory.</li>
+    <li>The <b>kubelet</b> on that node sees "a pod assigned to me", tells containerd to pull the image and start it, then reports status back.</li>
+    <li><b>kube-proxy</b> updates networking rules so Services can route traffic to the new pod.</li>
+  </ol>
+  <div class="callout analogy"><span class="t">🧠 Analogy: a restaurant</span>
+    <p>The <b>API server</b> is the waiter taking orders. <b>etcd</b> is the order book. The <b>scheduler</b> is the head chef deciding which station cooks each dish. <b>kubelets</b> are the line cooks. <b>Controllers</b> are the manager walking around making sure every table got what it ordered.</p>
+  </div>
+
+  <div class="callout try"><span class="t">✅ Try it: look inside your cluster</span></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl cluster-info
+kubectl get pods -n kube-system     # the control plane itself runs as pods!
+kubectl api-resources | head -30    # every kind of object the cluster knows</pre></div>
+
+  <div class="quiz"><b>Quick check</b>
+    <details><summary>Which component decides which node a pod runs on?</summary><p>The kube-scheduler.</p></details>
+    <details><summary>Where is the state of the whole cluster stored?</summary><p>In etcd, a distributed key-value store. Only the API server talks to it directly.</p></details>
+    <details><summary>If the control plane goes down, do running pods die?</summary><p>No. kubelets keep existing containers running. But nothing new can be scheduled and nothing self-heals until it's back.</p></details>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="arch">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 4 KUBECTL & YAML ============ -->
+<section class="lesson" id="kubectl" data-group="Foundations" data-title="kubectl &amp; YAML">
+  <div class="kicker">Lesson 4</div>
+  <h2>kubectl and the anatomy of YAML</h2>
+  <p class="lead">Almost every command follows one pattern, and every object has the same four top-level fields.</p>
+
+  <div class="code" data-lang="bash"><div class="head"><span>the pattern</span><button class="copy">Copy</button></div><pre>kubectl  VERB      RESOURCE    NAME        FLAGS
+kubectl  get       pods                    -o wide
+kubectl  describe  deployment  web
+kubectl  delete    service     web         -n shop
+kubectl  logs                  web-7d9f-x  -f</pre></div>
+
+  <h3>The verbs you'll use 90% of the time</h3>
+  <div class="tbl"><table>
+    <tr><th>Verb</th><th>Use it to…</th></tr>
+    <tr><td><code>get</code></td><td>List things. Add <code>-o wide</code>, <code>-o yaml</code>, <code>-w</code> (watch), <code>-A</code> (all namespaces)</td></tr>
+    <tr><td><code>describe</code></td><td>See details <b>and Events</b> at the bottom. Your #1 debugging tool</td></tr>
+    <tr><td><code>apply -f</code></td><td>Create or update objects from YAML (declarative)</td></tr>
+    <tr><td><code>delete</code></td><td>Remove objects (<code>-f file.yaml</code> or by name)</td></tr>
+    <tr><td><code>logs</code></td><td>Read container output (<code>-f</code> follow, <code>--previous</code> last crash)</td></tr>
+    <tr><td><code>exec -it … -- sh</code></td><td>Open a shell inside a running container</td></tr>
+    <tr><td><code>explain</code></td><td>Built-in docs for any field: <code>kubectl explain deployment.spec.strategy</code></td></tr>
+    <tr><td><code>diff -f</code></td><td>Preview what <code>apply</code> would change</td></tr>
+  </table></div>
+
+  <h3>Every object looks like this</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>anatomy.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1          # which API group/version defines this kind
+kind: Pod               # what type of object
+metadata:               # identity: name, namespace, labels
+  name: hello
+  labels:
+    app: hello
+spec:                   # DESIRED state: what you want
+  containers:
+    - name: hello
+      image: nginx:1.27
+# status:               # ACTUAL state, filled in by Kubernetes, never by you</pre></div>
+  <div class="callout warn"><span class="t">⚠️ YAML gotchas</span>
+    <p>Indent with <b>spaces only</b> (2 is standard). A <code>-</code> starts a list item. Quote values that look like numbers or booleans when they're meant as strings: <code>"8080"</code>, <code>"true"</code>.</p>
+  </div>
+
+  <div class="callout try"><span class="t">✅ Pro trick: never write YAML from scratch</span>
+    <p>Let kubectl generate a skeleton with <code>--dry-run=client -o yaml</code>, then edit it.</p>
+  </div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl create deployment web --image=nginx:1.27 --replicas=3 --dry-run=client -o yaml &gt; web.yaml
+kubectl create service clusterip web --tcp=80:80 --dry-run=client -o yaml &gt;&gt; web.yaml</pre></div>
+  <div class="done-row"><button class="done-btn" data-done="kubectl">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 5 PODS ============ -->
+<section class="lesson" id="pods" data-group="Core objects" data-title="Pods">
+  <div class="kicker">Lesson 5</div>
+  <h2>Pods: the smallest unit</h2>
+  <p class="lead">Kubernetes doesn't run containers directly. It runs <b>Pods</b>: a wrapper around one (or a few tightly coupled) containers.</p>
+
+  <div class="grid">
+    <div class="card"><h4>One IP per pod</h4><p>Containers in a pod share a network: they reach each other on <code>localhost</code>.</p></div>
+    <div class="card"><h4>Shared volumes</h4><p>Containers in a pod can mount the same volumes.</p></div>
+    <div class="card"><h4>Disposable</h4><p>Pods are cattle, not pets. They die and get replaced with a <b>new name and new IP</b>.</p></div>
+  </div>
+
+  <h3>Hands-on: your first pod</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>pod.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: Pod
+metadata:
+  name: hello
+  labels:
+    app: hello
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      ports:
+        - containerPort: 80</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl apply -f pod.yaml
+kubectl get pods -w                     # watch it go Pending → ContainerCreating → Running (Ctrl+C)
+kubectl describe pod hello              # read the Events at the bottom
+kubectl port-forward pod/hello 8080:80  # then open http://localhost:8080
+kubectl exec -it hello -- sh            # poke around inside; type exit to leave
+kubectl logs hello                      # nginx access logs
+kubectl delete pod hello</pre></div>
+
+  <h3>Pod lifecycle phases</h3>
+  <div class="tbl"><table>
+    <tr><th>Phase</th><th>Meaning</th></tr>
+    <tr><td><code>Pending</code></td><td>Accepted, but not running yet (waiting for a node, or pulling the image)</td></tr>
+    <tr><td><code>Running</code></td><td>Bound to a node, at least one container running</td></tr>
+    <tr><td><code>Succeeded</code></td><td>All containers exited with code 0 (typical for Jobs)</td></tr>
+    <tr><td><code>Failed</code></td><td>A container exited with an error and won't restart</td></tr>
+  </table></div>
+
+  <h3>Multi-container pod (sidecar pattern)</h3>
+  <p>A sidecar helps the main container. Here, a helper writes a page every 5 seconds and nginx serves it from a shared volume.</p>
+  <div class="code" data-lang="yaml"><div class="head"><span>sidecar.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: Pod
+metadata:
+  name: sidecar-demo
+spec:
+  volumes:
+    - name: html
+      emptyDir: {}            # scratch space that lives as long as the pod
+  containers:
+    - name: web
+      image: nginx:1.27
+      volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+    - name: writer
+      image: busybox:1.36
+      command: ["sh", "-c", "while true; do date &gt; /out/index.html; sleep 5; done"]
+      volumeMounts:
+        - name: html
+          mountPath: /out</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl apply -f sidecar.yaml
+kubectl exec sidecar-demo -c web -- cat /usr/share/nginx/html/index.html   # -c picks the container
+kubectl delete -f sidecar.yaml</pre></div>
+
+  <div class="callout danger"><span class="t">🚫 Don't create bare pods in real life</span>
+    <p>A pod created on its own is <b>not</b> recreated if its node dies. Always use a controller (Deployment, StatefulSet, Job…). That's next.</p>
+  </div>
+  <div class="quiz"><b>Quick check</b>
+    <details><summary>Two containers in the same pod: how does one call the other?</summary><p>Via <code>localhost:PORT</code>. They share the same network namespace.</p></details>
+    <details><summary>Why shouldn't you hard-code a pod's IP anywhere?</summary><p>Pods are replaced, not repaired. A new pod gets a new IP. Use a Service (Lesson 7) for a stable address.</p></details>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="pods">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 6 DEPLOYMENTS ============ -->
+<section class="lesson" id="deploy" data-group="Core objects" data-title="Deployments">
+  <div class="kicker">Lesson 6</div>
+  <h2>Deployments: self-healing, scaling, rolling updates</h2>
+  <p class="lead">A Deployment says "keep N copies of this pod template running" and manages upgrades for you.</p>
+
+  <figure>
+  <svg viewBox="0 0 760 210" role="img" aria-label="Deployment owns ReplicaSet owns Pods">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <rect x="20" y="75" width="170" height="60" rx="14" fill="var(--card2)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="105" y="100" text-anchor="middle" fill="var(--text)" font-weight="700">Deployment</text>
+    <text x="105" y="120" text-anchor="middle" fill="var(--muted)" font-size="12">web · replicas: 3</text>
+    <rect x="270" y="75" width="190" height="60" rx="14" fill="var(--card2)" stroke="var(--purple)" stroke-width="2"/>
+    <text x="365" y="100" text-anchor="middle" fill="var(--text)" font-weight="700">ReplicaSet</text>
+    <text x="365" y="120" text-anchor="middle" fill="var(--muted)" font-size="12">web-7d9f8c (image v2)</text>
+    <g fill="color-mix(in srgb,var(--green) 20%,transparent)" stroke="var(--green)" stroke-width="2">
+      <rect x="560" y="20" width="180" height="44" rx="12"/><rect x="560" y="83" width="180" height="44" rx="12"/><rect x="560" y="146" width="180" height="44" rx="12"/></g>
+    <g fill="var(--text)" font-size="12.5" text-anchor="middle" font-family="JetBrains Mono,monospace">
+      <text x="650" y="47">web-7d9f8c-x2k1p</text><text x="650" y="110">web-7d9f8c-9qv7d</text><text x="650" y="173">web-7d9f8c-lm4zs</text></g>
+    <path d="M190 105H266" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar2)"/>
+    <path d="M460 105C510 105 510 42 556 42" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar2)"/>
+    <path d="M460 105H556" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar2)"/>
+    <path d="M460 105C510 105 510 168 556 168" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar2)"/>
+    <text x="228" y="96" text-anchor="middle" fill="var(--muted)" font-size="11">owns</text>
+  </svg>
+  <figcaption>You manage the Deployment. It creates a ReplicaSet per version; the ReplicaSet keeps the pod count right.</figcaption>
+  </figure>
+
+  <h3>Hands-on</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>web-deploy.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web            # "the pods I own are the ones labelled app=web"
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # never drop below 3 ready pods during an update
+      maxSurge: 1         # allow 1 extra pod while updating
+  template:               # the pod blueprint
+    metadata:
+      labels:
+        app: web          # must match the selector above
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26
+          ports:
+            - containerPort: 80</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>1 · create &amp; self-heal</span><button class="copy">Copy</button></div><pre>kubectl apply -f web-deploy.yaml
+kubectl get deploy,rs,pods -l app=web
+
+# delete a pod and watch a replacement appear instantly
+kubectl delete pod -l app=web --wait=false
+kubectl get pods -l app=web -w</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>2 · scale</span><button class="copy">Copy</button></div><pre>kubectl scale deployment web --replicas=5
+kubectl get pods -l app=web</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>3 · rolling update &amp; rollback</span><button class="copy">Copy</button></div><pre>kubectl set image deployment/web nginx=nginx:1.27
+kubectl annotate deployment/web kubernetes.io/change-cause="upgrade to nginx 1.27"
+kubectl rollout status deployment/web
+kubectl rollout history deployment/web
+
+# ship a broken version on purpose
+kubectl set image deployment/web nginx=nginx:does-not-exist
+kubectl get pods -l app=web          # new pods: ImagePullBackOff, old ones still serving!
+kubectl rollout undo deployment/web  # back to the last good version</pre></div>
+
+  <div class="callout info"><span class="t">ℹ️ Why the broken update didn't cause an outage</span>
+    <p>With <code>maxUnavailable: 0</code>, Kubernetes only removes an old pod after a new one is <b>Ready</b>. The new pods never became ready, so the old ones kept serving traffic. That's a safe rollout.</p>
+  </div>
+  <div class="callout try"><span class="t">✅ GitOps habit</span>
+    <p><code>kubectl set image</code> is fine for learning. In real projects, change the image in the YAML file, commit it, and <code>kubectl apply -f</code>. Your Git history becomes your deploy history.</p>
+  </div>
+
+  <div class="quiz"><b>Quick check</b>
+    <details><summary>What happens if the template labels don't match the selector?</summary><p>The API server rejects the Deployment: <code>selector does not match template labels</code>.</p></details>
+    <details><summary>During a rollout, how many ReplicaSets exist?</summary><p>At least two: the old one scaling down and the new one scaling up. Old ReplicaSets are kept (at 0 replicas) so you can roll back.</p></details>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="deploy">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 7 SERVICES ============ -->
+<section class="lesson" id="services" data-group="Core objects" data-title="Services &amp; DNS">
+  <div class="kicker">Lesson 7</div>
+  <h2>Services: a stable address for moving pods</h2>
+  <p class="lead">Pods come and go. A <b>Service</b> gives a group of pods one fixed name and IP, and load-balances across them.</p>
+
+  <figure>
+  <svg viewBox="0 0 760 220" role="img" aria-label="Service routing to pods via labels">
+    <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <rect x="20" y="85" width="150" height="50" rx="12" fill="var(--card2)" stroke="var(--line)"/>
+    <text x="95" y="115" text-anchor="middle" fill="var(--text)" font-weight="600" font-size="13">client pod</text>
+    <rect x="250" y="70" width="210" height="80" rx="14" fill="var(--card2)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="355" y="98" text-anchor="middle" fill="var(--text)" font-weight="700">Service "web"</text>
+    <text x="355" y="118" text-anchor="middle" fill="var(--muted)" font-size="11.5">10.96.40.12 : 80</text>
+    <text x="355" y="136" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-family="JetBrains Mono,monospace">selector app=web</text>
+    <g fill="color-mix(in srgb,var(--green) 20%,transparent)" stroke="var(--green)" stroke-width="2">
+      <rect x="560" y="20" width="180" height="44" rx="12"/><rect x="560" y="88" width="180" height="44" rx="12"/></g>
+    <rect x="560" y="156" width="180" height="44" rx="12" fill="var(--card2)" stroke="var(--line)" stroke-dasharray="5 4"/>
+    <g font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace">
+      <text x="650" y="47" fill="var(--text)">app=web · 10.244.0.7</text><text x="650" y="115" fill="var(--text)">app=web · 10.244.0.9</text><text x="650" y="183" fill="var(--muted)">app=db (not selected)</text></g>
+    <path d="M170 110H246" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar3)"/>
+    <text x="208" y="100" text-anchor="middle" fill="var(--muted)" font-size="11">http://web</text>
+    <path d="M460 105C510 105 510 42 556 42" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar3)"/>
+    <path d="M460 110H556" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar3)"/>
+  </svg>
+  <figcaption>The Service finds its pods by <b>label selector</b>, not by name or IP.</figcaption>
+  </figure>
+
+  <h3>Service types</h3>
+  <div class="tbl"><table>
+    <tr><th>Type</th><th>Reachable from</th><th>Use for</th></tr>
+    <tr><td><code>ClusterIP</code> (default)</td><td>Inside the cluster only</td><td>Internal APIs, databases</td></tr>
+    <tr><td><code>NodePort</code></td><td>Every node's IP on a port 30000–32767</td><td>Quick testing, bare-metal</td></tr>
+    <tr><td><code>LoadBalancer</code></td><td>A cloud load balancer's public IP</td><td>Exposing a service on AWS/GCP/Azure</td></tr>
+    <tr><td><code>Headless</code> (<code>clusterIP: None</code>)</td><td>DNS returns pod IPs directly</td><td>StatefulSets / databases</td></tr>
+  </table></div>
+
+  <h3>Hands-on</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>web-svc.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  type: ClusterIP
+  selector:
+    app: web          # send traffic to pods with this label
+  ports:
+    - port: 80        # the Service's port
+      targetPort: 80  # the container's port</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl apply -f web-svc.yaml
+kubectl get svc web
+kubectl get endpointslices -l kubernetes.io/service-name=web   # the pod IPs behind it
+
+# test from INSIDE the cluster using a throwaway pod
+kubectl run tmp --rm -it --image=busybox:1.36 --restart=Never -- wget -qO- http://web
+
+# test from your laptop
+kubectl port-forward svc/web 8080:80      # http://localhost:8080</pre></div>
+
+  <h3>Built-in DNS</h3>
+  <p>Every Service gets a DNS name automatically:</p>
+  <div class="code out"><div class="head"><span>DNS names</span><button class="copy">Copy</button></div><pre>web                               # from the same namespace
+web.shop                          # from another namespace ("shop")
+web.shop.svc.cluster.local        # fully qualified</pre></div>
+
+  <div class="callout warn"><span class="t">⚠️ Most common Service bug</span>
+    <p>The Service selector doesn't match the pod labels (a typo like <code>app: wbe</code>). Symptom: connection refused / timeout, and <b>no endpoints</b>. Check with <code>kubectl get endpointslices</code> and <code>kubectl get pods --show-labels</code>.</p>
+  </div>
+  <div class="quiz"><b>Quick check</b>
+    <details><summary>Your frontend needs to call the "api" Service in namespace "backend". What URL?</summary><p><code>http://api.backend</code> (or <code>api.backend.svc.cluster.local</code>), on the Service's port.</p></details>
+    <details><summary>Difference between port and targetPort?</summary><p><code>port</code> is what clients connect to on the Service; <code>targetPort</code> is the port the container actually listens on.</p></details>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="services">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 8 NAMESPACES & LABELS ============ -->
+<section class="lesson" id="labels" data-group="Core objects" data-title="Namespaces &amp; labels">
+  <div class="kicker">Lesson 8</div>
+  <h2>Namespaces and labels: organising the cluster</h2>
+  <p class="lead">Namespaces are folders. Labels are tags. Selectors are searches over those tags.</p>
+
+  <div class="grid">
+    <div class="card"><h4>📁 Namespaces</h4><p>Split one cluster into virtual areas: <code>dev</code>, <code>staging</code>, per team. Names only have to be unique inside a namespace.</p></div>
+    <div class="card"><h4>🏷️ Labels</h4><p>Key/value tags on any object: <code>app=web</code>, <code>tier=frontend</code>, <code>env=prod</code>. They're how Services and Deployments find pods.</p></div>
+    <div class="card"><h4>📝 Annotations</h4><p>Non-identifying notes for tools and humans (change-cause, owner, links). Not used for selection.</p></div>
+  </div>
+
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl create namespace dev
+kubectl get ns
+kubectl apply -f web-deploy.yaml -n dev
+kubectl get pods -n dev
+
+# make "dev" your default so you can drop -n
+kubectl config set-context --current --namespace=dev
+kubectl config view --minify | grep namespace
+kubectl config set-context --current --namespace=default   # switch back
+
+# labels
+kubectl label pod POD_NAME env=test
+kubectl get pods --show-labels
+kubectl get pods -l 'app=web,env!=prod'
+kubectl get pods -l 'env in (dev,test)'</pre></div>
+  <div class="callout warn"><span class="t">⚠️ Deleting a namespace deletes everything in it</span>
+    <p><code>kubectl delete ns dev</code> is the fastest cleanup there is, and the most dangerous one.</p></div>
+  <div class="done-row"><button class="done-btn" data-done="labels">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 9 CONFIG ============ -->
+<section class="lesson" id="config" data-group="Real apps" data-title="ConfigMaps &amp; Secrets">
+  <div class="kicker">Lesson 9</div>
+  <h2>ConfigMaps and Secrets: config outside the image</h2>
+  <p class="lead">Build the image once; feed it different settings in dev, staging and prod.</p>
+
+  <div class="tbl"><table>
+    <tr><th></th><th>ConfigMap</th><th>Secret</th></tr>
+    <tr><td>Holds</td><td>Non-sensitive config: URLs, flags, config files</td><td>Passwords, tokens, keys, TLS certs</td></tr>
+    <tr><td>Stored as</td><td>Plain text</td><td>Base64 (encoding, <b>not encryption</b>)</td></tr>
+    <tr><td>Use as</td><td colspan="2">Environment variables <b>or</b> files mounted in a volume</td></tr>
+  </table></div>
+
+  <h3>Hands-on</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>config.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_MODE: "development"
+  LOG_LEVEL: "debug"
+  app.properties: |          # a whole file as one key
+    greeting=hello
+    retries=3
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+type: Opaque
+stringData:                  # write plain text; K8s stores it base64-encoded
+  DB_PASSWORD: "s3cr3t-change-me"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-demo
+spec:
+  restartPolicy: Never
+  containers:
+    - name: demo
+      image: busybox:1.36
+      command: ["sh", "-c", "env | grep -E 'APP_|LOG_|DB_'; cat /etc/app/app.properties; sleep 3600"]
+      envFrom:
+        - configMapRef:
+            name: app-config     # every key becomes an env var
+      env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DB_PASSWORD
+      volumeMounts:
+        - name: cfg
+          mountPath: /etc/app    # each key becomes a file here
+  volumes:
+    - name: cfg
+      configMap:
+        name: app-config</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl apply -f config.yaml
+kubectl logs config-demo
+
+# imperative shortcuts
+kubectl create configmap site --from-literal=COLOR=blue --from-file=./nginx.conf
+kubectl create secret generic db --from-literal=password=hunter2
+
+# decode a secret (see how weak base64 is)
+kubectl get secret app-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d; echo</pre></div>
+
+  <div class="callout danger"><span class="t">🚫 Secrets are not secret by default</span>
+    <p>Anyone who can read Secrets in a namespace can decode them. In production: restrict access with RBAC (Lesson 14), enable encryption at rest, and never commit Secret YAML to Git. Use tools like Sealed Secrets, SOPS or External Secrets Operator.</p>
+  </div>
+  <div class="callout info"><span class="t">ℹ️ Updates</span>
+    <p>Env vars are read <b>once</b> at container start: after changing a ConfigMap, run <code>kubectl rollout restart deployment/NAME</code>. Mounted files update automatically after a short delay (unless mounted with <code>subPath</code>).</p>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="config">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 10 STORAGE ============ -->
+<section class="lesson" id="storage" data-group="Real apps" data-title="Volumes &amp; storage">
+  <div class="kicker">Lesson 10</div>
+  <h2>Storage: keeping data when pods die</h2>
+  <p class="lead">A container's filesystem is wiped when it restarts. For databases and uploads you need a <b>PersistentVolume</b>.</p>
+
+  <figure>
+  <svg viewBox="0 0 760 150" role="img" aria-label="Pod to PVC to PV to disk">
+    <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <g stroke-width="2">
+      <rect x="10" y="40" width="160" height="70" rx="14" fill="color-mix(in srgb,var(--green) 18%,transparent)" stroke="var(--green)"/>
+      <rect x="205" y="40" width="160" height="70" rx="14" fill="var(--card2)" stroke="var(--accent)"/>
+      <rect x="400" y="40" width="160" height="70" rx="14" fill="var(--card2)" stroke="var(--purple)"/>
+      <rect x="595" y="40" width="155" height="70" rx="14" fill="var(--card2)" stroke="var(--line)"/></g>
+    <g text-anchor="middle"><text x="90" y="70" fill="var(--text)" font-weight="700">Pod</text><text x="90" y="92" fill="var(--muted)" font-size="11.5">mounts the claim</text>
+      <text x="285" y="70" fill="var(--text)" font-weight="700">PVC</text><text x="285" y="92" fill="var(--muted)" font-size="11.5">"I need 1Gi, RWO"</text>
+      <text x="480" y="70" fill="var(--text)" font-weight="700">PV</text><text x="480" y="92" fill="var(--muted)" font-size="11.5">an actual 1Gi volume</text>
+      <text x="672" y="70" fill="var(--text)" font-weight="700">Disk</text><text x="672" y="92" fill="var(--muted)" font-size="11.5">EBS / NFS / hostPath</text></g>
+    <path d="M170 75H201M365 75H396M560 75H591" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar4)"/>
+    <text x="480" y="135" text-anchor="middle" fill="var(--muted)" font-size="11.5">created automatically by a StorageClass (dynamic provisioning)</text>
+  </svg>
+  <figcaption>You write the PVC (the request). The StorageClass provisions the PV (the supply).</figcaption>
+  </figure>
+
+  <div class="tbl"><table>
+    <tr><th>Volume type</th><th>Lifetime</th><th>Example use</th></tr>
+    <tr><td><code>emptyDir</code></td><td>As long as the pod</td><td>Cache, scratch space, sharing files between containers</td></tr>
+    <tr><td><code>configMap</code> / <code>secret</code></td><td>Follows the object</td><td>Config files, certificates</td></tr>
+    <tr><td><code>persistentVolumeClaim</code></td><td><b>Survives pod deletion</b></td><td>Databases, user uploads</td></tr>
+  </table></div>
+
+  <h3>Hands-on: prove data survives</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>pvc-demo.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: notes
+spec:
+  accessModes: ["ReadWriteOnce"]   # mountable read-write by one node
+  resources:
+    requests:
+      storage: 1Gi
+  # storageClassName: standard     # omit to use the cluster default
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: writer
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "echo \"written at $(date)\" &gt;&gt; /data/notes.txt; sleep 3600"]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: notes</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl get storageclass             # minikube ships "standard" as default
+kubectl apply -f pvc-demo.yaml
+kubectl get pvc,pv                   # STATUS should be Bound
+kubectl exec writer -- cat /data/notes.txt
+
+kubectl delete pod writer            # kill the pod...
+kubectl apply -f pvc-demo.yaml       # ...recreate it
+kubectl exec writer -- cat /data/notes.txt   # two lines: the data survived!
+
+kubectl delete -f pvc-demo.yaml</pre></div>
+  <div class="callout warn"><span class="t">⚠️ Reclaim policy</span>
+    <p>With the default <code>Delete</code> policy, deleting the PVC deletes the underlying disk and its data. For important data use a StorageClass with <code>reclaimPolicy: Retain</code>, and take backups (e.g. Velero).</p>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="storage">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 11 INGRESS ============ -->
+<section class="lesson" id="ingress" data-group="Real apps" data-title="Ingress">
+  <div class="kicker">Lesson 11</div>
+  <h2>Ingress: one front door for HTTP</h2>
+  <p class="lead">Instead of one LoadBalancer per service, an <b>Ingress</b> routes by hostname and path to many Services through one entry point.</p>
+
+  <figure>
+  <svg viewBox="0 0 760 200" role="img" aria-label="Ingress routing">
+    <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <rect x="15" y="75" width="120" height="50" rx="12" fill="var(--card2)" stroke="var(--line)"/><text x="75" y="105" text-anchor="middle" fill="var(--text)" font-weight="600">🌐 Users</text>
+    <rect x="190" y="55" width="220" height="90" rx="14" fill="var(--card2)" stroke="var(--peach)" stroke-width="2"/>
+    <text x="300" y="85" text-anchor="middle" fill="var(--text)" font-weight="700">Ingress controller</text>
+    <text x="300" y="107" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-family="JetBrains Mono,monospace">shop.local/     → web</text>
+    <text x="300" y="127" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-family="JetBrains Mono,monospace">shop.local/api  → api</text>
+    <rect x="490" y="30" width="250" height="56" rx="12" fill="var(--card2)" stroke="var(--accent)"/><text x="615" y="63" text-anchor="middle" fill="var(--text)" font-weight="600">Service web → pods</text>
+    <rect x="490" y="114" width="250" height="56" rx="12" fill="var(--card2)" stroke="var(--accent)"/><text x="615" y="147" text-anchor="middle" fill="var(--text)" font-weight="600">Service api → pods</text>
+    <path d="M135 100H186" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar5)"/>
+    <path d="M410 90C450 90 450 58 486 58" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar5)"/>
+    <path d="M410 115C450 115 450 142 486 142" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar5)"/>
+  </svg>
+  <figcaption>The Ingress <em>object</em> holds rules; an Ingress <em>controller</em> (a pod) enforces them. No controller = rules do nothing.</figcaption>
+  </figure>
+
+  <h3>Hands-on (uses the <code>web</code> Deployment + Service from Lessons 6–7)</h3>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl create deployment api --image=hashicorp/http-echo -- /http-echo -text="hello from api" -listen=:5678
+kubectl expose deployment api --port=80 --target-port=5678</pre></div>
+  <div class="code" data-lang="yaml"><div class="head"><span>ingress.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl apply -f ingress.yaml
+kubectl get ingress shop             # wait until ADDRESS is filled in
+curl -H "Host: shop.local" http://$(minikube ip)/
+curl -H "Host: shop.local" http://$(minikube ip)/api
+
+# or use the hostname in your browser:
+echo "$(minikube ip) shop.local" | sudo tee -a /etc/hosts</pre></div>
+  <div class="callout info"><span class="t">ℹ️ What's next: Gateway API</span>
+    <p>Ingress is everywhere and worth knowing, but its successor is the <b>Gateway API</b> (<code>Gateway</code> + <code>HTTPRoute</code> objects), which is more expressive and role-oriented. Also note the community <b>ingress-nginx</b> project has been retired; new clusters should pick a maintained controller or a Gateway API implementation. The concepts carry over directly.</p>
+  </div>
+  <div class="callout try"><span class="t">✅ TLS in one line</span><p>Add a <code>tls:</code> section pointing at a Secret of type <code>kubernetes.io/tls</code>. In real clusters, <b>cert-manager</b> creates and renews Let's Encrypt certificates for you automatically.</p></div>
+  <div class="done-row"><button class="done-btn" data-done="ingress">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 12 HEALTH & RESOURCES ============ -->
+<section class="lesson" id="health" data-group="Real apps" data-title="Probes &amp; resources">
+  <div class="kicker">Lesson 12</div>
+  <h2>Health probes and resource limits</h2>
+  <p class="lead">The two things that separate "it runs" from "it runs reliably".</p>
+
+  <h3>Three probes, three questions</h3>
+  <div class="grid">
+    <div class="card"><h4><span class="pill">startup</span></h4><p>"Has the app finished booting?" Holds off the other probes for slow starters.</p></div>
+    <div class="card"><h4><span class="pill">readiness</span></h4><p>"Can it take traffic right now?" Fails → removed from the Service, <b>not</b> restarted.</p></div>
+    <div class="card"><h4><span class="pill">liveness</span></h4><p>"Is it stuck/dead?" Fails → container is <b>restarted</b>.</p></div>
+  </div>
+
+  <h3>Requests vs limits</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>requests</th><th>limits</th></tr>
+    <tr><td>Meaning</td><td>Guaranteed minimum, used by the scheduler to place the pod</td><td>Hard ceiling at runtime</td></tr>
+    <tr><td>CPU over limit</td><td colspan="2">Throttled (slowed down), not killed</td></tr>
+    <tr><td>Memory over limit</td><td colspan="2"><b>OOMKilled</b> (exit code 137) and restarted</td></tr>
+  </table></div>
+  <p>Units: CPU <code>500m</code> = half a core. Memory <code>256Mi</code> = 256 mebibytes.</p>
+
+  <div class="code" data-lang="yaml"><div class="head"><span>web-deploy.yaml (container section)</span><button class="copy">Copy</button></div><pre>      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 128Mi      # many teams set a memory limit but no CPU limit
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 10
+            failureThreshold: 3</pre></div>
+
+  <div class="callout try"><span class="t">✅ Try it: break readiness on purpose</span></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl apply -f web-deploy.yaml
+POD=$(kubectl get pod -l app=web -o name | head -1)
+kubectl exec $POD -- rm /usr/share/nginx/html/index.html   # now / returns 403
+kubectl get pods -l app=web -w      # READY shows 0/1 for that pod; it gets no traffic
+kubectl describe $POD | tail -5     # "Readiness probe failed: HTTP probe failed with statuscode: 403"</pre></div>
+  <div class="callout warn"><span class="t">⚠️ Liveness probe pitfalls</span>
+    <p>Don't make liveness check your database: if the DB blips, Kubernetes restarts every web pod at once. Liveness should only answer "is <i>this process</i> wedged?"</p>
+  </div>
+
+  <div class="callout try"><span class="t">✅ Try it: see an OOMKill</span></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl run hog --image=polinux/stress --restart=Never \
+  --overrides='{"spec":{"containers":[{"name":"hog","image":"polinux/stress","command":["stress","--vm","1","--vm-bytes","200M"],"resources":{"limits":{"memory":"100Mi"}}}]}}'
+kubectl get pod hog -w              # → OOMKilled
+kubectl delete pod hog</pre></div>
+  <div class="done-row"><button class="done-btn" data-done="health">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 13 WORKLOADS & SCALING ============ -->
+<section class="lesson" id="workloads" data-group="Production skills" data-title="Other workloads &amp; autoscaling">
+  <div class="kicker">Lesson 13</div>
+  <h2>The other workload types, and autoscaling</h2>
+  <p class="lead">Deployments are for stateless apps. Pick the right controller for everything else.</p>
+
+  <div class="tbl"><table>
+    <tr><th>Controller</th><th>Use when…</th><th>Example</th></tr>
+    <tr><td><code>Deployment</code></td><td>Stateless, any pod is interchangeable</td><td>Web servers, APIs</td></tr>
+    <tr><td><code>StatefulSet</code></td><td>Each pod needs a stable name and its own disk</td><td>MySQL, PostgreSQL, Kafka (<code>db-0</code>, <code>db-1</code>…)</td></tr>
+    <tr><td><code>DaemonSet</code></td><td>Exactly one pod on every node</td><td>Log shippers, monitoring agents</td></tr>
+    <tr><td><code>Job</code></td><td>Run to completion, retry on failure</td><td>DB migration, batch processing</td></tr>
+    <tr><td><code>CronJob</code></td><td>A Job on a schedule</td><td>Nightly backups, reports</td></tr>
+  </table></div>
+
+  <h3>Job &amp; CronJob</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>jobs.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pi
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pi
+          image: perl:5.40
+          command: ["perl", "-Mbignum=bpi", "-wle", "print bpi(500)"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hello
+spec:
+  schedule: "*/1 * * * *"          # every minute (standard cron syntax)
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: hello
+              image: busybox:1.36
+              command: ["sh", "-c", "date; echo hello from cron"]</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre>kubectl apply -f jobs.yaml
+kubectl get jobs -w
+kubectl logs job/pi
+kubectl get cronjob hello
+kubectl create job manual-run --from=cronjob/hello   # trigger a CronJob right now
+kubectl delete -f jobs.yaml</pre></div>
+
+  <h3>Horizontal Pod Autoscaler (HPA)</h3>
+  <p>The HPA watches CPU (or memory/custom metrics) and changes <code>replicas</code> for you. It needs <b>metrics-server</b> (enabled in Lesson 2) and <b>CPU requests</b> on the pods.</p>
+  <div class="code" data-lang="yaml"><div class="head"><span>hpa.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50     # % of the CPU *request*</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash · generate load and watch it scale</span><button class="copy">Copy</button></div><pre>kubectl apply -f hpa.yaml
+kubectl top pods                       # metrics-server working?
+
+# terminal 2: hammer the service
+kubectl run load --rm -it --image=busybox:1.36 --restart=Never -- \
+  sh -c "while true; do wget -qO- http://web &gt;/dev/null; done"
+
+# terminal 1: watch replicas climb (takes a minute or two)
+kubectl get hpa web -w</pre></div>
+  <div class="callout info"><span class="t">ℹ️ Scaling the cluster itself</span><p>HPA adds <b>pods</b>. When nodes fill up, a <b>Cluster Autoscaler</b> or <b>Karpenter</b> (in the cloud) adds <b>nodes</b>. Pods stuck in <code>Pending</code> are what triggers it.</p></div>
+  <div class="done-row"><button class="done-btn" data-done="workloads">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 14 SECURITY ============ -->
+<section class="lesson" id="security" data-group="Production skills" data-title="RBAC &amp; security">
+  <div class="kicker">Lesson 14</div>
+  <h2>RBAC and security basics</h2>
+  <p class="lead">Who can do what, and how to stop containers from doing too much.</p>
+
+  <h3>RBAC in four objects</h3>
+  <div class="grid">
+    <div class="card"><h4>ServiceAccount</h4><p>An identity for pods (humans come from your auth provider).</p></div>
+    <div class="card"><h4>Role / ClusterRole</h4><p>A list of allowed verbs on resources, in a namespace / cluster-wide.</p></div>
+    <div class="card"><h4>RoleBinding</h4><p>"Give this Role to this user/ServiceAccount."</p></div>
+  </div>
+  <div class="code" data-lang="yaml"><div class="head"><span>rbac.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pod-reader
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: read-pods
+  namespace: default
+rules:
+  - apiGroups: [""]             # "" = core API group (pods, services…)
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pod-reader-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: pod-reader
+    namespace: default
+roleRef:
+  kind: Role
+  name: read-pods
+  apiGroup: rbac.authorization.k8s.io</pre></div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash · ask the API "can they?"</span><button class="copy">Copy</button></div><pre>kubectl apply -f rbac.yaml
+kubectl auth can-i list pods   --as=system:serviceaccount:default:pod-reader   # yes
+kubectl auth can-i delete pods --as=system:serviceaccount:default:pod-reader   # no
+kubectl auth can-i get secrets --as=system:serviceaccount:default:pod-reader   # no</pre></div>
+
+  <h3>Hardening a container</h3>
+  <div class="code" data-lang="yaml"><div class="head"><span>securityContext</span><button class="copy">Copy</button></div><pre>    spec:
+      automountServiceAccountToken: false    # most apps never call the K8s API
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: app
+          image: nginxinc/nginx-unprivileged:1.27   # listens on 8080, runs as non-root
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]</pre></div>
+  <div class="callout info"><span class="t">ℹ️ Checklist for later</span>
+    <p><b>NetworkPolicies</b> (default-deny traffic between pods, then allow what's needed), <b>Pod Security Admission</b> labels on namespaces (<code>pod-security.kubernetes.io/enforce: restricted</code>), image scanning, and pinning image tags or digests instead of <code>:latest</code>.</p>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="security">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 15 DEBUGGING ============ -->
+<section class="lesson" id="debug" data-group="Production skills" data-title="Debugging playbook">
+  <div class="kicker">Lesson 15</div>
+  <h2>The debugging playbook</h2>
+  <p class="lead">90% of Kubernetes problems are solved by four commands, run in this order.</p>
+
+  <ol class="steps">
+    <li><code>kubectl get pods</code>: what's the STATUS and RESTARTS?</li>
+    <li><code>kubectl describe pod NAME</code>: read the <b>Events</b> at the bottom. They usually say exactly what's wrong.</li>
+    <li><code>kubectl logs NAME</code> (add <code>--previous</code> if it restarted): what did the app say before dying?</li>
+    <li><code>kubectl get events --sort-by=.lastTimestamp</code>: the cluster-wide timeline.</li>
+  </ol>
+
+  <h3>Status → cause → fix</h3>
+  <div class="tbl"><table>
+    <tr><th>You see</th><th>Usually means</th><th>Do this</th></tr>
+    <tr><td><code>Pending</code></td><td>No node fits (requests too big), PVC not bound, or a nodeSelector/taint mismatch</td><td><code>describe pod</code> → "FailedScheduling" message. Lower requests, fix PVC, check <code>kubectl describe nodes</code></td></tr>
+    <tr><td><code>ImagePullBackOff</code> / <code>ErrImagePull</code></td><td>Typo in image/tag, or a private registry without credentials</td><td>Check the image name; add <code>imagePullSecrets</code></td></tr>
+    <tr><td><code>CrashLoopBackOff</code></td><td>App starts then exits: bad config, missing env var, can't reach DB</td><td><code>logs --previous</code>; check command/args and env</td></tr>
+    <tr><td><code>OOMKilled</code> (exit 137)</td><td>Used more memory than its limit</td><td>Raise the memory limit or fix the leak</td></tr>
+    <tr><td><code>CreateContainerConfigError</code></td><td>A referenced ConfigMap/Secret or key doesn't exist</td><td><code>describe pod</code> names the missing one; create it</td></tr>
+    <tr><td>Running but <code>0/1 READY</code></td><td>Readiness probe failing</td><td><code>describe</code> for probe errors; check path and port</td></tr>
+    <tr><td>Service times out</td><td>Selector matches no pods, or wrong targetPort</td><td><code>get endpointslices</code>; compare with <code>get pods --show-labels</code></td></tr>
+  </table></div>
+
+  <h3>Power tools</h3>
+  <div class="code" data-lang="bash"><div class="head"><span>bash</span><button class="copy">Copy</button></div><pre># test networking from inside the cluster
+kubectl run netshoot --rm -it --image=nicolaka/netshoot -- bash
+#   then: curl http://web, nslookup web, dig web.default.svc.cluster.local
+
+# attach a debug container to a running pod (great for distroless images)
+kubectl debug -it POD_NAME --image=busybox:1.36 --target=CONTAINER_NAME
+
+# what's using resources?
+kubectl top nodes
+kubectl top pods -A --sort-by=memory
+
+# what's really in the cluster?
+kubectl get deploy web -o yaml | less</pre></div>
+
+  <h3>🧪 Exercise: fix three broken apps</h3>
+  <p>Apply this file. All three pods are broken in different ways. Diagnose each one using only the playbook above before opening the answers.</p>
+  <div class="code" data-lang="yaml"><div class="head"><span>broken.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: Pod
+metadata:
+  name: broken-1
+spec:
+  containers:
+    - name: app
+      image: ngnix:1.27
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: broken-2
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "echo starting; cat /config/settings.ini; exit 1"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: broken-3
+spec:
+  containers:
+    - name: app
+      image: nginx:1.27
+      envFrom:
+        - secretRef:
+            name: does-not-exist</pre></div>
+  <div class="quiz"><b>Answers</b>
+    <details><summary>broken-1</summary><p><code>ImagePullBackOff</code>. The image name is misspelled: <code>ngnix</code> instead of <code>nginx</code>. Events say "repository does not exist".</p></details>
+    <details><summary>broken-2</summary><p><code>CrashLoopBackOff</code>. Logs show <code>cat: can't open '/config/settings.ini'</code>, then the script exits 1. Kubernetes keeps restarting it with growing delays.</p></details>
+    <details><summary>broken-3</summary><p><code>CreateContainerConfigError</code>. <code>describe</code> shows <code>secret "does-not-exist" not found</code>. Create the Secret or fix the name.</p></details>
+  </div>
+  <div class="done-row"><button class="done-btn" data-done="debug">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 16 CAPSTONE ============ -->
+<section class="lesson" id="capstone" data-group="Capstone" data-title="Deploy WordPress + MySQL">
+  <div class="kicker">Lesson 16 · Capstone</div>
+  <h2>Deploy a real app: WordPress + MySQL</h2>
+  <p class="lead">One project that uses almost everything: Namespace, Secret, StatefulSet, PVC, headless Service, Deployment, probes, resources, Service and Ingress.</p>
+
+  <figure>
+  <svg viewBox="0 0 760 170" role="img" aria-label="Capstone architecture">
+    <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <rect x="5" y="5" width="750" height="160" rx="18" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/>
+    <text x="22" y="28" fill="var(--muted)" font-size="12" font-weight="700">namespace: blog</text>
+    <g stroke-width="2">
+      <rect x="20" y="60" width="120" height="60" rx="12" fill="var(--card2)" stroke="var(--peach)"/>
+      <rect x="170" y="60" width="140" height="60" rx="12" fill="var(--card2)" stroke="var(--accent)"/>
+      <rect x="340" y="60" width="140" height="60" rx="12" fill="color-mix(in srgb,var(--green) 18%,transparent)" stroke="var(--green)"/>
+      <rect x="510" y="60" width="110" height="60" rx="12" fill="var(--card2)" stroke="var(--accent)"/>
+      <rect x="645" y="45" width="100" height="45" rx="12" fill="color-mix(in srgb,var(--green) 18%,transparent)" stroke="var(--green)"/>
+      <rect x="645" y="105" width="100" height="40" rx="12" fill="var(--card2)" stroke="var(--purple)"/></g>
+    <g text-anchor="middle" font-size="12.5"><text x="80" y="87" fill="var(--text)" font-weight="700">Ingress</text><text x="80" y="105" fill="var(--muted)" font-size="11">blog.local</text>
+      <text x="240" y="87" fill="var(--text)" font-weight="700">Svc wordpress</text><text x="240" y="105" fill="var(--muted)" font-size="11">ClusterIP :80</text>
+      <text x="410" y="87" fill="var(--text)" font-weight="700">WordPress ×2</text><text x="410" y="105" fill="var(--muted)" font-size="11">Deployment</text>
+      <text x="565" y="87" fill="var(--text)" font-weight="700">Svc mysql</text><text x="565" y="105" fill="var(--muted)" font-size="11">headless</text>
+      <text x="695" y="66" fill="var(--text)" font-weight="700">mysql-0</text><text x="695" y="81" fill="var(--muted)" font-size="10.5">StatefulSet</text>
+      <text x="695" y="130" fill="var(--text)" font-weight="600" font-size="11.5">PVC 2Gi</text></g>
+    <path d="M140 90H166M310 90H336M480 90H506M620 80L641 70" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar6)"/>
+    <path d="M695 90V101" stroke="var(--purple)" stroke-width="1.6" marker-end="url(#ar6)"/>
+  </svg>
+  </figure>
+
+  <ol class="steps">
+    <li>Create a folder <code>blog/</code> and save the five files below into it.</li>
+    <li>Apply them all at once: <code>kubectl apply -f blog/</code></li>
+    <li>Watch it come up, then open it and run the WordPress installer.</li>
+    <li>Do the "break it" drills at the end.</li>
+  </ol>
+
+  <div class="code" data-lang="yaml"><div class="head"><span>blog/00-namespace-secret.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: Namespace
+metadata:
+  name: blog
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysql-creds
+  namespace: blog
+type: Opaque
+stringData:
+  MYSQL_ROOT_PASSWORD: "change-me-root"
+  MYSQL_DATABASE: "wordpress"
+  MYSQL_USER: "wp"
+  MYSQL_PASSWORD: "change-me-wp"</pre></div>
+
+  <div class="code" data-lang="yaml"><div class="head"><span>blog/10-mysql.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: blog
+spec:
+  clusterIP: None             # headless: stable DNS for the StatefulSet
+  selector:
+    app: mysql
+  ports:
+    - port: 3306
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  namespace: blog
+spec:
+  serviceName: mysql
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.4
+          envFrom:
+            - secretRef:
+                name: mysql-creds
+          ports:
+            - containerPort: 3306
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+          readinessProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+  volumeClaimTemplates:         # each replica gets its own PVC: data-mysql-0
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 2Gi</pre></div>
+
+  <div class="code" data-lang="yaml"><div class="head"><span>blog/20-wordpress.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wordpress
+  namespace: blog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wordpress
+  template:
+    metadata:
+      labels:
+        app: wordpress
+    spec:
+      containers:
+        - name: wordpress
+          image: wordpress:6-apache
+          env:
+            - name: WORDPRESS_DB_HOST
+              value: mysql            # the headless Service's DNS name
+            - name: WORDPRESS_DB_NAME
+              valueFrom:
+                secretKeyRef: { name: mysql-creds, key: MYSQL_DATABASE }
+            - name: WORDPRESS_DB_USER
+              valueFrom:
+                secretKeyRef: { name: mysql-creds, key: MYSQL_USER }
+            - name: WORDPRESS_DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: mysql-creds, key: MYSQL_PASSWORD }
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /wp-admin/install.php
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 20</pre></div>
+
+  <div class="code" data-lang="yaml"><div class="head"><span>blog/30-service.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: v1
+kind: Service
+metadata:
+  name: wordpress
+  namespace: blog
+spec:
+  selector:
+    app: wordpress
+  ports:
+    - port: 80
+      targetPort: 80</pre></div>
+
+  <div class="code" data-lang="yaml"><div class="head"><span>blog/40-ingress.yaml</span><button class="copy">Copy</button></div><pre>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wordpress
+  namespace: blog
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: blog.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wordpress
+                port:
+                  number: 80</pre></div>
+
+  <div class="code" data-lang="bash"><div class="head"><span>bash · deploy &amp; open</span><button class="copy">Copy</button></div><pre>kubectl apply -f blog/
+kubectl get all,pvc,ingress -n blog
+kubectl get pods -n blog -w            # mysql-0 first, then wordpress pods become 1/1
+
+# open it (pick one)
+kubectl port-forward -n blog svc/wordpress 8080:80          # http://localhost:8080
+echo "$(minikube ip) blog.local" | sudo tee -a /etc/hosts   # then http://blog.local</pre></div>
+
+  <h3>🏋️ Break-it drills</h3>
+  <p>Do each one, predict what happens, then verify.</p>
+  <div class="quiz"><b>Drills</b>
+    <details><summary>1 · Delete the database pod. Do you lose your blog posts?</summary><p><code>kubectl delete pod mysql-0 -n blog</code>. The StatefulSet recreates <code>mysql-0</code> with the <b>same name</b>, reattached to the <b>same PVC</b> <code>data-mysql-0</code>. Your posts survive. WordPress shows errors for a few seconds while MySQL restarts.</p></details>
+    <details><summary>2 · Scale WordPress to 4. Why might uploaded images break?</summary><p><code>kubectl scale deploy wordpress -n blog --replicas=4</code> works for pages (they're in MySQL), but uploads are written to each pod's own filesystem. Fix: a shared <code>ReadWriteMany</code> volume, or an object-storage plugin. This is the stateless vs stateful lesson in practice.</p></details>
+    <details><summary>3 · Change the DB password in the Secret only. What happens?</summary><p>Running pods keep the old env vars. After <code>kubectl rollout restart deploy/wordpress -n blog</code> WordPress uses the new password, but MySQL's user still has the old one (MySQL only reads these env vars on first initialisation). Result: "Error establishing a database connection". Secrets don't change the app's internal state; rotations need a plan.</p></details>
+    <details><summary>4 · Set a typo in the image and apply. Does the site go down?</summary><p>No. New pods hit <code>ImagePullBackOff</code>, the rolling update stalls, and old pods keep serving. Fix with <code>kubectl rollout undo deploy/wordpress -n blog</code>.</p></details>
+  </div>
+  <div class="code" data-lang="bash"><div class="head"><span>bash · clean up</span><button class="copy">Copy</button></div><pre>kubectl delete namespace blog     # removes everything, including the PVC and its data</pre></div>
+  <div class="done-row"><button class="done-btn" data-done="capstone">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 17 CHEATSHEET ============ -->
+<section class="lesson" id="cheat" data-group="Reference" data-title="Cheat sheet">
+  <div class="kicker">Reference</div>
+  <h2>Cheat sheet</h2>
+  <p class="lead">Keep this tab open.</p>
+  <div class="grid">
+    <div class="card"><h4>Look</h4><div class="code" style="margin:6px 0 0"><pre>k get pods -A -o wide
+k get all -n NS
+k describe pod NAME
+k get pod NAME -o yaml
+k get events --sort-by=.lastTimestamp
+k explain deploy.spec</pre></div></div>
+    <div class="card"><h4>Change</h4><div class="code" style="margin:6px 0 0"><pre>k apply -f FILE_OR_DIR
+k diff -f FILE
+k delete -f FILE
+k edit deploy NAME
+k scale deploy NAME --replicas=N
+k label pod NAME k=v</pre></div></div>
+    <div class="card"><h4>Debug</h4><div class="code" style="margin:6px 0 0"><pre>k logs POD -f
+k logs POD --previous
+k logs deploy/NAME -c CTR
+k exec -it POD -- sh
+k port-forward svc/NAME 8080:80
+k top pods</pre></div></div>
+    <div class="card"><h4>Rollouts</h4><div class="code" style="margin:6px 0 0"><pre>k set image deploy/N c=img:tag
+k rollout status deploy/N
+k rollout history deploy/N
+k rollout undo deploy/N
+k rollout restart deploy/N</pre></div></div>
+    <div class="card"><h4>Context</h4><div class="code" style="margin:6px 0 0"><pre>k config get-contexts
+k config use-context NAME
+k config set-context --current \
+  --namespace=NS
+k auth can-i VERB RESOURCE</pre></div></div>
+    <div class="card"><h4>Generate YAML</h4><div class="code" style="margin:6px 0 0"><pre>k create deploy N --image=I \
+  --dry-run=client -o yaml
+k create svc clusterip N \
+  --tcp=80:8080 \
+  --dry-run=client -o yaml</pre></div></div>
+  </div>
+
+  <h3>Object glossary</h3>
+  <div class="tbl"><table>
+    <tr><th>Object</th><th>One-liner</th></tr>
+    <tr><td>Pod</td><td>One or more containers sharing network and storage</td></tr>
+    <tr><td>ReplicaSet</td><td>Keeps N identical pods running (managed by a Deployment)</td></tr>
+    <tr><td>Deployment</td><td>Stateless app with rolling updates and rollbacks</td></tr>
+    <tr><td>StatefulSet</td><td>Pods with stable names and their own storage</td></tr>
+    <tr><td>DaemonSet</td><td>One pod per node</td></tr>
+    <tr><td>Job / CronJob</td><td>Run to completion / on a schedule</td></tr>
+    <tr><td>Service</td><td>Stable IP + DNS name load-balancing across pods</td></tr>
+    <tr><td>Ingress / Gateway</td><td>HTTP routing by host and path from outside</td></tr>
+    <tr><td>ConfigMap / Secret</td><td>Configuration / sensitive configuration</td></tr>
+    <tr><td>PVC / PV / StorageClass</td><td>Storage request / actual volume / volume factory</td></tr>
+    <tr><td>Namespace</td><td>Virtual partition of a cluster</td></tr>
+    <tr><td>HPA</td><td>Scales replicas based on metrics</td></tr>
+    <tr><td>ServiceAccount / Role / RoleBinding</td><td>Identity / permissions / who gets them</td></tr>
+  </table></div>
+  <div class="done-row"><button class="done-btn" data-done="cheat">Mark lesson done</button></div>
+</section>
+
+<!-- ============ 18 NEXT ============ -->
+<section class="lesson" id="next" data-group="Reference" data-title="Where to go next">
+  <div class="kicker">Reference</div>
+  <h2>Where to go next</h2>
+  <p class="lead">You now know the core. Here's the ecosystem, in roughly the order you'll need it.</p>
+  <div class="grid">
+    <div class="card"><h4>📦 Helm</h4><p>Package manager for K8s: install complex apps (<code>helm install</code>) and template your own YAML.</p></div>
+    <div class="card"><h4>🧩 Kustomize</h4><p>Built into kubectl (<code>kubectl apply -k</code>). Base YAML plus per-environment patches, no templates.</p></div>
+    <div class="card"><h4>🔁 GitOps</h4><p>Argo CD or Flux: the cluster pulls its state from a Git repo automatically.</p></div>
+    <div class="card"><h4>📊 Observability</h4><p>Prometheus + Grafana for metrics, Loki for logs, OpenTelemetry for traces.</p></div>
+    <div class="card"><h4>☁️ Managed clusters</h4><p>EKS, GKE, AKS: someone else runs the control plane. Try a free tier once minikube feels easy.</p></div>
+    <div class="card"><h4>🤖 Operators &amp; CRDs</h4><p>Extend Kubernetes with your own object types, e.g. a <code>PostgresCluster</code> managed by an operator.</p></div>
+  </div>
+
+  <h3>Practice project ideas</h3>
+  <ol>
+    <li>Containerise one of your own Node.js apps, push it to a registry, and deploy it with a Deployment + Service + Ingress.</li>
+    <li>Add PostgreSQL as a StatefulSet, a Job that runs DB migrations, and a CronJob that dumps nightly backups to a PVC.</li>
+    <li>Convert all the YAML into a Helm chart with <code>values-dev.yaml</code> and <code>values-prod.yaml</code>.</li>
+    <li>Put it in Git and let Argo CD deploy it. Change a replica count via a commit only.</li>
+    <li>Add an HPA, run a load test, and watch it on a Grafana dashboard.</li>
+  </ol>
+
+  <h3>Certifications (if you want a goal)</h3>
+  <div class="tbl"><table>
+    <tr><th>Cert</th><th>Focus</th></tr>
+    <tr><td><b>KCNA</b></td><td>Concepts, multiple choice, good first step</td></tr>
+    <tr><td><b>CKAD</b></td><td>Hands-on: building and deploying apps. Best fit for developers</td></tr>
+    <tr><td><b>CKA</b></td><td>Hands-on: running and fixing clusters</td></tr>
+    <tr><td><b>CKS</b></td><td>Hands-on: security (requires CKA)</td></tr>
+  </table></div>
+  <p>Official docs, which are excellent: <a href="https://kubernetes.io/docs/home/" target="_blank">kubernetes.io/docs</a>. The <b>Tasks</b> and <b>Tutorials</b> sections are the most practical.</p>
+  <div class="done-row"><button class="done-btn" data-done="next">Mark lesson done</button></div>
+</section>
+
+<footer>Built for learning by doing. Break things in minikube, then <code>minikube delete</code> and start over. That's the point.</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const store = {
+    get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+
+  /* theme */
+  const root=document.documentElement;
+  const saved=store.get('k8s-theme',null);
+  if(saved) root.dataset.theme=saved;
+  else if(window.matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme='light';
+  document.getElementById('themeBtn').onclick=()=>{
+    root.dataset.theme = root.dataset.theme==='light' ? 'dark' : 'light';
+    store.set('k8s-theme',root.dataset.theme);
+  };
+
+  /* nav */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const nav=document.getElementById('nav');
+  let lastGroup='';
+  lessons.forEach(s=>{
+    if(s.dataset.group!==lastGroup){lastGroup=s.dataset.group;const g=document.createElement('div');g.className='group';g.textContent=lastGroup;nav.appendChild(g);}
+    const a=document.createElement('a');a.href='#'+s.id;a.dataset.id=s.id;
+    a.innerHTML='<span class="dot">✓</span><span></span>';a.lastChild.innerHTML=s.dataset.title;
+    a.onclick=()=>document.getElementById('side').classList.remove('open');
+    nav.appendChild(a);
+  });
+  document.getElementById('menuBtn').onclick=()=>document.getElementById('side').classList.toggle('open');
+
+  /* done tracking */
+  let done=store.get('k8s-done',{});
+  function render(){
+    let n=0;
+    document.querySelectorAll('[data-done]').forEach(b=>{
+      const on=!!done[b.dataset.done]; if(on) n++;
+      b.classList.toggle('on',on); b.textContent=on?'✓ Lesson done':'Mark lesson done';
+    });
+    nav.querySelectorAll('a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.id]));
+    document.getElementById('meterTxt').textContent=n+' of '+lessons.length+' lessons done';
+    document.getElementById('meterBar').style.width=(n/lessons.length*100)+'%';
+  }
+  document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{done[b.dataset.done]=!done[b.dataset.done];store.set('k8s-done',done);render();});
+  document.getElementById('resetBtn').onclick=()=>{done={};store.set('k8s-done',done);render();};
+  render();
+
+  /* scroll progress + active link */
+  const prog=document.getElementById('progress');
+  const links=[...nav.querySelectorAll('a')];
+  function onScroll(){
+    const h=document.documentElement;
+    prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    let cur=lessons[0].id;
+    for(const s of lessons){ if(s.getBoundingClientRect().top<140) cur=s.id; }
+    links.forEach(a=>a.classList.toggle('active',a.dataset.id===cur));
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* highlighting */
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function splitComment(line){
+    // find a # that starts a comment (start of line or preceded by space, not inside quotes)
+    let q=null;
+    for(let i=0;i<line.length;i++){
+      const ch=line[i];
+      if(q){ if(ch===q) q=null; continue; }
+      if(ch==='"'||ch==="'"){ q=ch; continue; }
+      if(ch==='#' && (i===0 || /\s/.test(line[i-1]))) return [line.slice(0,i),line.slice(i)];
+    }
+    return [line,''];
+  }
+  function hlYaml(line){
+    const [code,com]=splitComment(line);
+    let out=esc(code).replace(/^(\s*(?:-\s+)?)([\w.\-\/]+)(:)(?=\s|$)/,'$1<span class="k">$2</span>$3')
+      .replace(/(:\s+)("[^"]*"|'[^']*')/,'$1<span class="s">$2</span>')
+      .replace(/(:\s+)(\d+[\w]*)\s*$/,'$1<span class="n">$2</span>');
+    if(/^\s*---\s*$/.test(code)) out='<span class="c">'+esc(code)+'</span>';
+    return out+(com?'<span class="c">'+esc(com)+'</span>':'');
+  }
+  function hlBash(line){
+    const [code,com]=splitComment(line);
+    let out=esc(code).replace(/^(\s*)(kubectl|k|minikube|sudo|curl|echo|kind|helm|alias|source|compdef|POD=)(?=\s|\(|$)/,'$1<span class="cmd">$2</span>');
+    return out+(com?'<span class="c">'+esc(com)+'</span>':'');
+  }
+  document.querySelectorAll('.code[data-lang]').forEach(b=>{
+    const pre=b.querySelector('pre'); const f=b.dataset.lang==='yaml'?hlYaml:hlBash;
+    pre.innerHTML=pre.textContent.split('\n').map(f).join('\n');
+  });
+
+  /* copy */
+  document.querySelectorAll('.code').forEach(b=>{
+    const btn=b.querySelector('.copy'); if(!btn) return;
+    btn.onclick=async()=>{
+      const t=b.querySelector('pre').textContent;
+      try{await navigator.clipboard.writeText(t);}catch(e){
+        const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove();
+      }
+      btn.textContent='Copied ✓';btn.classList.add('ok');
+      setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok')},1400);
+    };
+  });
+
+  /* reconciliation simulator */
+  const nodesEl=document.getElementById('simNodes'), logEl=document.getElementById('simLog');
+  const st={want:3, nodes:[{name:'node-1',up:true},{name:'node-2',up:true},{name:'node-3',up:true}], pods:[]};
+  const rid=()=>Math.random().toString(36).slice(2,7);
+  function log(msg,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=new Date().toLocaleTimeString()+'  '+msg;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;}
+  function liveNodes(){return st.nodes.filter(n=>n.up);}
+  function pick(){const live=liveNodes();live.sort((a,b)=>st.pods.filter(p=>p.node===a.name).length-st.pods.filter(p=>p.node===b.name).length);return live[0];}
+  function draw(){
+    nodesEl.innerHTML='';
+    st.nodes.forEach(n=>{
+      const el=document.createElement('div');el.className='node'+(n.up?'':' down');
+      el.innerHTML='<div class="nm"><span>'+n.name+'</span><span>'+(n.up?'Ready':'NotReady')+'</span></div><div class="pods"></div>';
+      const pe=el.querySelector('.pods');
+      st.pods.filter(p=>p.node===n.name).forEach(p=>{
+        const b=document.createElement('div');b.className='pod '+p.state;b.textContent=p.id;b.title='Click to kill this pod';
+        b.onclick=()=>kill(p);pe.appendChild(b);
+      });
+      nodesEl.appendChild(el);
+    });
+    document.getElementById('simWant').textContent=st.want;
+    document.getElementById('simHave').textContent=st.pods.filter(p=>p.state==='').length;
+  }
+  function create(){
+    const n=pick(); if(!n){log('no Ready nodes: pod stays Pending','ev-y');return;}
+    const p={id:'web-'+rid(),node:n.name,state:'pending'};st.pods.push(p);
+    log('controller: created '+p.id+' → scheduled on '+n.name,'ev-y');draw();
+    setTimeout(()=>{p.state='';log(p.id+' is Running','ev-g');draw();},900);
+  }
+  function kill(p){
+    if(p.state==='dying')return; p.state='dying';log(p.id+' terminated','ev-r');draw();
+    setTimeout(()=>{st.pods=st.pods.filter(x=>x!==p);draw();reconcile();},500);
+  }
+  let busy=false;
+  function reconcile(){
+    if(busy)return; busy=true;
+    setTimeout(()=>{
+      busy=false;
+      const alive=st.pods.filter(p=>p.state!=='dying');
+      const diff=st.want-alive.length;
+      if(diff>0){log('reconcile: want '+st.want+', have '+alive.length+' → create '+diff);for(let i=0;i<diff;i++)create();}
+      else if(diff<0){log('reconcile: want '+st.want+', have '+alive.length+' → delete '+(-diff));alive.slice(diff).forEach(kill);}
+    },700);
+  }
+  document.querySelectorAll('#sim [data-act]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.act;
+    if(a==='plus'){st.want=Math.min(9,st.want+1);log('you: kubectl scale --replicas='+st.want);}
+    if(a==='minus'){st.want=Math.max(0,st.want-1);log('you: kubectl scale --replicas='+st.want);}
+    if(a==='node'){
+      const n=st.nodes[1];n.up=!n.up;
+      if(!n.up){log('node-2 became NotReady: evicting its pods','ev-r');st.pods.filter(p=>p.node==='node-2').forEach(p=>{p.state='dying';});draw();setTimeout(()=>{st.pods=st.pods.filter(p=>p.node!=='node-2');draw();reconcile();},600);return;}
+      else log('node-2 is Ready again (existing pods are not moved back)','ev-g');
+    }
+    draw();reconcile();
+  });
+  for(let i=0;i<3;i++){const n=st.nodes[i];st.pods.push({id:'web-'+rid(),node:n.name,state:''});}
+  log('Deployment "web" running with 3 replicas. Click a pod to kill it.');
+  draw();
+})();
+</script>
+</body>
+</html>

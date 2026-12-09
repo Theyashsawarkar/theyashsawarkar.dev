@@ -17,13 +17,14 @@ BOOKS = [
               "and how one request crosses all of it. A mental model, not a list of buttons.",
      "nums": [("23", "chapters"), ("7", "parts"), ("45", "diagrams")],
      "parts": ["The shape of AWS", "Identity", "Networking", "Compute and data", "How parts talk", "Running it", "All together"],
-     "format": "EPUB · diagrams drawn for the phone"},
+     "format": "EPUB · diagrams drawn for the phone", "file": "aws-understood.epub", "kind": "EPUB"},
     {"title": "Kubernetes,", "em": "Hands-On.", "cover": "kubernetes-hands-on", "art": "art-backend", "status": ("wait", "Learning"),
      "pitch": "From a ten-minute local lab to a real app in a cluster: pods, deployments, services, storage, ingress, "
               "health checks, RBAC, and a playbook for when things break.",
      "nums": [("18", "chapters"), ("1", "real app deployed"), ("10", "min to a lab")],
      "parts": ["Lab setup", "Pods and deployments", "Services and ingress", "Config and storage", "Security", "Debugging"],
-     "format": "Web book · hands-on"},
+     "format": "Web book · hands-on", "file": "kubernetes-hands-on.html", "kind": "Web book",
+     "note": "One page that opens in any browser, offline"},
 ]
 
 STEPS = [
@@ -44,18 +45,29 @@ def ic(path, s=20):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg>'
 
 
+DOWN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg>'
+
+
+def size(name):
+    n = (ROOT / "assets/books" / name).stat().st_size
+    return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{max(1, round(n / 1024))} KB"
+
+
 def book(b):
     st, label = b["status"]
+    name = f'{b["title"]} {b["em"]}'.replace(",", "").rstrip(".")
+    href, sz = f'/assets/books/{b["file"]}', size(b["file"])
     nums = "".join(f'<span><b>{E(n)}</b><small>{E(t)}</small></span>' for n, t in b["nums"])
     parts = "".join(f"<li>{E(p)}</li>" for p in b["parts"])
     return f'''<article class="bk glass lit reveal">
-  <div class="bk-art {b["art"]}" role="img" aria-label="The cover of {E(b["title"])} {E(b["em"])}"><div class="bk-3d"><img class="bk-cover" src="/assets/books/{b["cover"]}.jpg" alt="" width="900" height="1350" loading="lazy" decoding="async"><div class="bk-pages"></div></div></div>
+  <a class="bk-art {b["art"]}" href="{href}" download data-book="{E(name)}" aria-label="Download {E(name)} ({E(b["kind"])}, {sz})"><div class="bk-3d"><img class="bk-cover" src="/assets/books/{b["cover"]}.jpg" alt="" width="900" height="1350" loading="lazy" decoding="async"><div class="bk-pages"></div></div><span class="bk-dl" aria-hidden="true">{DOWN} Download</span></a>
   <div class="bk-body">
     <span class="cat">{E(b["format"])} · <span class="st st-{st}">{E(label)}</span></span>
     <h2>{E(b["title"])} <em>{E(b["em"])}</em></h2>
     <p>{E(b["pitch"])}</p>
     <div class="wnums">{nums}</div>
     <ul class="bk-parts" aria-label="What's inside">{parts}</ul>
+    <div class="bk-get"><a class="go" href="{href}" download data-book="{E(name)}">Download {E(b["kind"])} <i>{DOWN}</i></a><small>{sz}{" · " + E(b["note"]) if b.get("note") else " · opens in any e-reader"}</small></div>
   </div>
 </article>'''
 

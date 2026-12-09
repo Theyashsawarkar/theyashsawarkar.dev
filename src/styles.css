@@ -1257,8 +1257,7 @@ body.project .totop{bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-are
 .pn-mid .count{font:500 12px var(--mono);color:var(--ink3);padding:0}
 @media (max-width:900px){.pnav{grid-template-columns:1fr 1fr}.pn-mid{grid-column:1/-1;grid-row:1;flex-direction:row}.pn .th{width:84px;height:64px}}
 @media (max-width:560px){.pnav{grid-template-columns:1fr}.pn.next{flex-direction:row;text-align:left}.pn.next small{justify-content:flex-start}.pn.next.all{align-items:flex-start}.pn{padding:14px}}
-.pnav{margin-bottom:150px}
-@media (max-width:700px){.pnav{margin-bottom:230px}}
+.pnav{margin-bottom:0}
 /* the old "next project" card styles share the .next class: neutralise them inside the end bar */
 .pnav .pn.next{margin:0;display:flex;grid-template-columns:none;gap:20px;padding:16px;border-radius:32px}
 .pnav .pn.next.all,.pnav .pn.prev.all{padding:22px 26px;display:flex}
@@ -1521,3 +1520,80 @@ main:focus{outline:none}
    fades in or out; the cards keep their lit rim, and the small panels floating inside a cover keep their shadows. ── */
 main .glass,main .craft,main .acts{backdrop-filter:none;-webkit-backdrop-filter:none}
 main .glass:not(.cover .glass):not(.scene .glass){box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+
+/* ── Books download when clicked: the cover is the link, a glass "Download" rises on it as you point, and the card
+   has a plain button with the size ── */
+a.bk-art{color:inherit;cursor:pointer}
+.bk-dl{position:absolute;left:50%;bottom:22px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;
+  font-size:13.5px;font-weight:500;color:var(--ink);background:rgba(30,31,36,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);opacity:0;translate:-50% 10px;transition:opacity .6s var(--fluid),translate .8s var(--fluid)}
+.bk:hover .bk-dl,a.bk-art:focus-visible .bk-dl{opacity:1;translate:-50% 0}
+@media (hover:none){.bk-dl{opacity:1;translate:-50% 0}}
+.bk-get{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.bk-get small{font:500 12px var(--mono);color:var(--ink3);letter-spacing:.02em}
+
+/* ── Resume: on screen, a rounded glass sheet; printed (and as the PDF), a clean white page with the same layout ── */
+.rv-head .cat{display:block;margin-bottom:14px}
+.rv-acts{justify-content:flex-start;margin-top:30px}
+.rv-sheet{margin-top:70px;border-radius:var(--r-panel);padding:56px 60px 60px;display:flex;flex-direction:column;gap:30px}
+.rv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+.rv-name{font:400 46px/1 var(--serif);letter-spacing:-.02em;margin:0}
+.rv-title{margin:8px 0 0;color:var(--ink2);font-size:16px}
+.rv-contact{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:right;font:500 12.5px/1.4 var(--mono)}
+.rv-contact a{color:var(--ink2);transition:color .4s var(--fluid)}
+.rv-contact a:hover{color:var(--ink)}
+.rv-summary{margin:0;color:var(--ink2);font-size:16.5px;line-height:1.65;max-width:78ch;padding-top:26px;border-top:1px solid var(--rim)}
+.rv-cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px}
+.rv-main,.rv-side{display:flex;flex-direction:column;gap:34px}
+.rv-h{font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 18px}
+.rv-job + .rv-job{margin-top:26px}
+.rv-job header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.rv-job h3{font:400 27px/1.1 var(--serif);letter-spacing:-.01em;margin:0}
+.rv-job h3 a{color:var(--ink);transition:color .4s var(--fluid)}
+.rv-job h3 a:hover{color:var(--ink2)}
+.rv-when{font:500 12px var(--mono);color:var(--ink3);white-space:nowrap}
+.rv-role{margin:6px 0 12px;color:var(--ink3);font-size:14px}
+.rv-job ul,.rv-list{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.rv-job li,.rv-list li{position:relative;padding-left:18px;color:var(--ink2);font-size:15px;line-height:1.6}
+.rv-job li::before,.rv-list li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ink3)}
+.rv-line{margin:0;color:var(--ink2);font-size:15px;line-height:1.6}
+.rv-line b a,.rv-list b a{color:var(--ink)}
+.rv-skills{margin:0;display:grid;gap:14px}
+.rv-skills dt{font-weight:600;font-size:14px;color:var(--ink)}
+.rv-skills dd{margin:3px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.55}
+@media (max-width:900px){.rv-sheet{padding:34px 26px 36px;margin-top:44px}.rv-cols{grid-template-columns:1fr;gap:34px}.rv-contact{text-align:left}.rv-name{font-size:38px}}
+
+@page{size:A4;margin:0}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff !important;color:#16171a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:15mm 15mm 12mm !important}
+  .ambient,.grain,nav.dock,.reach,.totop,.toast,.tip,.skip,.rv-head,.mailmenu{display:none !important}
+  main.wrap{max-width:none;padding:0;margin:0}
+  main *{opacity:1 !important;transform:none !important;translate:none !important;filter:none !important;transition:none !important;animation:none !important}
+  .rv-sheet{margin:0;padding:0;background:none !important;border:0 !important;box-shadow:none !important;gap:16px;border-radius:0}
+  .rv-top{display:grid;grid-template-columns:1fr auto;gap:20px}
+  .rv-name{font-size:38px;color:#000}.rv-title{font-size:14px;color:#444;margin-top:5px}
+  .rv-contact{font-size:10px;gap:3px}.rv-contact a,.rv-job h3 a,.rv-line b a,.rv-list b a{color:#16171a}
+  .rv-summary{font-size:12px;line-height:1.55;color:#2b2d31;padding-top:12px;border-top:1px solid #d9d9d6}
+  .rv-cols{gap:28px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+  .rv-main,.rv-side{gap:22px}
+  .rv-h{font-size:9px;color:#6b6e75;margin-bottom:11px}
+  .rv-job{break-inside:avoid}.rv-job + .rv-job{margin-top:16px}
+  .rv-job h3{font-size:19px}.rv-when{font-size:9.5px;color:#555}.rv-role{font-size:10.5px;color:#666;margin:3px 0 7px}
+  .rv-job ul,.rv-list{gap:4px}
+  .rv-job li,.rv-list li,.rv-line{font-size:10.8px;line-height:1.5;color:#2b2d31;padding-left:12px}
+  .rv-line{padding-left:0}
+  .rv-job li::before,.rv-list li::before{width:4px;height:4px;top:.6em;background:#8a8d93}
+  .rv-skills{gap:9px}.rv-skills dt{font-size:10.8px;color:#000}.rv-skills dd{font-size:10.8px;color:#2b2d31;line-height:1.45}
+  .st{padding:0;background:none !important;color:#555 !important}
+}
+.rv-more{margin:26px 0 0;font-size:14.5px;color:var(--ink3)}
+.rv-more a{color:var(--ink2);text-decoration:underline;text-decoration-color:rgba(244,244,242,.25);text-underline-offset:4px;transition:color .4s var(--fluid),text-decoration-color .4s var(--fluid)}
+.rv-more a:hover{color:var(--ink);text-decoration-color:currentColor}
+
+/* ── Every scrolling page ends well clear of the dock, as the blog does: the dock (58px) sits 18px up, and the last
+   content stops about 74px above it ── */
+.inner main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+/* on a phone the reach buttons sit in a row above the dock (86px up, 48px tall): end above them instead */
+@media (max-width:700px){.inner main{padding-bottom:calc(210px + env(safe-area-inset-bottom))}}

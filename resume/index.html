@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume · Yash Sawarkar</title>
+<meta name="description" content="The resume of Yash Sawarkar, full-stack developer: client products, open source, skills and writing.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Resume · Yash Sawarkar">
+<meta property="og:description" content="The resume of Yash Sawarkar, full-stack developer: client products, open source, skills and writing.">
+<meta property="og:url" content="https://theyashsawarkar.dev/resume/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/src/app.js"></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="inner resume">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+
+<main id="main" class="wrap">
+<header class="p-head rv-head">
+  <span class="cat">Resume</span>
+  <h1 class="big">Yash <em>Sawarkar.</em></h1>
+  <p class="lede">Full-stack developer: APIs, apps, cloud and AI, from a client's idea to production.</p>
+  <div class="cta rv-acts"><a class="go" href="/assets/yash-sawarkar-resume.pdf" download data-book="the resume">Download PDF <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg></i></a><a class="pill glass" href="/contact/">Say hello</a></div>
+</header>
+<article class="rv-sheet glass reveal" aria-label="Resume">
+  <div class="rv-top">
+    <div><h2 class="rv-name">Yash Sawarkar</h2><p class="rv-title">Full-stack developer</p></div>
+    <ul class="rv-contact"><li><a href="mailto:theyashsawarkar@gmail.com">theyashsawarkar@gmail.com</a></li><li><a href="https://theyashsawarkar.dev/" target="_blank" rel="noopener">theyashsawarkar.dev</a></li><li><a href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener">github.com/Theyashsawarkar</a></li><li><a href="https://www.linkedin.com/in/yash-sawarkar-2b6890396/" target="_blank" rel="noopener">linkedin.com/in/yash-sawarkar</a></li><li><a href="https://x.com/theyashsawarkar" target="_blank" rel="noopener">x.com/theyashsawarkar</a></li><li><a href="https://blogs.theyashsawarkar.dev/" target="_blank" rel="noopener">blogs.theyashsawarkar.dev</a></li></ul>
+  </div>
+  <p class="rv-summary">Full-stack developer who takes products from a client&#x27;s business idea to production: APIs and payments, web and mobile apps, cloud and CI, and generative AI that earns its place. 1,774 commits across three client products, and a desktop of 37 open-source tools I use every day.</p>
+  <div class="rv-cols">
+    <div class="rv-main">
+      <section><h2 class="rv-h">Experience</h2><article class="rv-job">
+      <header><h3><a href="/work/challenge-platform/">Video challenge platform</a></h3><span class="rv-when">Jun 2026 – now · <span class="st st-done">Live</span></span></header>
+      <p class="rv-role">Full-stack developer · client product</p>
+      <ul><li>Built a generative ad studio: text to image, text to video and image to video through Higgsfield, Seedance and fal.ai behind one provider interface, with every AI action metered and billed.</li><li>Gemini judges each contest entry on up to 8 rubric categories, held to a strict output schema.</li><li>Payments through Razorpay with PayU on standby; webhooks are read back from the gateway, so a paid order is never lost.</li><li>Moved production to ARM with CI-built images and deploys that need no SSH: the same traffic for 77% less.</li></ul>
+    </article><article class="rv-job">
+      <header><h3><a href="/work/agency-workspace/">AI agency workspace</a></h3><span class="rv-when">Oct 2026 – now · <span class="st st-wait">Building</span></span></header>
+      <p class="rv-role">Full-stack developer · client product</p>
+      <ul><li>One typed monorepo from database to screen: 5 apps (API, worker, web, docs, mobile) on 11 shared packages, with 74 pages of documentation.</li><li>Resumable uploads checked for real type, malware and checksum; immutable versions with side-by-side compare and review comments pinned to the picture.</li><li>One AI gateway in front of every model; briefs drafted with AI and assets found by meaning.</li><li>A written security review for every slice: 24 reviews, 84 findings fixed and confirmed before merge.</li></ul>
+    </article><article class="rv-job">
+      <header><h3><a href="/work/social-commerce/">Social video commerce</a></h3><span class="rv-when">Nov 2025 – May 2026 · <span class="st st-done">Shipped</span></span></header>
+      <p class="rv-role">Backend developer · client product</p>
+      <ul><li>A serverless video pipeline (S3, Lambda, MediaConvert, EventBridge) that took transcoding off the API server; HLS and MP4 behind signed CDN cookies.</li><li>A hybrid feed ranking from BigQuery analytics pushed to Firebase, with guardrails for freshness, creator diversity and language.</li><li>Store subscriptions, 3 payment rails and VAT invoices, with integration tests around payments; GDPR account deletion.</li></ul>
+    </article></section>
+      <section><h2 class="rv-h">Open source</h2><p class="rv-line"><b><a href="https://vayu.theyashsawarkar.dev/" target="_blank" rel="noopener">Vayu</a></b> A keyboard-driven Arch Linux desktop rebuilt with one command: 37 tools, each with its own repo, site and release, and MCP servers that let AI agents use mail, a real browser and a phone, asking before anything risky.</p></section>
+    </div>
+    <aside class="rv-side">
+      <section><h2 class="rv-h">Skills</h2><dl class="rv-skills"><div><dt>Backend</dt><dd>Node.js, Express, tRPC, PostgreSQL, MongoDB, Redis</dd></div><div><dt>Web</dt><dd>TypeScript, React, Next.js, Tailwind CSS, Vite</dd></div><div><dt>Mobile</dt><dd>React Native, Expo, Flutter</dd></div><div><dt>Cloud and DevOps</dt><dd>AWS, Docker, GitHub Actions, Nginx, Cloudflare, Kubernetes (learning)</dd></div><div><dt>System design</dt><dd>Event-driven services, queues, caching, decision records</dd></div><div><dt>Generative AI</dt><dd>Gemini, Claude, OpenRouter, embeddings, RAG</dd></div><div><dt>AI agents</dt><dd>MCP servers, Go, Rust</dd></div></dl></section>
+      <section><h2 class="rv-h">Writing</h2><ul class="rv-list"><li><b><a href="/books/">AWS, Understood</a></b>, a concept-first book: 23 chapters, 45 diagrams</li><li><b><a href="/books/">Kubernetes, Hands-On</a></b>, a hands-on web book, in progress</li><li><b><a href="https://blogs.theyashsawarkar.dev/" target="_blank" rel="noopener">The blog</a></b>, notes from building Vayu and client work</li></ul></section>
+    </aside>
+  </div>
+</article>
+</main>
+
+<nav class="dock glass" aria-label="Pages">
+  <a class="brand" href="/" aria-label="Yash Sawarkar, home"><img src="/assets/mark.svg" alt="" width="30" height="30"></a>
+  <div class="tabs"><a href="/skills/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg><span class="lb">Skills</span></a><a href="/work/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span class="lb">Work</span></a><a href="/projects/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg><span class="lb">Projects</span></a><a href="/blog/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="M13.5 6.5l4 4"/></svg><span class="lb">Blog</span></a><a href="/books/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.3 6.2-1.3 9.5.8 3.3-2.1 6.5-2.1 9.5-.8v13c-3-1.3-6.2-1.3-9.5.8-3.3-2.1-6.5-2.1-9.5-.8Z"/><path d="M12 6.3v13"/></svg><span class="lb">Books</span></a><a href="/contact/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="lb">Contact</span></a></div>
+</nav>
+<button class="totop glass" id="totop" type="button" aria-label="Back to the top" data-tip="Back to the top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<aside class="reach glass" aria-label="Reach me">
+  <a href="https://github.com/Theyashsawarkar" target="_blank" rel="noopener" aria-label="GitHub, @theyashsawarkar" data-tip="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a href="https://www.linkedin.com/in/yash-sawarkar-2b6890396/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a>
+  <a href="https://x.com/theyashsawarkar" target="_blank" rel="noopener" aria-label="X, @theyashsawarkar" data-tip="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/></svg></a>
+  <a href="mailto:theyashsawarkar@gmail.com" aria-label="Email theyashsawarkar@gmail.com" data-tip="Email" data-email aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></a>
+</aside>
+
+<div class="toast glass" id="toast" role="status"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

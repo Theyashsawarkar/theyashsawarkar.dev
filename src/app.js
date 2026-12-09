@@ -586,6 +586,14 @@ function mount() {
       setTimeout(() => { copy.classList.remove("done"); copy.querySelector("span").textContent = "Copy"; toast.classList.remove("on"); }, 1800);
     });
 
+    /* ── Books and the resume download when clicked; a short message says so ── */
+    let dlT = 0;
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest?.("a[download][data-book]"); if (!a) return;
+      const t = toastEl(); t.textContent = "Downloading " + a.dataset.book; t.classList.add("on");
+      clearTimeout(dlT); dlT = setTimeout(() => t.classList.remove("on"), 2200);
+    }, on);
+
     /* ── Reveal on scroll ── */
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }

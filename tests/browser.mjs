@@ -191,6 +191,29 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   assert.match(await page.textContent('#acts [data-act="copy"]'), /Copied/);
   await page.keyboard.press("Escape"); await page.waitForTimeout(800);
   assert.ok(await page.isHidden("#acts"), "Escape brings the address back");
+
+  // books: the cover and the button download the book (a real file, served), and a message says so
+  await page.goto(BASE + "/books/", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+  const books = await page.$$eval(".bk", (els) => els.map((b) => ({ cover: b.querySelector("a.bk-art[download]")?.getAttribute("href"), button: b.querySelector(".bk-get a[download]")?.getAttribute("href") })));
+  assert.ok(books.length >= 2 && books.every((b) => b.cover && b.cover === b.button), "every book's cover and button download it " + JSON.stringify(books));
+  for (const b of books) assert.equal((await page.request.get(BASE + b.cover)).status(), 200, b.cover + " is served");
+  const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 8000 }), page.click(".bk .bk-get a[download]")]);
+  assert.match(dl.suggestedFilename(), /\.(epub|html)$/, "a click downloads the book file");
+  assert.match(await page.textContent("#toast"), /Downloading/, "a message says it is downloading");
+  assert.equal(new URL(page.url()).pathname, "/books/", "downloading never leaves the page");
+
+  // resume: the page, its PDF, and links to it from Home and Contact
+  await page.goto(BASE + "/resume/", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+  assert.match(await page.textContent(".rv-name"), /Yash Sawarkar/);
+  assert.ok(await page.evaluate(() => document.querySelectorAll(".rv-job").length >= 3), "the resume lists the work");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the resume has no sideways overflow");
+  const pdf = await page.getAttribute(".rv-acts a[download]", "href");
+  const pr = await page.request.get(BASE + pdf);
+  assert.ok(pr.status() === 200 && (await pr.body()).subarray(0, 5).toString() === "%PDF-", "the resume PDF is served");
+  for (const p of ["/", "/contact/"]) {
+    await page.goto(BASE + p, { waitUntil: "networkidle" });
+    assert.ok(await page.$('main a[href="/resume/"]'), "a link to the resume on " + p);
+  }
   await page.close();
 }
 await browser.close();

@@ -1,6 +1,6 @@
 # portfolio -- notes for agents
 
-Yash Sawarkar's portfolio (plain HTML/CSS/ES modules, no build step; work pages by `scripts/work-pages.py`, the Skills cards by `scripts/skills.py`).
+Yash Sawarkar's portfolio (plain HTML/CSS/ES modules, no build step; work pages by `scripts/work-pages.py`, the Skills cards by `scripts/skills.py`, Books by `scripts/books.py`, the resume by `scripts/resume.py` and its PDF by `scripts/resume-pdf.sh`, which prints the page so the two never disagree).
 
 Rules the user set:
 - **Every animation is fluid, like water, and eases in and out.** One ease-in-out curve (`--fluid`/`--out`) and one calm pace (`--fluid-t`); JS motion uses critically damped springs (start from rest, settle without overshoot); anything that moves glides, nothing snaps or jumps. When an element grows, neighbours are pushed smoothly (keeping their gap), rows may wrap and boxes may grow taller, but never overlap and never flicker. Frame-rate independent JS easing (`1 - exp(-dt/τ)`), `prefers-reduced-motion` respected.
@@ -8,7 +8,8 @@ Rules the user set:
 - Hover labels appear on the **right** of their icon. At the screen edge (the reach spheres, back to the top) the icon stays on the right and the name opens out to its left, as on the blog.
 - Client products are never named; no money amounts; optimisations as percentages with Why and How.
 - Tech logos are the brands' real full-colour logos (never tinted by us); black-only brands use their white dark-mode form.
-- Contact: theyashsawarkar@gmail.com; handle theyashsawarkar everywhere.
+- Contact: theyashsawarkar@gmail.com; handle theyashsawarkar everywhere. The resume carries only these public details (never a phone number or an address) and never names a client or employer.
+- Books download when clicked (the cover and a Download button; files in `assets/books/`). Every scrolling page ends ~74px above the dock (above the reach row on phones).
 - Spatial look: true black, graphite glass, very round, colour only for meaning (plus real brand logos).
 - Glass in `<main>` is tinted, not live-blurred, and top-level cards keep only their lit rim (no deep drop shadow): behind them is only black and the soft light, so it looks the same, and Gecko (Zen) re-blurred and redrew them every frame (trips fell to ~35 fps). Only what floats over content (dock, tips, menus, toast) uses `backdrop-filter`. Measure Zen in a headless sway with a throwaway profile over WebDriver BiDi (`--remote-debugging-port`), and capture with grim: Gecko's own screenshots leave out backdrop blur.
 

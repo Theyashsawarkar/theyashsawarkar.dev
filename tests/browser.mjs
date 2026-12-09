@@ -62,7 +62,9 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
     // the latest click wins: a second tab clicked during a trip is where you land, and the pill ends on it
     const t = page.locator("nav.dock .tabs:not(.pill-ink) a"), second = await t.last().getAttribute("href");
     await t.nth(1).click(); await page.waitForTimeout(200); await t.last().click();
-    await page.waitForFunction((h) => location.pathname === h && !document.documentElement.classList.contains("leaving"), second, { timeout: 6000, polling: 100 });
+    const landed = await page.waitForFunction((h) => location.pathname === h && !document.documentElement.classList.contains("leaving"), second, { timeout: 6000, polling: 100 }).then(() => true, () => false);
+    if (!landed) assert.fail("the latest click never landed " + JSON.stringify(await page.evaluate(() => ({ path: location.pathname, cls: document.documentElement.className,
+      on: document.querySelector("nav.dock .tabs:not(.pill-ink) a.on")?.getAttribute("href"), h1: document.querySelector("main h1")?.textContent?.slice(0, 40), main: document.getElementById("main")?.childElementCount }))) + " want " + second);
     await page.waitForTimeout(2200);
     const end = await page.evaluate(() => { const on = document.querySelector("nav.dock .tabs:not(.pill-ink) a.on"), p = document.querySelector("nav.dock .dock-pill");
       return { path: location.pathname, fit: on && p ? Math.round(Math.abs(on.getBoundingClientRect().left - p.getBoundingClientRect().left)) : -1 }; });

@@ -35,5 +35,5 @@ jobs:
           # only what the browser loads: pages, assets, scripts and styles
           aws s3 sync . "s3://$BUCKET/$host/" --delete \
             --exclude "*" --include "index.html" --include "assets/*" --include "src/*" \
-            --include "skills/*" --include "work/*" --include "projects/*" --include "contact/*" --include "blog/*" --include "books/*" --include "what-i-do/*"
+            --include "skills/*" --include "work/*" --include "projects/*" --include "contact/*" --include "blog/*" --include "books/*" --include "resume/*" --include "what-i-do/*"
           aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/$host/*" --query Invalidation.Id --output text

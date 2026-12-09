@@ -49,22 +49,21 @@ EXPERIENCE = [
      ]},
 ]
 
-# products I made and run, each name linked
-# products I made and run: what each is, why, and the numbers; each name linked
+# products I made and run: what each is, why, and the numbers; the site's address beside each name
 PRODUCTS = [
     {"what": "Vayu", "href": "https://vayu.theyashsawarkar.dev/", "meta": "Open source · since Jun 2026",
      "points": [
-         "A keyboard-driven Linux desktop built from 37 open-source tools, rebuilt on any machine with one command.",
-         "Each tool ships as its own product: repo, website, logo and versioned release.",
+         "A keyboard-driven Linux desktop of 37 tools I built and open-sourced, each with its own repo, website and versioned release; one command rebuilds it on any machine.",
+         "Ekatva is its hub, connecting the phone to the laptop: SMS, calls, files and clipboard, end-to-end encrypted, from any network.",
          "MCP servers let AI agents read mail, drive a real browser and request root, each step behind user approval.",
      ]},
     {"what": "Sārathi", "href": "https://sarathi.theyashsawarkar.dev/", "meta": "Open source · v0.3",
      "points": [
          "An AI life planner: plans each day from goals, calendar and feedback, and re-plans every night at 23:00.",
          "Chat and voice (local Whisper and Piper), an Android app with widgets, and two-way Google Calendar sync.",
-         "Tracks money, training (71 exercises) and habits; runs on Gemini with fallbacks and a daily cost cap.",
+         "Tracks money, training (150+ exercises) and habits; its AI falls back across models and stays under a daily cost cap.",
      ]},
-    {"what": "Sambandh", "href": "https://sambandh.app/", "meta": "Live · early access",
+    {"what": "Sambandh", "href": "https://sambandh.app/", "meta": "Live · since Dec 2026",
      "points": [
          "A link-building service with its own software: finds the right sites, runs the outreach, keeps every link live.",
          "Serverless from day one: static site on S3 and CloudFront, API on Cloudflare Workers and D1.",
@@ -76,21 +75,21 @@ WRITING = [
     ("Kubernetes, Hands-On", "/books/", "a hands-on book, in progress"),
     ("Blog", "https://blogs.theyashsawarkar.dev/", "engineering notes"),
 ]
-EDUCATION = [("BE, Aeronautical Engineering", "Priyadarshini College of Engineering", "Class of 2023")]
+EDUCATION = [("BE, Aeronautical Engineering", "Priyadarshini College of Engineering, Nagpur", "2023")]
 
 # by kind: a language is a language, a database a database, a practice a practice. An item may carry a detail
 # (shown small after it on screen, in brackets on paper). Learning is drawn apart (dashed).
 SKILLS = [
-    ("Languages", ["TypeScript", "JavaScript", "SQL", "Go", "Python", "Dart"]),
-    ("Backend", ["Node.js", "Express", "tRPC", "REST APIs"]),
-    ("Frontend", ["React", "Next.js", "TanStack Router", "Tailwind CSS", "Vite"]),
+    ("Languages", ["TypeScript", "JavaScript", "SQL", "Go", "Python", "C++", "Dart"]),
+    ("Backend", ["Node.js", "Express", "REST APIs", "GraphQL", "gRPC", "tRPC"]),
+    ("Frontend", ["React", "Next.js", "TanStack Router", "Tailwind CSS", "Sass/SCSS", "Vite"]),
     ("Mobile", ["React Native", "Expo", "Flutter"]),
-    ("Databases", ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "pgvector", "BigQuery", "Firebase"]),
+    ("Databases", ["PostgreSQL", "Supabase", "Neon", "MySQL", "SQLite", "MongoDB", "Cassandra", "Redis", "pgvector", "Pinecone", "BigQuery", "Firebase"]),
     ("ORMs and ODMs", ["Prisma", "Sequelize", "Drizzle ORM", "Mongoose"]),
     ("Cloud and DevOps", ["AWS", "GCP", "Docker", "GitHub Actions", "Nginx", "Caddy", "Cloudflare"]),
     ("Observability", ["Sentry", "Prometheus", "Grafana", "SigNoz"]),
     ("Payments", ["Stripe", "Razorpay", "PayU", "App Store and Google Play billing"]),
-    ("AI", ["LangChain", "LangGraph", "Gemini API", "Claude API", "OpenRouter", "Embeddings and RAG", "MCP servers"]),
+    ("AI", ["LangChain", "LangGraph", "LangSmith", "LangServe", "Gemini API", "Claude API", "OpenRouter", "Embeddings and RAG", "MCP servers"]),
     ("Practices", ["TDD", "AI-driven development", "Event-driven design", "Caching", "Architecture decision records", "Security reviews"]),
     ("Learning", ["System design", "Kubernetes", "Rust"]),
 ]
@@ -110,6 +109,17 @@ def link(text, href):
     return f'<a href="{E(href)}"{away}>{E(text)}</a>'
 
 
+GLOBE = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+GO = '<path d="M7 17 17 7M9 7h8v8"/>'
+
+
+def site_pill(href):
+    """A product's address as a small glass pill: globe, the domain, an arrow that nudges on hover."""
+    domain = href.split("://", 1)[-1].rstrip("/")
+    return (f'<a class="rv-url" href="{E(href)}" target="_blank" rel="noopener" aria-label="{E(domain)} (opens in a new tab)">'
+            f'{icon(GLOBE, 13)}<span>{E(domain)}</span><span class="rv-go" aria-hidden="true">{icon(GO, 12)}</span></a>')
+
+
 def page():
     # on screen: round icons that open their name; the PDF: the same icons, linked; printed on paper: the handles
     contact = "".join(f'<li><a href="{E(h)}"{"" if h.startswith("mailto") else " target=\"_blank\" rel=\"noopener\""} aria-label="{E(n)}: {E(t)}" style="--b:{c}">'
@@ -121,10 +131,10 @@ def page():
       <ul>{"".join(f"<li>{E(p)}</li>" for p in j["points"])}</ul>
     </article>''' for j in EXPERIENCE)
     oss = "".join(f'''<article class="rv-job">
-      <header><h3>{link(p["what"], p["href"])}</h3><span class="rv-when">{E(p["meta"])}</span></header>
+      <header><h3>{E(p["what"])}</h3>{site_pill(p["href"])}<span class="rv-when">{E(p["meta"])}</span></header>
       <ul>{"".join(f"<li>{E(x)}</li>" for x in p["points"])}</ul>
     </article>''' for p in PRODUCTS)
-    edu = "".join(f'<div class="rv-edu"><b>{E(d)}</b><span>{E(c)}</span><span class="rv-when">{E(y)}</span></div>' for d, c, y in EDUCATION)
+    edu = "".join(f'<div class="rv-edu"><b>{E(d)}, {E(y)}</b><span>{E(c)}</span></div>' for d, c, y in EDUCATION)
     writing = "".join(f'<li><b>{link(n, h)}</b>, {E(d)}</li>' for n, h, d in WRITING)
     def chip(x):
         if isinstance(x, tuple):

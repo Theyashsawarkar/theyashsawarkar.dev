@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Prints /resume/?pdf to assets/yash-sawarkar-resume.pdf (the page's print styles: white A4; ?pdf shows the contact links as
-# linked icons, where a printout on paper shows the handles), so the PDF and the page
-# never disagree. Rerun after scripts/resume.py. Needs node and any Chromium-based browser (CHROME= to pick one).
+# Prints /resume/?pdf to assets/yash-sawarkar-resume.pdf with the page's print styles (white A4), so the PDF and a printed
+# copy look the same; ?pdf points the site's own links at theyashsawarkar.dev, so every link works from the file. Rerun after scripts/resume.py. Needs node and any Chromium-based browser (CHROME= to pick one).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 scripts/resume.py

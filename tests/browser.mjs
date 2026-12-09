@@ -65,7 +65,9 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
     const landed = await page.waitForFunction((h) => location.pathname === h && !document.documentElement.classList.contains("leaving"), second, { timeout: 6000, polling: 100 }).then(() => true, () => false);
     if (!landed) assert.fail("the latest click never landed " + JSON.stringify(await page.evaluate(() => ({ path: location.pathname, cls: document.documentElement.className,
       on: document.querySelector("nav.dock .tabs:not(.pill-ink) a.on")?.getAttribute("href"), h1: document.querySelector("main h1")?.textContent?.slice(0, 40), main: document.getElementById("main")?.childElementCount }))) + " want " + second);
-    await page.waitForTimeout(2200);
+    // the pill settles on a spring; slow engines take longer, so wait until it fits (or 5 s)
+    await page.waitForFunction(() => { const on = document.querySelector("nav.dock .tabs:not(.pill-ink) a.on"), p = document.querySelector("nav.dock .dock-pill");
+      return on && p && Math.abs(on.getBoundingClientRect().left - p.getBoundingClientRect().left) <= 2; }, null, { timeout: 5000, polling: 100 }).catch(() => {});
     const end = await page.evaluate(() => { const on = document.querySelector("nav.dock .tabs:not(.pill-ink) a.on"), p = document.querySelector("nav.dock .dock-pill");
       return { path: location.pathname, fit: on && p ? Math.round(Math.abs(on.getBoundingClientRect().left - p.getBoundingClientRect().left)) : -1 }; });
     assert.ok(end.path === second && end.fit <= 2, "the latest click wins and the pill ends on its tab " + JSON.stringify(end));

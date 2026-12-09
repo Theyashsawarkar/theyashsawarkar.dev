@@ -773,12 +773,13 @@ function mount() {
         const act = b.dataset.act;
         if (act === "back") return close();
         if (act === "copy") {
-          try { await navigator.clipboard.writeText(EMAIL); } catch { const ta = Object.assign(document.createElement("textarea"), { value: EMAIL }); document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+          try { await navigator.clipboard.writeText(EMAIL); } catch { const ta = Object.assign(document.createElement("textarea"), { value: EMAIL }); document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); b.focus({ preventScroll: true }); }
           b.classList.add("done"); label(b, "Copied"); clearTimeout(busy); busy = setTimeout(() => reset(b), 1600);
         }
         if (act === "app") { b.classList.add("busy"); label(b, "Opening…"); clearTimeout(busy); busy = setTimeout(() => reset(b), 2200); }
       });
-      morph.addEventListener("keydown", (e) => { if (e.key === "Escape" && morph.classList.contains("open")) { e.preventDefault(); e.stopPropagation(); close(); } });
+      // Escape closes it wherever focus is (Safari doesn't focus a clicked button, and the copy fallback moves focus away)
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && morph.classList.contains("open")) { e.preventDefault(); e.stopPropagation(); close(); } }, on);
     }
   }
 }

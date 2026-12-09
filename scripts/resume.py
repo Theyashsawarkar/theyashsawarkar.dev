@@ -126,8 +126,8 @@ def page():
     contact = "".join(f'<li><a href="{E(h)}"{"" if h.startswith("mailto") else " target=\"_blank\" rel=\"noopener\""} aria-label="{E(n)}: {E(t)}" style="--b:{c}">'
                       f'{icon(p)}'
                       f'<span class="lb" aria-hidden="true">{E(n)}</span><span class="rv-addr">{E(t)}</span></a></li>' for n, c, t, h, p in CONTACT)
-    role = (f'<div class="rv-co"><h3>{E(ROLE["title"])}<span class="rv-at"> · {E(ROLE["company"])}</span></h3>'
-            f'<span class="rv-when">{E(ROLE["when"])} · {E(ROLE["length"])}</span></div>')
+    role = (f'<div class="rv-co"><h3>{E(ROLE["title"])}<span class="rv-at"> · {E(ROLE["company"])}</span>'
+            f'<span class="rv-yrs">{E(ROLE["length"])}</span></h3><span class="rv-when">{E(ROLE["when"])}</span></div>')
     jobs = role + "".join(f'''<article class="rv-job rv-proj">
       <header><h4>{link(j["what"], j["href"])}</h4><span class="rv-when">{E(j["when"])} · <span class="st st-{j["state"][0]}">{E(j["state"][1])}</span></span></header>
       <p class="rv-role">{E(j["role"])}</p>

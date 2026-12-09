@@ -596,7 +596,11 @@ function mount() {
 
     $("[data-print]")?.addEventListener("click", () => print(), on);
     // the resume's contact icons get the nav's gliding lens
-    const rvc = $(".rv-contact"); if (rvc) glide(rvc, $$("a", rvc));
+    const rvc = $(".rv-contact");
+    if (rvc) {
+      $$(".lb", rvc).forEach((lb) => lb.style.setProperty("--lw", Math.ceil(lb.scrollWidth) + 1 + "px"));   // names open to their exact width
+      glide(rvc, $$("a", rvc), { colour: (a) => getComputedStyle(a).getPropertyValue("--b").trim() || "#f4f4f2" });
+    }
 
     /* ── Reveal on scroll ── */
     const io = new IntersectionObserver((es) => es.forEach((e) => {

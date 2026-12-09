@@ -1530,26 +1530,44 @@ a.bk-art{color:inherit;cursor:pointer}
 .rv-head .cat{display:block;margin-bottom:14px}
 .rv-acts{justify-content:flex-start;margin-top:30px}
 .rv-sheet{margin-top:70px;border-radius:var(--r-panel);padding:56px 60px 60px;display:flex;flex-direction:column;gap:30px}
-.rv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+.rv-top{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .rv-name{font:400 46px/1 var(--serif);letter-spacing:-.02em;margin:0}
 .rv-title{margin:8px 0 0;color:var(--ink2);font-size:16px}
-/* the contact links are round icons; the name rises under each as you point (the PDF prints the addresses) */
-.rv-contact{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
-.rv-contact a{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.08);transition:background .5s var(--fluid),color .5s var(--fluid),transform .7s var(--fluid)}
-.rv-contact{position:relative}
-.rv-contact a{z-index:1}
-.rv-contact a:hover,.rv-contact a:focus-visible{background:#f4f4f2;color:#000}
-/* with a mouse, the nav's lens glides from icon to icon instead (glide() in app.js), tinting the one you point at */
-.rv-contact .glide-lens{z-index:0;--lc:#f4f4f2}
-.rv-contact.gliding a:hover{background:transparent;color:var(--ink)}
-.rv-contact a::after{content:attr(data-l);position:absolute;top:calc(100% + 9px);left:50%;translate:-50% 4px;font:500 11.5px var(--sans);white-space:nowrap;padding:5px 10px;
-  border-radius:999px;background:rgba(30,31,36,.92);border:1px solid rgba(255,255,255,.1);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .45s var(--fluid),translate .6s var(--fluid)}
-.rv-contact a:hover::after,.rv-contact a:focus-visible::after{opacity:1;translate:-50% 0}
+/* the contact links are round icons; pointing at one opens its name beside it in its own colour, and the nav's lens
+   glides to it (glide() in app.js), as in the nav. The PDF prints the addresses instead. */
+.rv-contact{position:relative;list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.rv-contact a{position:relative;z-index:1;height:42px;padding:0 11.5px;border-radius:999px;display:inline-flex;align-items:center;gap:0;color:var(--ink2);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  transition:gap var(--fluid-t) var(--fluid),padding var(--fluid-t) var(--fluid),color .6s var(--fluid),background .6s var(--fluid),border-color .6s var(--fluid)}
+.rv-contact a svg{flex:none}
+.rv-contact .lb{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font:500 13.5px/1 var(--sans);transition:max-width var(--fluid-t) var(--fluid),opacity .5s var(--fluid)}
+.rv-contact a:hover,.rv-contact a.hot,.rv-contact a:focus-visible{gap:8px;padding-right:16px;color:color-mix(in oklch,var(--b) 70%,#fff);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.rv-contact a:hover .lb,.rv-contact a.hot .lb,.rv-contact a:focus-visible .lb{max-width:var(--lw,90px);opacity:1}
+.rv-contact a:hover,.rv-contact a:hover .lb,.rv-contact a.hot,.rv-contact a.hot .lb{transition-delay:.2s}
+.rv-contact .glide-lens{z-index:0}
+.rv-contact.gliding a.hot{background:transparent;border-color:transparent}
 .rv-addr{display:none}
-.rv-acts .pill svg{flex:none}
-.rv-summary{margin:0;color:var(--ink2);font-size:16.5px;line-height:1.65;max-width:78ch;padding-top:26px;border-top:1px solid var(--rim)}
-.rv-cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px}
+
+/* Download and Print, a contrasting pair: as you point, the icon's tip stretches over the whole label, slowly, and the
+   label turns to its colour; then the icon moves (the arrow drops into the tray, the page rises out of the printer) */
+.tipx{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;height:50px;padding:0 8px 0 24px;border:0;border-radius:999px;
+  background:#f4f4f2;color:#000;font:600 14.5px/1 var(--sans);cursor:pointer;transition:transform .9s var(--fluid)}
+/* the label inverts exactly where the tip covers it, letter by letter, as the tip passes */
+.tipx span{color:#f4f4f2;mix-blend-mode:difference}
+.tipx i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#000;color:#f4f4f2;flex:none;font-style:normal}
+.tipx i svg{display:block}
+.tipx::before{content:"";position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:999px;background:#000;z-index:-1;transition:width 1.2s var(--fluid)}
+.tipx:hover::before,.tipx:focus-visible::before{width:calc(100% - 16px)}
+.tipx:hover i svg,.tipx:focus-visible i svg{animation:tip-drop 1.5s 1s var(--fluid) both}
+.tipx.dark{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tipx.dark i{background:#f4f4f2;color:#000}
+.tipx.dark::before{background:#f4f4f2}
+.tipx.dark:hover i svg,.tipx.dark:focus-visible i svg{animation-name:tip-rise}
+.tipx:active{transform:scale(.97)}
+@keyframes tip-drop{0%{transform:translateY(0);opacity:1}42%{transform:translateY(12px);opacity:0}43%{transform:translateY(-12px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes tip-rise{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tipx i svg{animation:none !important}}
+.rv-cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px;padding-top:30px;border-top:1px solid var(--rim)}
 .rv-main,.rv-side{display:flex;flex-direction:column;gap:34px}
 .rv-h{font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 18px}
 .rv-job + .rv-job{margin-top:26px}
@@ -1581,11 +1599,10 @@ a.bk-art{color:inherit;cursor:pointer}
   .rv-sheet{margin:0;padding:0;background:none !important;border:0 !important;box-shadow:none !important;gap:16px;border-radius:0}
   .rv-top{display:grid;grid-template-columns:1fr auto;gap:20px}
   .rv-name{font-size:38px;color:#000}.rv-title{font-size:14px;color:#444;margin-top:5px}
-  .rv-contact{display:grid;gap:3px;text-align:right;font:500 10px/1.4 var(--mono)}
-  .rv-contact a{width:auto;height:auto;display:block;background:none;border:0;border-radius:0}.rv-contact a svg,.rv-contact a::after{display:none}.rv-addr{display:inline}
+  .rv-contact{display:grid;gap:3px;text-align:right;justify-content:end;font:500 10px/1.4 var(--mono)}
+  .rv-contact a{width:auto;height:auto;padding:0;display:block;background:none;border:0;border-radius:0}.rv-contact a svg,.rv-contact .lb,.rv-contact .glide-lens{display:none}.rv-addr{display:inline}
   .rv-contact a,.rv-job h3 a,.rv-line b a,.rv-list b a{color:#16171a}
-  .rv-summary{font-size:12px;line-height:1.55;color:#2b2d31;padding-top:12px;border-top:1px solid #d9d9d6}
-  .rv-cols{gap:28px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+    .rv-cols{gap:28px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);padding-top:14px;border-top:1px solid #d9d9d6}
   .rv-main,.rv-side{gap:22px}
   .rv-h{font-size:9px;color:#6b6e75;margin-bottom:11px}
   .rv-job{break-inside:avoid}.rv-job + .rv-job{margin-top:16px}

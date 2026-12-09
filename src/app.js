@@ -594,6 +594,8 @@ function mount() {
       clearTimeout(dlT); dlT = setTimeout(() => t.classList.remove("on"), 2200);
     }, on);
 
+    $("[data-print]")?.addEventListener("click", () => print(), on);
+
     /* ── Reveal on scroll ── */
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }

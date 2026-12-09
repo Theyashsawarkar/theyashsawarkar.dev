@@ -12,13 +12,14 @@ spec = importlib.util.spec_from_file_location("wp", ROOT / "scripts/work-pages.p
 wp = importlib.util.module_from_spec(spec); spec.loader.exec_module(wp)
 
 PDF = "/assets/yash-sawarkar-resume.pdf"
+# (name shown on hover, the address printed in the PDF, link, icon)
 CONTACT = [
-    ("theyashsawarkar@gmail.com", "mailto:theyashsawarkar@gmail.com"),
-    ("theyashsawarkar.dev", "https://theyashsawarkar.dev/"),
-    ("github.com/Theyashsawarkar", "https://github.com/Theyashsawarkar"),
-    ("linkedin.com/in/yash-sawarkar", "https://www.linkedin.com/in/yash-sawarkar-2b6890396/"),
-    ("x.com/theyashsawarkar", "https://x.com/theyashsawarkar"),
-    ("blogs.theyashsawarkar.dev", "https://blogs.theyashsawarkar.dev/"),
+    ("Email", "theyashsawarkar@gmail.com", "mailto:theyashsawarkar@gmail.com", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'),
+    ("Website", "theyashsawarkar.dev", "https://theyashsawarkar.dev/", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+    ("GitHub", "github.com/Theyashsawarkar", "https://github.com/Theyashsawarkar", '<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.7 0C5.7 1.1 4.6 1.4 4.6 1.4a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 3 8.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V21"/>'),
+    ("LinkedIn", "linkedin.com/in/yash-sawarkar", "https://www.linkedin.com/in/yash-sawarkar-2b6890396/", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'),
+    ("X", "x.com/theyashsawarkar", "https://x.com/theyashsawarkar", '<path d="M4 4l16 16M20 4 4 20"/>'),
+    ("Blog", "blogs.theyashsawarkar.dev", "https://blogs.theyashsawarkar.dev/", '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>'),
 ]
 SUMMARY = ("Full-stack developer who takes products from a client's business idea to production: APIs and payments, "
            "web and mobile apps, cloud and CI, and generative AI that earns its place. 1,774 commits across three client "
@@ -65,8 +66,8 @@ SKILLS = [
     ("Web", "TypeScript, React, Next.js, Tailwind CSS, Vite"),
     ("Mobile", "React Native, Expo, Flutter"),
     ("Cloud and DevOps", "AWS, Docker, GitHub Actions, Nginx, Cloudflare, Kubernetes (learning)"),
-    ("System design", "Event-driven services, queues, caching, decision records"),
-    ("Generative AI", "Gemini, Claude, OpenRouter, embeddings, RAG"),
+    ("System design", "Event-driven services, Queues, Caching, Decision records"),
+    ("Generative AI", "Gemini, Claude, OpenRouter, Embeddings, RAG"),
     ("AI agents", "MCP servers, Go, Rust"),
 ]
 
@@ -79,7 +80,10 @@ def link(text, href):
 
 
 def page():
-    contact = "".join(f"<li>{link(t, h)}</li>" for t, h in CONTACT)
+    # on screen: round icons that show their name; printed: the addresses themselves
+    contact = "".join(f'<li><a href="{E(h)}"{"" if h.startswith("mailto") else " target=\"_blank\" rel=\"noopener\""} aria-label="{E(n)}: {E(t)}" data-l="{E(n)}">'
+                      f'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+                      f'<span class="rv-addr">{E(t)}</span></a></li>' for n, t, h, p in CONTACT)
     jobs = "".join(f'''<article class="rv-job">
       <header><h3>{link(j["what"], j["href"])}</h3><span class="rv-when">{E(j["when"])} · <span class="st st-{j["state"][0]}">{E(j["state"][1])}</span></span></header>
       <p class="rv-role">{E(j["role"])}</p>
@@ -87,12 +91,12 @@ def page():
     </article>''' for j in EXPERIENCE)
     oss = "".join(f'<p class="rv-line"><b>{link(n, h)}</b> {E(d)}</p>' for n, h, d in OPEN_SOURCE)
     writing = "".join(f'<li><b>{link(n, h)}</b>, {E(d)}</li>' for n, h, d in WRITING)
-    skills = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in SKILLS)
+    skills = "".join(f'<div><dt>{E(k)}</dt><dd>{"".join(f"<span>{E(x.strip())}</span>" for x in v.split(","))}</dd></div>' for k, v in SKILLS)
     return f'''<header class="p-head rv-head">
   <span class="cat">Resume</span>
   <h1 class="big">Yash <em>Sawarkar.</em></h1>
   <p class="lede">Full-stack developer: APIs, apps, cloud and AI, from a client's idea to production.</p>
-  <div class="cta rv-acts"><a class="go" href="{PDF}" download data-book="the resume">Download PDF <i>{DOWN}</i></a><a class="pill glass" href="/contact/">Say hello</a></div>
+  <div class="cta rv-acts"><a class="go" href="{PDF}" download data-book="the resume">Download PDF <i>{DOWN}</i></a><button class="pill glass" type="button" data-print><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1.5"/></svg>Print</button></div>
 </header>
 <article class="rv-sheet glass reveal" aria-label="Resume">
   <div class="rv-top">

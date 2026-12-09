@@ -60,7 +60,7 @@ def book(b):
     nums = "".join(f'<span><b>{E(n)}</b><small>{E(t)}</small></span>' for n, t in b["nums"])
     parts = "".join(f"<li>{E(p)}</li>" for p in b["parts"])
     return f'''<article class="bk glass lit reveal">
-  <a class="bk-art {b["art"]}" href="{href}" download data-book="{E(name)}" aria-label="Download {E(name)} ({E(b["kind"])}, {sz})"><div class="bk-3d"><img class="bk-cover" src="/assets/books/{b["cover"]}.jpg" alt="" width="900" height="1350" loading="lazy" decoding="async"><div class="bk-pages"></div></div><span class="bk-dl" aria-hidden="true">{DOWN} Download</span></a>
+  <a class="bk-art {b["art"]}" href="{href}" download data-book="{E(name)}" aria-label="Download {E(name)} ({E(b["kind"])}, {sz})"><div class="bk-3d"><img class="bk-cover" src="/assets/books/{b["cover"]}.jpg" alt="" width="900" height="1350" loading="lazy" decoding="async"><div class="bk-pages"></div></div></a>
   <div class="bk-body">
     <span class="cat">{E(b["format"])} · <span class="st st-{st}">{E(label)}</span></span>
     <h2>{E(b["title"])} <em>{E(b["em"])}</em></h2>
@@ -73,7 +73,7 @@ def book(b):
 
 
 def page():
-    steps = "".join(f'<li class="reveal"><span class="sn">{i:02d}</span><span class="si glass">{ic(p)}</span><b>{E(t)}</b><p>{E(d)}</p></li>'
+    steps = "".join(f'<li class="reveal" style="--n:{i - 1}"><span class="sn">{i:02d}</span><span class="si glass">{ic(p)}</span><b>{E(t)}</b><p>{E(d)}</p></li>'
                     for i, (t, d, p) in enumerate(STEPS, 1))
     return f'''<header class="p-head"><h1 class="big">Books I write <em>to learn.</em></h1>
 <p class="lede">When I want to really understand something, I make a book of it: concept first, diagrams everywhere, built to be read on my phone in Vāgdevī, the reader I made.</p></header>

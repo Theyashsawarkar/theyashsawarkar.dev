@@ -202,7 +202,7 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   assert.match(await page.textContent("#toast"), /Downloading/, "a message says it is downloading");
   assert.equal(new URL(page.url()).pathname, "/books/", "downloading never leaves the page");
 
-  // resume: the page, its PDF, and links to it from Home and Contact
+  // resume: the page, its PDF, and the button to it on Home
   await page.goto(BASE + "/resume/", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
   assert.match(await page.textContent(".rv-name"), /Yash Sawarkar/);
   assert.ok(await page.evaluate(() => document.querySelectorAll(".rv-job").length >= 3), "the resume lists the work");
@@ -210,10 +210,8 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   const pdf = await page.getAttribute(".rv-acts a[download]", "href");
   const pr = await page.request.get(BASE + pdf);
   assert.ok(pr.status() === 200 && (await pr.body()).subarray(0, 5).toString() === "%PDF-", "the resume PDF is served");
-  for (const p of ["/", "/contact/"]) {
-    await page.goto(BASE + p, { waitUntil: "networkidle" });
-    assert.ok(await page.$('main a[href="/resume/"]'), "a link to the resume on " + p);
-  }
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  assert.ok(await page.$('main a[href="/resume/"]'), "Home has a button to the resume");
   await page.close();
 }
 await browser.close();

@@ -50,16 +50,29 @@ EXPERIENCE = [
 ]
 
 # products I made and run, each name linked
+# products I made and run: what each is, why, and the numbers; each name linked
 PRODUCTS = [
-    ("Vayu", "https://vayu.theyashsawarkar.dev/",
-     "Keyboard-driven Linux desktop of 37 open-source tools, with MCP servers that let AI agents act safely."),
-    ("Sārathi", "https://sarathi.theyashsawarkar.dev/",
-     "Open-source AI life planner that plans, tracks and re-plans each day, by chat and voice."),
-    ("Sambandh", "https://sambandh.app/",
-     "Backlink service that automates outreach and monitors every link; live in early access."),
+    {"what": "Vayu", "href": "https://vayu.theyashsawarkar.dev/", "meta": "Open source · since Jun 2026",
+     "points": [
+         "A keyboard-driven Linux desktop built from 37 open-source tools, rebuilt on any machine with one command.",
+         "Each tool ships as its own product: repo, website, logo and versioned release.",
+         "MCP servers let AI agents read mail, drive a real browser and request root, each step behind user approval.",
+     ]},
+    {"what": "Sārathi", "href": "https://sarathi.theyashsawarkar.dev/", "meta": "Open source · v0.3",
+     "points": [
+         "An AI life planner: plans each day from goals, calendar and feedback, and re-plans every night at 23:00.",
+         "Chat and voice (local Whisper and Piper), an Android app with widgets, and two-way Google Calendar sync.",
+         "Tracks money, training (71 exercises) and habits; runs on Gemini with fallbacks and a daily cost cap.",
+     ]},
+    {"what": "Sambandh", "href": "https://sambandh.app/", "meta": "Live · early access",
+     "points": [
+         "A link-building service with its own software: finds the right sites, runs the outreach, keeps every link live.",
+         "Serverless from day one: static site on S3 and CloudFront, API on Cloudflare Workers and D1.",
+         "Next: a React client portal and an Expo phone app on one shared API.",
+     ]},
 ]
 WRITING = [
-    ("AWS, Understood", "/books/", "a book on how AWS fits together, with 45 diagrams"),
+    ("AWS, Understood", "/books/", "a 45-diagram guide to how AWS fits together"),
     ("Kubernetes, Hands-On", "/books/", "a hands-on book, in progress"),
     ("Blog", "https://blogs.theyashsawarkar.dev/", "engineering notes"),
 ]
@@ -107,7 +120,10 @@ def page():
       <p class="rv-role">{E(j["role"])}</p>
       <ul>{"".join(f"<li>{E(p)}</li>" for p in j["points"])}</ul>
     </article>''' for j in EXPERIENCE)
-    oss = "".join(f'<p class="rv-line"><b>{link(n, h)}</b> {E(d)}</p>' for n, h, d in PRODUCTS)
+    oss = "".join(f'''<article class="rv-job">
+      <header><h3>{link(p["what"], p["href"])}</h3><span class="rv-when">{E(p["meta"])}</span></header>
+      <ul>{"".join(f"<li>{E(x)}</li>" for x in p["points"])}</ul>
+    </article>''' for p in PRODUCTS)
     edu = "".join(f'<div class="rv-edu"><b>{E(d)}</b><span>{E(c)}</span><span class="rv-when">{E(y)}</span></div>' for d, c, y in EDUCATION)
     writing = "".join(f'<li><b>{link(n, h)}</b>, {E(d)}</li>' for n, h, d in WRITING)
     def chip(x):

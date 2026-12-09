@@ -69,11 +69,12 @@ SKILLS = [
     ("Mobile", ["React Native", "Expo", "Flutter"]),
     ("Databases", ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "pgvector", "BigQuery", "Firebase"]),
     ("ORMs and ODMs", ["Prisma", "Sequelize", "Drizzle ORM", "Mongoose"]),
-    ("Cloud and DevOps", [("AWS", "EC2 · S3 · Lambda · CloudFront · MediaConvert · EventBridge"), ("GCP", "BigQuery · Firebase"), "Docker", "GitHub Actions", "Nginx", "Cloudflare"]),
+    ("Cloud and DevOps", [("AWS", "EC2 · S3 · Lambda · CloudFront · MediaConvert · EventBridge"), ("GCP", "BigQuery · Firebase"), "Docker", "GitHub Actions", "Nginx", "Caddy", "Cloudflare"]),
+    ("Observability", ["Sentry", "Prometheus", "Grafana", "SigNoz"]),
     ("Payments", ["Stripe", "Razorpay", "PayU", "App Store and Google Play billing"]),
     ("AI", ["LangChain", "LangGraph", "Gemini API", "Claude API", "OpenRouter", "Embeddings and RAG", "MCP servers"]),
     ("Practices", ["Event-driven design", "Caching", "Architecture decision records", "Security reviews", "Integration tests"]),
-    ("Learning", ["Kubernetes", "Rust"]),
+    ("Learning", ["System design", "Kubernetes", "Rust"]),
 ]
 
 DOWN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg>'

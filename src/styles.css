@@ -1730,3 +1730,17 @@ button.tipx,a.tipx{cursor:pointer}
   .rv-skills dd{margin-top:0}.rv-skills dd span{font-size:10.2px;line-height:1.4}
   .rv-edu{grid-template-columns:1fr}.rv-edu b{font:600 11.5px/1.3 var(--sans)}
 }
+
+/* ── Home: the three buttons float in one glass capsule, like the dock. Skills is the white pill; Say hello and Resume
+   sit beside it, and the nav's lens glides to whichever you point at (glide() in app.js). ── */
+.cta-cap{position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;
+  -webkit-backdrop-filter:blur(30px) saturate(165%) !important;backdrop-filter:blur(30px) saturate(165%) !important}
+.cta-cap .go{position:relative;z-index:1}
+.cta-sep{width:1px;height:22px;background:rgba(255,255,255,.1);margin:0 5px;flex:none}
+.cta-it{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px;border-radius:999px;
+  color:var(--ink2);font:500 14.5px var(--sans);transition:color .6s var(--fluid),background-color .6s var(--fluid)}
+.cta-it svg{flex:none}
+.cta-it:hover,.cta-it:focus-visible{color:var(--ink)}
+@media (hover:hover){.cta-cap:not(.gliding) .cta-it:hover{background-color:rgba(244,244,242,.08)}}
+.cta-cap .glide-lens{z-index:0;--lc:#f4f4f2}
+@media (max-width:520px){.cta-it{padding:0 13px;gap:7px;font-size:14px}.cta-cap .go{padding-left:16px}}

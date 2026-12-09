@@ -34,8 +34,11 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   if (name === "desktop") {
     await page.evaluate(() => { window.__alive = 1; });
     const tab = page.locator("nav.dock .tabs:not(.pill-ink) a").first(), href = await tab.getAttribute("href");
-    await tab.click(); await page.waitForTimeout(450);
-    const mid = await page.evaluate(() => ({ leaving: document.documentElement.classList.contains("leaving"), path: location.pathname }));
+    // read the state 400 ms after the click reaches the page (how long Playwright's click takes to return varies)
+    await page.evaluate(() => addEventListener("click", () => setTimeout(() => { window.__mid = { leaving: document.documentElement.classList.contains("leaving"), path: location.pathname }; }, 400), { capture: true, once: true }));
+    await tab.click();
+    await page.waitForFunction(() => window.__mid, null, { timeout: 4000, polling: 50 });
+    const mid = await page.evaluate(() => window.__mid);
     await page.waitForFunction((h) => location.pathname === h && !document.documentElement.classList.contains("leaving"), href, { timeout: 6000, polling: 100 });
     // the pill settles on its tab (polled: headless WebKit steps on 40 ms timers, slower than a screen's frames)
     await page.waitForFunction(() => { const on = document.querySelector("nav.dock .tabs:not(.pill-ink) a.on"), pill = document.querySelector("nav.dock .dock-pill");

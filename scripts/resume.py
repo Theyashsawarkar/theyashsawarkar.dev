@@ -58,6 +58,8 @@ WRITING = [
     ("Kubernetes, Hands-On", "/books/", "a hands-on web book, in progress"),
     ("The blog", "https://blogs.theyashsawarkar.dev/", "notes from building Vayu and client work"),
 ]
+EDUCATION = [("BE, Aeronautical Engineering", "Priyadarshini College of Engineering", "Class of 2023")]
+
 # by kind: a language is a language, a database a database, a practice a practice. An item may carry a detail
 # (shown small after it on screen, in brackets on paper). Learning is drawn apart (dashed).
 SKILLS = [
@@ -100,6 +102,7 @@ def page():
       <ul>{"".join(f"<li>{E(p)}</li>" for p in j["points"])}</ul>
     </article>''' for j in EXPERIENCE)
     oss = "".join(f'<p class="rv-line"><b>{link(n, h)}</b> {E(d)}</p>' for n, h, d in OPEN_SOURCE)
+    edu = "".join(f'<div class="rv-edu"><b>{E(d)}</b><span>{E(c)}</span><span class="rv-when">{E(y)}</span></div>' for d, c, y in EDUCATION)
     writing = "".join(f'<li><b>{link(n, h)}</b>, {E(d)}</li>' for n, h, d in WRITING)
     def chip(x):
         if isinstance(x, tuple):
@@ -120,6 +123,7 @@ def page():
     <div class="rv-main">
       <section><h2 class="rv-h">Experience</h2>{jobs}</section>
       <section><h2 class="rv-h">Open source</h2>{oss}</section>
+      <section><h2 class="rv-h">Education</h2>{edu}</section>
     </div>
     <aside class="rv-side">
       <section><h2 class="rv-h">Skills</h2><dl class="rv-skills">{skills}</dl></section>

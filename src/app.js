@@ -601,6 +601,8 @@ function mount() {
       document.documentElement.classList.add("pdf");
       $$('.rv-sheet a[href^="/"]').forEach((a) => { a.href = "https://theyashsawarkar.dev" + a.getAttribute("href"); });
     }
+    // fetch the print fonts now, so Print (or Ctrl+P) never prints before they arrive
+    if ($(".rv-sheet") && document.fonts) ["400", "500", "600", "700"].forEach((w) => document.fonts.load(`${w} 10px "Inter Print"`)), document.fonts.load('500 10px "JetBrains Mono Print"');
     const rvc = $(".rv-contact");
     if (rvc) {
       $$(".lb", rvc).forEach((lb) => lb.style.setProperty("--lw", Math.ceil(lb.scrollWidth) + 1 + "px"));   // names open to their exact width

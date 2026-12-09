@@ -4,6 +4,13 @@
 @font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+/* fixed-weight copies for print: Firefox/Zen embeds variable fonts in a saved PDF as Type 3 glyphs, which viewers draw
+   badly; fixed weights embed as real fonts (cut from the same files, so they look the same) */
+@font-face{font-family:"Inter Print";src:url(../assets/fonts/print/inter-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter Print";src:url(../assets/fonts/print/inter-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter Print";src:url(../assets/fonts/print/inter-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Inter Print";src:url(../assets/fonts/print/inter-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"JetBrains Mono Print";src:url(../assets/fonts/print/jetbrains-mono-500.woff2) format("woff2");font-weight:400 800}
 @font-face{font-family:"Tiro Devanagari Sanskrit";src:url(../assets/fonts/tiro-devanagari.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 
 :root{
@@ -1584,6 +1591,9 @@ a.bk-art{color:inherit;cursor:pointer}
 .rv-job li,.rv-list li{position:relative;padding-left:18px;color:var(--ink2);font-size:15px;line-height:1.6}
 .rv-job li::before,.rv-list li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ink3)}
 .rv-line{margin:0;color:var(--ink2);font-size:15px;line-height:1.6}
+.rv-edu{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}
+.rv-edu b{font:400 21px/1.2 var(--serif);color:var(--ink)}.rv-edu span:not(.rv-when){grid-column:1;color:var(--ink2);font-size:14.5px}
+.rv-edu .rv-when{grid-column:2;grid-row:1}
 .rv-line b a,.rv-list b a{color:var(--ink)}
 .rv-skills{margin:0;display:grid;gap:14px}
 .rv-skills dt{font-weight:600;font-size:14px;color:var(--ink)}
@@ -1595,6 +1605,8 @@ a.bk-art{color:inherit;cursor:pointer}
 
 @page{size:A4;margin:0}
 @media print{
+  :root{--sans:"Inter Print","Inter",system-ui,sans-serif;--mono:"JetBrains Mono Print","JetBrains Mono",ui-monospace,monospace}
+  body{font-family:var(--sans)}
   :root{color-scheme:light}
   html,body{background:#fff !important;color:#16171a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{padding:15mm 15mm 12mm !important}
@@ -1605,8 +1617,9 @@ a.bk-art{color:inherit;cursor:pointer}
   .rv-br{display:block;height:0;overflow:hidden}   /* on paper the title breaks between the stack and the rest, never mid-list */
   .rv-name{font-size:38px;color:#000}.rv-title{font-size:14px;color:#444;margin-top:5px}
   /* on paper links can't be clicked: one compact line of small icons with the handles and addresses to type */
-  .rv-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
-  .rv-contact{display:grid;grid-template-columns:auto auto;gap:4px 18px;margin:0;font:500 9.6px/1.3 var(--sans)}
+  /* on paper: the title has the full width; the handles sit under it in a compact grid, three across */
+  .rv-top{display:block}
+  .rv-contact{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 24px;margin:11px 0 0;font:500 9.6px/1.3 var(--sans)}
   .rv-contact a{height:auto;padding:0;display:inline-flex;align-items:center;gap:4px;background:none;border:0;border-radius:0;color:#2b2d31}
   .rv-contact a svg{width:10px;height:10px;color:#6b6e75}.rv-contact .lb,.rv-contact .glide-lens{display:none}.rv-addr{display:inline}
   /* the PDF (scripts/resume-pdf.sh prints /resume/?pdf): links work there, so just the icons, round and linked, beside the name */
@@ -1623,6 +1636,7 @@ a.bk-art{color:inherit;cursor:pointer}
   .rv-job ul,.rv-list{gap:4px}
   .rv-job li,.rv-list li,.rv-line{font-size:10.8px;line-height:1.5;color:#2b2d31;padding-left:12px}
   .rv-line{padding-left:0}
+  .rv-edu b{font-size:14px;color:#000}.rv-edu span:not(.rv-when){font-size:10.8px;color:#2b2d31}
   .rv-job li::before,.rv-list li::before{width:4px;height:4px;top:.6em;background:#8a8d93}
   .rv-skills dd{display:block;margin-top:2px}.rv-skills dd span{padding:0;border:0;font-size:10.8px;color:#2b2d31}.rv-skills dd span + span::before{content:", "}
   .rv-skills dd span small{font-size:inherit;color:#555}.rv-skills dd span small::before{content:"("}.rv-skills dd span small::after{content:")"}

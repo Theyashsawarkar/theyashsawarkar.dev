@@ -1597,10 +1597,17 @@ a.bk-art{color:inherit;cursor:pointer}
   main.wrap,.inner main{max-width:none;padding:0 !important;margin:0}
   main *{opacity:1 !important;transform:none !important;translate:none !important;filter:none !important;transition:none !important;animation:none !important}
   .rv-sheet{margin:0;padding:0;background:none !important;border:0 !important;box-shadow:none !important;gap:16px;border-radius:0}
-  .rv-top{display:grid;grid-template-columns:1fr auto;gap:20px}
   .rv-name{font-size:38px;color:#000}.rv-title{font-size:14px;color:#444;margin-top:5px}
-  .rv-contact{display:grid;gap:3px;text-align:right;justify-content:end;font:500 10px/1.4 var(--mono)}
-  .rv-contact a{width:auto;height:auto;padding:0;display:block;background:none;border:0;border-radius:0}.rv-contact a svg,.rv-contact .lb,.rv-contact .glide-lens{display:none}.rv-addr{display:inline}
+  /* on paper links can't be clicked: one compact line of small icons with the handles and addresses to type */
+  .rv-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+  .rv-contact{display:grid;grid-template-columns:auto auto;gap:4px 18px;margin:0;font:500 9.6px/1.3 var(--sans)}
+  .rv-contact a{height:auto;padding:0;display:inline-flex;align-items:center;gap:4px;background:none;border:0;border-radius:0;color:#2b2d31}
+  .rv-contact a svg{width:10px;height:10px;color:#6b6e75}.rv-contact .lb,.rv-contact .glide-lens{display:none}.rv-addr{display:inline}
+  /* the PDF (scripts/resume-pdf.sh prints /resume/?pdf): links work there, so just the icons, round and linked, beside the name */
+  html.pdf .rv-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+  html.pdf .rv-contact{display:flex;margin:0;gap:6px;flex-wrap:nowrap}
+  html.pdf .rv-contact a{width:25px;height:25px;justify-content:center;border-radius:50%;border:1px solid #dcdad4;background:#f6f5f1}
+  html.pdf .rv-contact a svg{width:12px;height:12px;color:#2b2d31}html.pdf .rv-addr{display:none}
   .rv-contact a,.rv-job h3 a,.rv-line b a,.rv-list b a{color:#16171a}
     .rv-cols{gap:28px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);padding-top:14px;border-top:1px solid #d9d9d6}
   .rv-main,.rv-side{gap:22px}
@@ -1655,3 +1662,5 @@ a.bk-art{color:inherit;cursor:pointer}
 @keyframes ink-wave{to{transform:translateX(-50%)}}
 @keyframes ink-drop{0%{transform:translateY(0);opacity:1}42%{transform:translateY(13px);opacity:0}43%{transform:translateY(-13px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){.go.ink::before,.go.ink::after{animation:none}.go.ink:hover i svg{animation:none}}
+
+button.tipx,a.tipx{cursor:pointer}

@@ -596,6 +596,11 @@ function mount() {
 
     $("[data-print]")?.addEventListener("click", () => print(), on);
     // the resume's contact icons get the nav's gliding lens
+    // the PDF's own print layout, and links that work from a file (the site's own pages, at its real address)
+    if ($(".rv-sheet") && new URLSearchParams(location.search).has("pdf")) {
+      document.documentElement.classList.add("pdf");
+      $$('.rv-sheet a[href^="/"]').forEach((a) => { a.href = "https://theyashsawarkar.dev" + a.getAttribute("href"); });
+    }
     const rvc = $(".rv-contact");
     if (rvc) {
       $$(".lb", rvc).forEach((lb) => lb.style.setProperty("--lw", Math.ceil(lb.scrollWidth) + 1 + "px"));   // names open to their exact width

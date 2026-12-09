@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Prints /resume/ to assets/yash-sawarkar-resume.pdf (the page's print styles: white A4), so the PDF and the page
+# Prints /resume/?pdf to assets/yash-sawarkar-resume.pdf (the page's print styles: white A4; ?pdf shows the contact links as
+# linked icons, where a printout on paper shows the handles), so the PDF and the page
 # never disagree. Rerun after scripts/resume.py. Needs node and any Chromium-based browser (CHROME= to pick one).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,5 +11,5 @@ trap 'kill $srv 2>/dev/null' EXIT
 for _ in $(seq 50); do curl -fs "http://127.0.0.1:$port/resume/" >/dev/null && break; sleep 0.1; done
 chrome=${CHROME:-$(command -v chromium || command -v google-chrome-stable || command -v google-chrome)}
 "$chrome" --headless=new --disable-gpu --no-pdf-header-footer --run-all-compositor-stages-before-draw --virtual-time-budget=4000 \
-  --print-to-pdf=assets/yash-sawarkar-resume.pdf "http://127.0.0.1:$port/resume/" 2>/dev/null
+  --print-to-pdf=assets/yash-sawarkar-resume.pdf "http://127.0.0.1:$port/resume/?pdf" 2>/dev/null
 echo "wrote assets/yash-sawarkar-resume.pdf ($(du -h assets/yash-sawarkar-resume.pdf | cut -f1))"

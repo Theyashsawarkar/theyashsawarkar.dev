@@ -127,13 +127,13 @@ def page():
   </div>
   <div class="rv-cols">
     <div class="rv-main">
-      <section><h2 class="rv-h">Experience</h2>{jobs}</section>
-      <section><h2 class="rv-h">Products</h2>{oss}</section>
-      <section><h2 class="rv-h">Education</h2>{edu}</section>
+      <section class="rv-s-exp"><h2 class="rv-h">Experience</h2>{jobs}</section>
+      <section class="rv-s-prod"><h2 class="rv-h">Products</h2>{oss}</section>
+      <section class="rv-s-edu"><h2 class="rv-h">Education</h2>{edu}</section>
     </div>
     <aside class="rv-side">
-      <section><h2 class="rv-h">Skills</h2><dl class="rv-skills">{skills}</dl></section>
-      <section><h2 class="rv-h">Writing</h2><ul class="rv-list">{writing}</ul></section>
+      <section class="rv-s-skills"><h2 class="rv-h">Skills</h2><dl class="rv-skills">{skills}</dl></section>
+      <section class="rv-s-wr"><h2 class="rv-h">Writing</h2><ul class="rv-list">{writing}</ul></section>
     </aside>
   </div>
 </article>'''

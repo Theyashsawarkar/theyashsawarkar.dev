@@ -10,6 +10,7 @@ Rules the user set:
 - Tech logos are the brands' real full-colour logos (never tinted by us); black-only brands use their white dark-mode form.
 - Contact: theyashsawarkar@gmail.com; handle theyashsawarkar everywhere.
 - Spatial look: true black, graphite glass, very round, colour only for meaning (plus real brand logos).
+- Glass in `<main>` is tinted, not live-blurred, and top-level cards keep only their lit rim (no deep drop shadow): behind them is only black and the soft light, so it looks the same, and Gecko (Zen) re-blurred and redrew them every frame (trips fell to ~35 fps). Only what floats over content (dock, tips, menus, toast) uses `backdrop-filter`. Measure Zen in a headless sway with a throwaway profile over WebDriver BiDi (`--remote-debugging-port`), and capture with grim: Gecko's own screenshots leave out backdrop blur.
 
 - The site must look and move the same in every browser and system (Chromium, Firefox/Zen, Safari/WebKit; Linux, macOS, Windows, iOS): standard JS/CSS only, never a one-browser feature. Moving between pages never reloads (src/app.js: site-wide parts start once, page parts mount into #main and are taken down with their listeners via AbortController); the nav's pill travels and carries a dark copy of the tabs. Anything that must happen (showing the page, the pill, scroll glides) runs on `frame()`, never on requestAnimationFrame alone.
 

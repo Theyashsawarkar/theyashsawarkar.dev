@@ -1512,3 +1512,12 @@ main:focus{outline:none}
 
 /* a message floats above the dock and the name tag over it (never on them), in dense glass so it reads over any text */
 .toast.glass{background:rgba(30,31,36,.9)}
+
+/* ── Glass in the page is tinted, not live-blurred. A card, tile or cover in <main> only ever has the black page and
+   the soft background light behind it, and blurring light that is already soft looks the same (checked pixel by pixel
+   in Zen). The blur was costly, though: Gecko re-blurs every one of them on each frame of a trip or scroll (Projects
+   fell to 25 fps in Zen). What floats over content (the dock, tooltips, menus, the toast) keeps its blur.
+   The cards' deep drop shadows fall on black, where they don't show, yet Gecko redraws them on every frame a page
+   fades in or out; the cards keep their lit rim, and the small panels floating inside a cover keep their shadows. ── */
+main .glass,main .craft,main .acts{backdrop-filter:none;-webkit-backdrop-filter:none}
+main .glass:not(.cover .glass):not(.scene .glass){box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}

@@ -1537,7 +1537,12 @@ a.bk-art{color:inherit;cursor:pointer}
 .rv-contact{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
 .rv-contact a{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);background:rgba(255,255,255,.05);
   border:1px solid rgba(255,255,255,.08);transition:background .5s var(--fluid),color .5s var(--fluid),transform .7s var(--fluid)}
-.rv-contact a:hover,.rv-contact a:focus-visible{background:#f4f4f2;color:#000;transform:translateY(-3px)}
+.rv-contact{position:relative}
+.rv-contact a{z-index:1}
+.rv-contact a:hover,.rv-contact a:focus-visible{background:#f4f4f2;color:#000}
+/* with a mouse, the nav's lens glides from icon to icon instead (glide() in app.js), tinting the one you point at */
+.rv-contact .glide-lens{z-index:0;--lc:#f4f4f2}
+.rv-contact.gliding a:hover{background:transparent;color:var(--ink)}
 .rv-contact a::after{content:attr(data-l);position:absolute;top:calc(100% + 9px);left:50%;translate:-50% 4px;font:500 11.5px var(--sans);white-space:nowrap;padding:5px 10px;
   border-radius:999px;background:rgba(30,31,36,.92);border:1px solid rgba(255,255,255,.1);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .45s var(--fluid),translate .6s var(--fluid)}
 .rv-contact a:hover::after,.rv-contact a:focus-visible::after{opacity:1;translate:-50% 0}

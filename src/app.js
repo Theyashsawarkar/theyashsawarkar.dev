@@ -595,6 +595,8 @@ function mount() {
     }, on);
 
     $("[data-print]")?.addEventListener("click", () => print(), on);
+    // the resume's contact icons get the nav's gliding lens
+    const rvc = $(".rv-contact"); if (rvc) glide(rvc, $$("a", rvc));
 
     /* ── Reveal on scroll ── */
     const io = new IntersectionObserver((es) => es.forEach((e) => {

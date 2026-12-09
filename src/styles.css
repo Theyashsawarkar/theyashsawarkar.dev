@@ -1602,6 +1602,7 @@ a.bk-art{color:inherit;cursor:pointer}
   main.wrap,.inner main{max-width:none;padding:0 !important;margin:0}
   main *{opacity:1 !important;transform:none !important;translate:none !important;filter:none !important;transition:none !important;animation:none !important}
   .rv-sheet{margin:0;padding:0;background:none !important;border:0 !important;box-shadow:none !important;gap:16px;border-radius:0}
+  .rv-br{display:block;height:0;overflow:hidden}   /* on paper the title breaks between the stack and the rest, never mid-list */
   .rv-name{font-size:38px;color:#000}.rv-title{font-size:14px;color:#444;margin-top:5px}
   /* on paper links can't be clicked: one compact line of small icons with the handles and addresses to type */
   .rv-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}

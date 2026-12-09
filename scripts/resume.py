@@ -113,7 +113,7 @@ def page():
 </header>
 <article class="rv-sheet glass reveal" aria-label="Resume">
   <div class="rv-top">
-    <div><h2 class="rv-name">Yash Sawarkar</h2><p class="rv-title">Full-stack engineer · Node.js, React, AWS, GenAI</p></div>
+    <div><h2 class="rv-name">Yash Sawarkar</h2><p class="rv-title">Full Stack Engineer (MERN + Next.js) · React Native &amp; Flutter<span class="rv-br"> · </span>GenAI · DevOps · System Design</p></div>
     <ul class="rv-contact">{contact}</ul>
   </div>
   <div class="rv-cols">

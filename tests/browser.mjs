@@ -4,7 +4,8 @@
 // Run with scripts/test-browser.sh; SHOTS=dir keeps screenshots.
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
-const require = createRequire(process.env.PW_DIR || `${process.env.HOME}/.cache/vanmaya/node_modules/`);
+// PW_DIR is where playwright-core was installed (npm i --prefix PW_DIR), as on the blog; its node_modules is found from there
+const require = createRequire((process.env.PW_DIR || `${process.env.HOME}/.cache/vanmaya`) + "/");
 const pw = require("playwright-core");
 import fs from "node:fs";
 const ENGINE = process.env.BROWSER || "chromium";

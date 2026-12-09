@@ -51,13 +51,12 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
     const home = await page.evaluate(() => ({ alive: window.__alive === 1, brandOn: document.querySelector("nav.dock .brand")?.classList.contains("on"), h1: document.querySelector("h1")?.textContent }));
     assert.ok(home.alive && home.brandOn && /Yash/.test(home.h1), "Back returns home without reloading " + JSON.stringify(home));
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fluid").trim()), "cubic-bezier(.65,0,.35,1)", "one ease-in-out curve");
-    // pointing at other tabs never moves the current page's capsule (the bar keeps its width); their names float above
+    // pointing at a tab opens its name inside the bar, as on the blog
     { await page.goto(BASE + "/contact/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-      const cap = () => page.evaluate(() => ({ on: Math.round(document.querySelector("nav.dock .tabs:not(.pill-ink) a.on").getBoundingClientRect().left), w: Math.round(document.querySelector("nav.dock").getBoundingClientRect().width),
-        tag: document.querySelector("nav.dock .dock-tag.on")?.textContent || null }));
-      const start = await cap(), seen = [];
-      for (const el of (await page.$$("nav.dock .tabs:not(.pill-ink) a:not(.on)")).slice(0, 3)) { await el.hover(); await page.waitForTimeout(700); seen.push(await cap()); }
-      assert.ok(seen.every((x) => x.on === start.on && x.w === start.w) && seen.every((x) => x.tag), "hovering other tabs never moves the capsule " + JSON.stringify({ start, seen }));
+      const t = (await page.$$("nav.dock .tabs:not(.pill-ink) a:not(.on)"))[0]; await t.hover();
+      await page.waitForFunction((a) => +getComputedStyle(a.querySelector(".lb")).opacity > 0.9, t, { timeout: 4000, polling: 100 }).catch(() => {});
+      const op = await t.evaluate((a) => +getComputedStyle(a.querySelector(".lb")).opacity);
+      assert.ok(op > 0.9, "hovering a tab opens its name in the bar " + JSON.stringify({ op }));
       await page.mouse.move(5, 300); }
     // the latest click wins: a second tab clicked during a trip is where you land, and the pill ends on it
     const t = page.locator("nav.dock .tabs:not(.pill-ink) a"), second = await t.last().getAttribute("href");

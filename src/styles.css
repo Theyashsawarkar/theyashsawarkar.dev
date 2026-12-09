@@ -1487,6 +1487,9 @@ nav.dock .tabs.pill-ink{position:absolute;left:0;top:0;width:max-content;max-wid
 nav.dock.js-pill .tabs.pill-ink a,nav.dock.js-pill .tabs.pill-ink a.on,nav.dock.js-pill .tabs.pill-ink a.hot{color:#0b0b0d}
 main > *,main > * > .hello{transition:opacity .75s var(--fluid),translate .95s var(--fluid),filter .75s var(--fluid)}
 html.leaving main > *{opacity:0;translate:0 -14px;filter:blur(6px)}
+/* everything leaves together: parts with their own entrance rules (the shloka waits 1.25s to appear, and its shown state
+   outranks this rule) must not stay behind or wait to go */
+html.leaving main > *{opacity:0 !important;filter:blur(6px) !important;transition:opacity .75s var(--fluid),translate .95s var(--fluid),filter .75s var(--fluid) !important;transition-delay:0s !important}
 html.arriving main > *{opacity:0;translate:0 18px;filter:blur(6px);transition:none}
 main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){html.leaving main > *,html.arriving main > *{opacity:1;translate:none;filter:none}}

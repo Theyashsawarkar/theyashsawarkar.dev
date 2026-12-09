@@ -109,12 +109,11 @@ def page():
     return f'''<header class="p-head rv-head">
   <span class="cat">Resume</span>
   <h1 class="big">Yash <em>Sawarkar.</em></h1>
-  <p class="lede">Full-stack developer: APIs, apps, cloud and AI, from a client's idea to production.</p>
   <div class="cta rv-acts"><a class="tipx" href="{PDF}" download data-book="the resume"><span>Download PDF</span><i>{DOWN}</i></a><button class="tipx dark" type="button" data-print><span>Print</span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.5V4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 17.5 4v4.5"/><path d="M6.5 17.5H5A2.5 2.5 0 0 1 2.5 15v-4A2.5 2.5 0 0 1 5 8.5h14a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-1.5"/><path d="M7.5 14h9v6.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1Z"/><path d="M17.5 11.5h.01"/></svg></i></button></div>
 </header>
 <article class="rv-sheet glass reveal" aria-label="Resume">
   <div class="rv-top">
-    <div><h2 class="rv-name">Yash Sawarkar</h2><p class="rv-title">Full-stack developer</p></div>
+    <div><h2 class="rv-name">Yash Sawarkar</h2><p class="rv-title">Full-stack engineer · Node.js, React, AWS, GenAI</p></div>
     <ul class="rv-contact">{contact}</ul>
   </div>
   <div class="rv-cols">

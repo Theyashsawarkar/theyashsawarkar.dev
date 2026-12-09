@@ -69,9 +69,9 @@ SKILLS = [
     ("Mobile", ["React Native", "Expo", "Flutter"]),
     ("Databases", ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "pgvector", "BigQuery", "Firebase"]),
     ("ORMs and ODMs", ["Prisma", "Sequelize", "Drizzle ORM", "Mongoose"]),
-    ("Cloud and DevOps", [("AWS", "EC2 · S3 · Lambda · CloudFront · MediaConvert · EventBridge"), "Docker", "GitHub Actions", "Nginx", "Cloudflare"]),
+    ("Cloud and DevOps", [("AWS", "EC2 · S3 · Lambda · CloudFront · MediaConvert · EventBridge"), ("GCP", "BigQuery · Firebase"), "Docker", "GitHub Actions", "Nginx", "Cloudflare"]),
     ("Payments", ["Stripe", "Razorpay", "PayU", "App Store and Google Play billing"]),
-    ("AI", ["Gemini API", "Claude API", "OpenRouter", "Embeddings and RAG", "MCP servers"]),
+    ("AI", ["LangChain", "LangGraph", "Gemini API", "Claude API", "OpenRouter", "Embeddings and RAG", "MCP servers"]),
     ("Practices", ["Event-driven design", "Caching", "Architecture decision records", "Security reviews", "Integration tests"]),
     ("Learning", ["Kubernetes", "Rust"]),
 ]

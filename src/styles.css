@@ -1753,3 +1753,16 @@ button.tipx,a.tipx{cursor:pointer}
   .rv-proj .rv-role{display:none}.rv-proj ul{margin-top:2px}   /* on paper the role above says it; keeps one page */
   .rv-proj h4{font:600 12px/1.3 var(--sans);color:#000}.rv-proj h4 a{color:#000}
 }
+
+/* ── The dock on a phone: icons only, so the whole row always fits. The page you're on keeps its near-white pill,
+   hugging its icon evenly on both sides in every state (a tap leaves :hover and .hot stuck on touch screens, and
+   those must not reopen the name). The names stay for screen readers. ── */
+@media (max-width:700px){
+  nav.dock .tabs{max-width:none;overflow:visible}
+  nav.dock .tabs a,nav.dock .tabs a.on,nav.dock .tabs a.hot,nav.dock .tabs a:hover,nav.dock .tabs a:focus-visible,
+  nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible){gap:0;padding:0 12px}
+  nav.dock .tabs a .lb,nav.dock .tabs a.on .lb,nav.dock .tabs a.hot .lb,nav.dock .tabs a:hover .lb,nav.dock .tabs a:focus-visible .lb{
+    position:absolute;width:1px;height:1px;max-width:none;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
+}
+/* the Vāgdevī card on a phone: tighter gaps, and the title may wrap, so its arrow stays inside the card */
+@media (max-width:640px){.ball{gap:14px;padding:18px 18px 18px 18px}.ball .vg{width:48px;height:48px}.ball .vg img{width:34px;height:34px}.ball .vt{min-width:0}.ball b em{white-space:normal}}

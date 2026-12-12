@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: The newest posts from the blog
-        run: python3 scripts/blog.py
+        run: python3 scripts/blog.py --check  # stops the deploy if a post's cover would not load
+      - name: The Blog page's thumbnails all come from the blog
+        run: node --test tests/blog.test.mjs
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_SITES_ROLE }}

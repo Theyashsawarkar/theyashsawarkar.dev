@@ -205,6 +205,18 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   assert.match(await page.textContent("#toast"), /Downloading/, "a message says it is downloading");
   assert.equal(new URL(page.url()).pathname, "/books/", "downloading never leaves the page");
 
+  // blog: every post's thumbnail really loads (they once pointed at this site's /media/ and all 404'd)
+  await page.goto(BASE + "/blog/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+  const thumbs = await page.$$eval(".bcover img", (imgs) => Promise.all(imgs.map(async (img) => {
+    img.loading = "eager";  // lazy ones below the fold load too
+    try { await img.decode(); } catch { /* reported below */ }
+    return { src: img.currentSrc || img.src, w: img.naturalWidth };
+  })));
+  for (const t of thumbs) {
+    assert.equal(new URL(t.src).host, "blogs.theyashsawarkar.dev", "a thumbnail comes from the blog: " + t.src);
+    assert.ok(t.w > 0, "the thumbnail loads: " + t.src);
+  }
+
   // resume: the page, its PDF, and the button to it on Home
   await page.goto(BASE + "/resume/", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
   assert.match(await page.textContent(".rv-name"), /Yash Sawarkar/);

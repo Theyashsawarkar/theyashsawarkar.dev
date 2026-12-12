@@ -15,4 +15,6 @@ Rules the user set:
 
 - The site must look and move the same in every browser and system (Chromium, Firefox/Zen, Safari/WebKit; Linux, macOS, Windows, iOS): standard JS/CSS only, never a one-browser feature. Moving between pages never reloads (src/app.js: site-wide parts start once, page parts mount into #main and are taken down with their listeners via AbortController); the nav's pill travels and carries a dark copy of the tabs. Anything that must happen (showing the page, the pill, scroll glides) runs on `frame()`, never on requestAnimationFrame alone.
 
+- The Blog page (`scripts/blog.py`, rebuilt by the hourly deploy) shows the blog's posts: a cover in the blog's index.json (`i`) is a path on the blog, always resolved against https://blogs.theyashsawarkar.dev (a bare `/media/...` here 404s). The deploy runs `blog.py --check` (loads every cover, stops if one fails) and `tests/blog.test.mjs` before uploading.
+
 Tests: `npm test` (list logic, stylesheet braces), `scripts/test-browser.sh` (headless walk incl. a flicker sweep and page travel; `BROWSER=firefox`/`webkit`; CI runs all three on Linux, macOS and Windows in `.github/workflows/browsers.yml`; WebKit can't run on Arch, so run it locally in Docker with the `mcr.microsoft.com/playwright` image matching playwright-core). Test the look headless, never on the user's screen.

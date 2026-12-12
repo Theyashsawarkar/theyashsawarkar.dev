@@ -7,17 +7,26 @@ show up here without touching this repo.
 
   python3 scripts/blog.py          real posts (an empty state while there are none)
   python3 scripts/blog.py --demo   made-up posts, written to blog-demo/index.html (git-ignored, never deployed)
+  python3 scripts/blog.py --check  also load every cover and stop (exit 1) if one doesn't come back as an image;
+                                   the deploy runs this, so a broken thumbnail never goes live
+  --from FILE / --out FILE         read another index.json / write elsewhere (tests)
+
+A post's cover (`i`) may be a full URL or a path on the blog (the blog writes "/media/<file>"). It is always
+resolved against the blog's address: a bare "/media/..." in this page would load from theyashsawarkar.dev and
+404 (it did, 2026-12-10). Only https covers on the blog's own host are shown; anything else gets the topic art.
 """
 import datetime as dt
 import html
 import importlib.util
 import json
+import os
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BLOG = "https://blogs.theyashsawarkar.dev"
+BLOG = os.environ.get("BLOG_URL", "https://blogs.theyashsawarkar.dev").rstrip("/")  # BLOG_URL: tests only
 LOCAL = Path.home() / "personal/vanmaya/docs/index.json"
 SHOW = 4  # one featured + three
 E = html.escape
@@ -43,13 +52,41 @@ DEMO = [  # made up, only for the preview
 ]
 
 
-def load(demo):
+def load(demo, src=None):
     if demo:
         return DEMO
+    if src:
+        return json.loads(Path(src).read_text())
     if LOCAL.exists():
         return json.loads(LOCAL.read_text())
     with urllib.request.urlopen(BLOG + "/index.json", timeout=20) as r:
         return json.loads(r.read())
+
+
+def cover(i):
+    """The cover's full URL on the blog, or None (then the card shows its topic art)."""
+    if not isinstance(i, str) or not i.strip():
+        return None
+    u = urllib.parse.urljoin(BLOG + "/", i.strip())
+    p, b = urllib.parse.urlsplit(u), urllib.parse.urlsplit(BLOG)
+    return u if p.scheme == b.scheme and p.netloc == b.netloc and p.path not in ("", "/") else None
+
+
+def check(posts):
+    """Load every cover the page shows; return the ones that aren't a working image."""
+    bad = []
+    for p in posts[:SHOW]:
+        u = cover(p.get("i"))
+        if not u:
+            continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "portfolio-blog-check"}), timeout=20) as r:
+                ok = r.status == 200 and r.headers.get_content_maintype() == "image" and r.read(1)
+        except Exception as e:  # noqa: BLE001 -- any failure is a broken thumbnail
+            ok, u = False, f"{u} ({e})"
+        if not ok:
+            bad.append(u)
+    return bad
 
 
 def date(s):
@@ -64,9 +101,10 @@ def glyph(c):
 def card(p, featured=False):
     cat = p.get("ct") or CATS.get(p["c"], (p["c"],))[0]
     cls = "bcard glass lit reveal" + (" feat" if featured else "")
+    img = cover(p.get("i"))
     return (f'<a class="{cls}" href="{BLOG}/p/{E(p["s"])}/" aria-label="{E(p["t"])}, on the blog">'
-            + (f'<div class="bcover has-img" aria-hidden="true"><img src="{E(p["i"])}" alt="" width="1600" height="900" '
-               f'loading="{"eager" if featured else "lazy"}" decoding="async"></div>' if p.get("i") else
+            + (f'<div class="bcover has-img" aria-hidden="true"><img src="{E(img)}" alt="" width="1600" height="900" '
+               f'loading="{"eager" if featured else "lazy"}" decoding="async"></div>' if img else
                f'<div class="bcover art-{E(p["c"])}" aria-hidden="true"><span class="bglyph glass">{glyph(p["c"])}</span></div>')
             + f'<div class="bbody"><span class="cat">{E(cat)}</span><h2>{E(p["t"])}</h2><p>{E(p["d"])}</p>'
             f'<span class="bmeta"><time datetime="{E(p["date"])}">{date(p["date"])}</time><i></i>{p["m"]} min read</span></div>'
@@ -101,20 +139,28 @@ def page(posts):
 </section>'''
 
 
+def arg(name):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
+
+
 def main():
     demo = "--demo" in sys.argv
-    posts = sorted(load(demo), key=lambda p: (p["date"], p["s"]), reverse=True)
+    posts = sorted(load(demo, arg("--from")), key=lambda p: (p["date"], p["s"]), reverse=True)
     html_ = wp.shell("/blog/", "Blog · Yash Sawarkar",
                      "Notes by Yash Sawarkar from building his own desktop, tools and agents, and running things in production.",
                      page(posts), "inner blog-index")
     # the dock: Blog is where you are
     html_ = html_.replace('<a href="/work/" class="on" aria-current="page"><span class=ind></span>', '<a href="/work/">')
     html_ = html_.replace('<a href="/blog/">', '<a href="/blog/" class="on" aria-current="page"><span class=ind></span>')
-    out = ROOT / ("blog-demo" if demo else "blog") / "index.html"
-    out.parent.mkdir(exist_ok=True)
+    if "--check" in sys.argv and (bad := check(posts)):
+        print("covers that don't load (the page was not written):\n  " + "\n  ".join(bad), file=sys.stderr)
+        return 1
+    out = Path(arg("--out")) if arg("--out") else ROOT / ("blog-demo" if demo else "blog") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_)
-    print(f"wrote {out.relative_to(ROOT)} ({len(posts)} posts{', demo' if demo else ''})")
+    print(f"wrote {out} ({len(posts)} posts{', demo' if demo else ''})")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

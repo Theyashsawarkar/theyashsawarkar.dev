@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The Books page: books I make to learn, built for Vāgdevī (my phone reader). Edit BOOKS and rerun."""
 import html
+import json
 import importlib.util
 from pathlib import Path
 
@@ -11,34 +12,10 @@ wp = importlib.util.module_from_spec(spec); spec.loader.exec_module(wp)
 VAGDEVI = "https://vagdevi.theyashsawarkar.dev/"
 OUT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>'
 
-BOOKS = [
-    {"title": "AWS,", "em": "Understood.", "cover": "aws-understood", "art": "art-linux", "status": ("done", "Finished"),
-     "pitch": "A concept-first book about how AWS's pieces fit together: who may do what, where traffic can go, where state lives, "
-              "and how one request crosses all of it. A mental model, not a list of buttons.",
-     "nums": [("23", "chapters"), ("7", "parts"), ("45", "diagrams")],
-     "parts": ["The shape of AWS", "Identity", "Networking", "Compute and data", "How parts talk", "Running it", "All together"],
-     "format": "EPUB · diagrams drawn for the phone", "file": "aws-understood.epub", "kind": "EPUB"},
-    {"title": "Kubernetes,", "em": "Hands-On.", "cover": "kubernetes-hands-on", "art": "art-backend", "status": ("wait", "Learning"),
-     "pitch": "From a ten-minute local lab to a real app in a cluster: pods, deployments, services, storage, ingress, "
-              "health checks, RBAC, and a playbook for when things break.",
-     "nums": [("18", "chapters"), ("1", "real app deployed"), ("10", "min to a lab")],
-     "parts": ["Lab setup", "Pods and deployments", "Services and ingress", "Config and storage", "Security", "Debugging"],
-     "format": "Web book · hands-on", "file": "kubernetes-hands-on.html", "kind": "Web book",
-     "note": "One page that opens in any browser, offline"},
-]
+CONTENT = json.loads((ROOT / "content/books.json").read_text())  # edited in the admin (Prabandh)
+BOOKS = CONTENT["books"]
 
-STEPS = [
-    ("The question", "What I want to understand, and the order it clicks in.",
-     '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
-    ("Chapters", "Drafted with AI, concept first, checked against systems I really run.",
-     '<path d="M6 3.5h9.5L19 7v13.5H6Z"/><path d="M9 11h7M9 15h5"/>'),
-    ("Diagrams", "Drawn in code from a small Python language; colour always means the same thing.",
-     '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a2.5 2.5 0 0 1 2.5 2.5v5"/>'),
-    ("Built for the phone", "Figures rendered sharp at 3×, everything packed into one EPUB.",
-     '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/>'),
-    ("Read on Vāgdevī", "My own phone reader: offline, and pages that turn like paper.",
-     '<rect x="6.5" y="2.5" width="11" height="19" rx="3.5"/><path d="M10.5 18.5h3"/>'),
-]
+STEPS = CONTENT["steps"]
 
 
 def ic(path, s=20):

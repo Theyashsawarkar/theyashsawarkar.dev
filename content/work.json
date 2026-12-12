@@ -1,0 +1,647 @@
+{
+  "projects": [
+    {
+      "slug": "challenge-platform",
+      "title": "Video challenge",
+      "em": "platform.",
+      "status": "Live",
+      "period": "Jun 2026 – now",
+      "art": "art-challenge",
+      "badges": [
+        "AI-driven",
+        "Test-driven",
+        "Fully documented",
+        "Idea to production"
+      ],
+      "pitch": "A creator economy built on video: players take on challenges, creators earn from every play, brands commission AI-generated ad contests, and a daily arcade keeps everyone coming back.",
+      "stats": [
+        [
+          "4",
+          "",
+          "",
+          "generative AI modes",
+          "text and image into video",
+          "ai"
+        ],
+        [
+          "77",
+          "−",
+          "%",
+          "cloud cost",
+          "same app, same traffic",
+          "cost"
+        ],
+        [
+          "16",
+          "",
+          "",
+          "arcade games",
+          "scored on the server",
+          "games"
+        ],
+        [
+          "990",
+          "",
+          "",
+          "test files",
+          "API, admin and app",
+          "craft"
+        ],
+        [
+          "169",
+          "",
+          "",
+          "decision records",
+          "every why, written down",
+          "craft"
+        ],
+        [
+          "2",
+          "",
+          "",
+          "payment gateways",
+          "one-click failover",
+          "payments"
+        ],
+        [
+          "5",
+          "",
+          "",
+          "alarms, every minute",
+          "memory, disk, containers",
+          "observability"
+        ],
+        [
+          "1",
+          "",
+          "",
+          "critical bypass closed",
+          "found in review",
+          "security"
+        ]
+      ],
+      "did": [
+        {
+          "id": "owned",
+          "title": "From business idea to production",
+          "viz": "owned",
+          "text": "I worked directly with the client: sat in on the business idea, shaped it into a specification and a decision record, wrote the tests first, built it, shipped it, and stayed with it in production."
+        },
+        {
+          "id": "ai",
+          "title": "A generative AI studio",
+          "viz": "modes",
+          "text": "Creators turn a prompt into a finished advert inside the app. Text becomes images, text becomes video, a still becomes motion, and a reference keeps a brand's look across every shot.",
+          "why": [
+            "Brands wanted ad contests without hiring a production team",
+            "Every generation costs real money, so every action has to be accounted for"
+          ],
+          "how": [
+            "Video generation through Higgsfield, Seedance and fal.ai behind one provider interface",
+            "Every AI action metered and billed from provider prices that keep themselves in sync",
+            "Gemini judges each entry on up to 8 rubric categories, held to a strict output schema",
+            "Storyboards with one keyframe pinned per scene, and a time estimate while videos render"
+          ]
+        },
+        {
+          "id": "games",
+          "title": "A daily arcade",
+          "text": "Sixteen reflex games that bring players back every day, from Flash Tap to Catch the Aura, each with search, sort and a personal best.",
+          "points": [
+            "Scores verified on the server, so a best can't be forged",
+            "A new personal best earns Aura, the app's own currency",
+            "Built into Home, one tap from any section"
+          ]
+        },
+        {
+          "id": "payments",
+          "title": "Payments that never lose an order",
+          "text": "Brand payments run through Razorpay, with PayU held in reserve.",
+          "why": [
+            "A paid order must survive a webhook that arrives twice, late or never",
+            "One gateway going down shouldn't stop a brand from paying"
+          ],
+          "how": [
+            "The webhook reads every payment back from Razorpay before trusting it",
+            "Razorpay's own record decides a purchase, so a paid order is always kept",
+            "PayU wired in as a standby gateway that an admin switches live in one click"
+          ]
+        },
+        {
+          "id": "cost",
+          "title": "77% lower cloud cost",
+          "text": "The same application on the same traffic, for under a quarter of what it cost before.",
+          "viz": "cost",
+          "why": [
+            "Docker builds ran on the production server: CPU hit 100% and the build cache filled 96% of the disk",
+            "An idle server and a stopped one were still being billed, with no traffic for two weeks",
+            "The x86 server cost more than an ARM one of the same size doing the same work"
+          ],
+          "how": [
+            "Moved production to ARM (AWS Graviton) and shipped prebuilt images",
+            "Moved builds into GitHub Actions, so the server only runs the app",
+            "Retired the idle servers, keeping their disks as snapshots for a month",
+            "Staged the new server first, then switched with one cutover script and a rollback ready"
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security, hardened",
+          "text": "Found and closed a critical authentication bypass, then made roles hold everywhere.",
+          "why": [
+            "A sign-in shortcut meant for app-store reviewers could be used to skip authentication entirely"
+          ],
+          "how": [
+            "Closed the shortcut, and refused expired tokens even on public reads",
+            "Promotion issues fresh tokens carrying the new role",
+            "Super admin and scoped admins, with a full audit log",
+            "Rate limits; blocked accounts stay hidden",
+            "Deploys over AWS Systems Manager, so no SSH port is open"
+          ]
+        },
+        {
+          "id": "observability",
+          "title": "Problems seen before users see them",
+          "text": "Every minute the server reports its memory, its disk and each container, and five alarms stand watch.",
+          "why": [
+            "Builds were quietly filling the disk, and nobody knew until something broke"
+          ],
+          "how": [
+            "Memory, disk and container metrics every minute, with a dashboard, at no extra cost",
+            "5 CloudWatch alarms",
+            "Structured logs through the media pipeline",
+            "CI checks every deploy, alarms on failure and rolls back on its own"
+          ]
+        },
+        {
+          "id": "craft",
+          "title": "AI-driven, test-driven, fully documented",
+          "text": "Built AI-first, with agents working inside written guardrails; tests written before the code; and every decision recorded so the next engineer knows why.",
+          "points": [
+            "990 test files across the API, the admin panel and the Flutter app",
+            "169 architecture decision records and 213 documentation pages",
+            "1,105 commits and 250 pull requests, each through CI before it merged"
+          ]
+        }
+      ],
+      "stack": [
+        [
+          "Backend",
+          [
+            "node",
+            "express",
+            "mongo",
+            "redis"
+          ]
+        ],
+        [
+          "Web",
+          [
+            "react",
+            "tailwind",
+            "vite"
+          ]
+        ],
+        [
+          "Mobile",
+          [
+            "flutter",
+            "dart"
+          ]
+        ],
+        [
+          "AI",
+          [
+            "gemini"
+          ]
+        ],
+        [
+          "Payments",
+          [
+            "razorpay",
+            "payu"
+          ]
+        ],
+        [
+          "Ship",
+          [
+            "docker",
+            "gha",
+            "nginx"
+          ]
+        ]
+      ],
+      "aws": [
+        [
+          "Run",
+          [
+            "ec2",
+            "ecr",
+            "ssm"
+          ]
+        ],
+        [
+          "Media",
+          [
+            "s3",
+            "mediaconvert",
+            "lambda"
+          ]
+        ],
+        [
+          "Watch",
+          [
+            "cloudwatch",
+            "sns"
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "social-commerce",
+      "title": "Social",
+      "em": "video commerce.",
+      "status": "Shipped",
+      "period": "Nov 2025 – May 2026",
+      "art": "art-feed",
+      "pitch": "A social commerce app whose heart is a short-video feed: every clip uploaded, transcoded, ranked by how people actually watch, and paid for, on phones and on the web.",
+      "stats": [
+        [
+          "3",
+          "",
+          "",
+          "payment rails",
+          "App Store, Google Play, Stripe",
+          "payments"
+        ],
+        [
+          "0",
+          "",
+          "",
+          "servers in the video path",
+          "fully event-driven",
+          "pipeline"
+        ],
+        [
+          "6",
+          "",
+          "",
+          "ranking signals",
+          "from real viewing data",
+          "ranking"
+        ],
+        [
+          "45",
+          "",
+          "%",
+          "of a video's score",
+          "is whether people finish it",
+          "ranking"
+        ],
+        [
+          "80",
+          "",
+          "",
+          "view cold-start shield",
+          "new videos get a fair chance",
+          "ranking"
+        ],
+        [
+          "347",
+          "",
+          "",
+          "commits in 7 months",
+          "backend, pipeline, messaging",
+          "craft"
+        ]
+      ],
+      "did": [
+        {
+          "id": "payments",
+          "title": "Payments on mobile and web",
+          "text": "Subscriptions through the App Store and Google Play, verified on the server, and Stripe on the web.",
+          "points": [
+            "Restores that can't be moved to another account",
+            "Grace periods, and reminders before a subscription ends",
+            "Prices synced from both stores; free trials tied to the device",
+            "Orders, payments and PDF invoices with VAT"
+          ]
+        },
+        {
+          "id": "pipeline",
+          "title": "A serverless video pipeline",
+          "text": "Video processing moved off the API server into a pipeline that runs only when a video arrives.",
+          "viz": "pipeline",
+          "why": [
+            "Transcoding on the API server tied it up and didn't scale with uploads",
+            "A failed video job shouldn't affect the app"
+          ],
+          "how": [
+            "Uploads land in S3; a Lambda starts a MediaConvert job",
+            "EventBridge reports the result to a second Lambda that updates the database and deletes the raw file",
+            "HLS and MP4 outputs served through signed CDN cookies",
+            "Retries, edge cases and clear logs at every step"
+          ]
+        },
+        {
+          "id": "ranking",
+          "title": "Analytics-based ranking",
+          "text": "Every video gets a hybrid score, computed on a schedule from BigQuery analytics and pushed to Firebase for the feed.",
+          "viz": "ranking",
+          "why": [
+            "Sorting by newest buries good videos; sorting by likes rewards the few that are already popular"
+          ],
+          "how": [
+            "Engagement: completion 45%, watch time 20%, likes 15%, shares 10%, rewatches 10%",
+            "Reports and hides pull a video down; under 80 views it is shielded",
+            "Freshness fades over about a day and a half",
+            "Feed guardrails for freshness, creator diversity and language; \"not interested\" is respected"
+          ]
+        },
+        {
+          "id": "safety",
+          "title": "Notifications and safety",
+          "text": "Push for likes and subscription events in every app language, including Brazilian Portuguese.",
+          "points": [
+            "Forgot-password rate limiter on atomic Redis operations",
+            "Permanent account deletion for GDPR"
+          ]
+        },
+        {
+          "id": "craft",
+          "title": "How it was built",
+          "text": "Seven months on the backend, the video pipeline and messaging, with integration tests around payments.",
+          "points": [
+            "347 commits",
+            "Over 500 files touched across the backend"
+          ]
+        }
+      ],
+      "stack": [
+        [
+          "Backend",
+          [
+            "node",
+            "express",
+            "mongo",
+            "redis"
+          ]
+        ],
+        [
+          "Payments",
+          [
+            "appstore",
+            "play",
+            "stripe"
+          ]
+        ],
+        [
+          "Data",
+          [
+            "bigquery",
+            "firebase"
+          ]
+        ],
+        [
+          "Documents",
+          [
+            "puppeteer"
+          ]
+        ]
+      ],
+      "stack_cols": "1.2fr 1.45fr .8fr .8fr",
+      "aws": [
+        [
+          "Media",
+          [
+            "s3",
+            "mediaconvert"
+          ]
+        ],
+        [
+          "Events",
+          [
+            "lambda",
+            "eventbridge"
+          ]
+        ],
+        [
+          "Delivery",
+          [
+            "cloudfront"
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "agency-workspace",
+      "title": "AI agency",
+      "em": "workspace.",
+      "status": "Building",
+      "period": "Oct 2026 – now",
+      "art": "art-campaign",
+      "badges": [
+        "AI-driven",
+        "Test-driven",
+        "Fully documented",
+        "Idea to production"
+      ],
+      "pitch": "Jira on steroids for an advertising agency and its clients: briefs, reviews and approvals in one shared, versioned record, with AI drafting the first word.",
+      "stats": [
+        [
+          "24",
+          "",
+          "",
+          "security reviews",
+          "one for every slice",
+          "security"
+        ],
+        [
+          "84",
+          "",
+          "",
+          "findings fixed",
+          "each confirmed at a commit",
+          "security"
+        ],
+        [
+          "2",
+          "",
+          "",
+          "sides, one record",
+          "agency and client",
+          "flows"
+        ],
+        [
+          "3",
+          "",
+          "",
+          "checks on every upload",
+          "type, malware, checksum",
+          "assets"
+        ],
+        [
+          "5",
+          "",
+          "",
+          "apps, one monorepo",
+          "API, worker, web, docs, mobile",
+          "craft"
+        ],
+        [
+          "74",
+          "",
+          "",
+          "documentation pages",
+          "architecture to runbooks",
+          "craft"
+        ]
+      ],
+      "did": [
+        {
+          "id": "owned",
+          "title": "From business idea to production",
+          "viz": "owned",
+          "text": "I work with the client directly: each feature starts as their business idea, becomes a slice with its own decision record and tests, and only ships once its security review is closed."
+        },
+        {
+          "id": "flows",
+          "title": "Client flows",
+          "text": "The client is in the room: either side writes the brief and the other decides, with nothing lost between versions.",
+          "points": [
+            "Discussions that are client-only, agency-only or shared",
+            "A role-based home with the next actions",
+            "A workspace per client, opened by agency admins"
+          ]
+        },
+        {
+          "id": "board",
+          "title": "Jira on steroids",
+          "text": "A campaign workboard with assignments, dependencies and drag between columns, organised around the campaign rather than the ticket.",
+          "points": [
+            "Ideas with branches and recorded decisions",
+            "Comments with mentions and change requests",
+            "An activity feed and an inbox with importance levels"
+          ]
+        },
+        {
+          "id": "ai",
+          "title": "AI in the loop",
+          "text": "One AI gateway in front of every model: briefs drafted with AI on both sides of the table, and assets found by meaning, not only by keywords."
+        },
+        {
+          "id": "assets",
+          "title": "Assets, handled properly",
+          "text": "Every upload is resumable, and checked before anyone sees it.",
+          "why": [
+            "Client files come from anywhere, and a bad one should never reach anyone's screen"
+          ],
+          "how": [
+            "Each upload checked for its real type, for malware and against its checksum",
+            "Immutable versions with side-by-side compare",
+            "Review comments pinned to boxes, moments and quotes",
+            "Channel variants, export packages and Google Drive import with usage rights"
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security by default",
+          "text": "Every slice ships with a written security review, and every finding is fixed and confirmed at a commit before it merges.",
+          "why": [
+            "Briefs, files and approvals belong to the client; a leak costs trust, not just time"
+          ],
+          "how": [
+            "24 reviews so far, 84 findings fixed and confirmed",
+            "Least-privilege container networks",
+            "Short-lived role credentials; staging deploys over SSM"
+          ]
+        },
+        {
+          "id": "craft",
+          "title": "AI-driven, test-driven, fully documented",
+          "text": "One typed monorepo from the database to the screen, built AI-first inside written guardrails, with tests first and a documentation site that ships with the code.",
+          "points": [
+            "5 apps (API, worker, web, docs, mobile) on 11 shared packages",
+            "74 documentation pages, from architecture to runbooks",
+            "Phase 2 of the plan, delivered slice by slice"
+          ]
+        }
+      ],
+      "stack": [
+        [
+          "API",
+          [
+            "ts",
+            "trpc",
+            "drizzle",
+            "pg",
+            "redis"
+          ]
+        ],
+        [
+          "Web",
+          [
+            "react",
+            "tanstack",
+            "vite"
+          ]
+        ],
+        [
+          "Mobile",
+          [
+            "expo",
+            "rn"
+          ]
+        ],
+        [
+          "AI",
+          [
+            "openrouter"
+          ]
+        ],
+        [
+          "Docs",
+          [
+            "astro"
+          ]
+        ],
+        [
+          "Security",
+          [
+            "clamav"
+          ]
+        ],
+        [
+          "Ship",
+          [
+            "docker",
+            "nginx",
+            "gha"
+          ],
+          2
+        ]
+      ],
+      "stack_cols": "1.4fr 1.25fr 1fr .9fr",
+      "aws": [
+        [
+          "Run",
+          [
+            "ecr",
+            "ssm"
+          ]
+        ],
+        [
+          "Storage",
+          [
+            "s3"
+          ]
+        ]
+      ]
+    }
+  ],
+  "covers": {
+    "challenge-platform": "<div class=\"mini board glass\"><div class=\"bh\"><b>Leaderboard</b><small>This week</small></div><div class=\"row me\"><span>1</span><i style=\"--h:22\"></i><b>4,820</b></div><div class=\"row\"><span>2</span><i style=\"--h:200\"></i><b>4,610</b></div><div class=\"row\"><span>3</span><i style=\"--h:320\"></i><b>4,395</b></div><div class=\"row\"><span>4</span><i style=\"--h:150\"></i><b>3,980</b></div></div><div class=\"mini badge glass\"><b>#0042</b><small>Founding creator</small></div>",
+    "social-commerce": "<div class=\"mini reels\"><i></i><i></i><i></i></div>",
+    "agency-workspace": "<div class=\"mini pins\"><i style=\"--x:22%;--y:30%\">1</i><i style=\"--x:64%;--y:52%\">2</i><i style=\"--x:40%;--y:74%\">3</i></div>"
+  }
+}

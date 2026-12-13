@@ -1766,3 +1766,23 @@ button.tipx,a.tipx{cursor:pointer}
 }
 /* the Vāgdevī card on a phone: tighter gaps, and the title may wrap, so its arrow stays inside the card */
 @media (max-width:640px){.ball{gap:14px;padding:18px 18px 18px 18px}.ball .vg{width:48px;height:48px}.ball .vg img{width:34px;height:34px}.ball .vt{min-width:0}.ball b em{white-space:normal}}
+
+/* ── Phones and tablets: nothing floats over what you're reading ──
+   The social spheres stay on the home page (and as icons on Contact and the résumé); on inner pages below
+   desktop width they covered text, so the dock alone floats there. */
+@media (max-width:1100px){
+  body:not(.home) .reach{display:none}
+  .totop{right:16px;bottom:calc(96px + env(safe-area-inset-bottom))}
+  .bbody{padding-right:18px}
+  .bmeta{padding-right:56px;min-height:44px;display:flex;align-items:center}
+  .bcard.feat .bbody{padding-right:30px}
+}
+@media (max-width:700px){
+  .bcard h2{font-size:clamp(26px,7.4vw,30px);line-height:1.08}
+  .bcard.feat h2{font-size:clamp(30px,8.8vw,38px);line-height:1.04}
+  .bcard.feat .bbody{padding:22px 18px 18px}
+  .bcard.feat .bcover{min-height:210px}
+  .bcard p{font-size:15.5px}
+  .bcover{height:190px}
+  .home .reach{bottom:calc(88px + env(safe-area-inset-bottom))}
+}

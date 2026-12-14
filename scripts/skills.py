@@ -44,7 +44,6 @@ def main():
     s = re.sub(r'<ol class="track">.*?</ol>', lambda m: track, s, count=1, flags=re.S)
     s = re.sub(r'\n<div class="arc-nav">.*?\n</div>', "", s, count=1, flags=re.S)  # no arrows, no dots: motion only
     s = re.sub(r'\s*<p class="(hint|sub)">.*?</p>', "", s, count=1, flags=re.S)  # no instructions: motion speaks
-    s = re.sub(r'<h1 class="big">.*?</h1>', '<h1 class="big">Seven crafts. <em>One engineer.</em></h1>', s, count=1, flags=re.S)
     f.write_text(s)
     print("cards:", len(CRAFTS))
 

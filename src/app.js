@@ -1,4 +1,4 @@
-import { TOOLS } from "./tools.js";
+import { TOOLS, PICKS } from "./tools.js";
 import { GROUPS, SORTS, groupOf, view, fold } from "./list.js";
 
 /* The portfolio's script. What belongs to the whole visit (the nav and its pill, the lens, tooltips, the email menu,
@@ -338,7 +338,6 @@ function mount() {
   const signal = pageAc.signal, on = { signal };
   {
     /* ── Picks: five tools as a bento, two wide then three ── */
-    const PICKS = ["ekatva", "sutradhar", "narada", "sarathi", "vishvakarma"];
     const picksEl = $("#picks");
     if (picksEl) picksEl.innerHTML = PICKS.map(byName).filter(Boolean).map((t, i) => `
       <a class="card glass lit reveal" href="${esc(t.url)}" target="_blank" rel="noopener">

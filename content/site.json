@@ -1,0 +1,110 @@
+{
+  "identity": {
+    "first": "Yash",
+    "last": "Sawarkar",
+    "role": "Full-stack developer",
+    "email": "theyashsawarkar@gmail.com"
+  },
+  "home": {
+    "skills": [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "React Native",
+      "Flutter",
+      "System Design",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Generative AI"
+    ],
+    "shloka": {
+      "show": true,
+      "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।।",
+      "meaning": "Your right is for action alone, never for the results.",
+      "source": "Bhagavad Gītā 2.47 · tr. Swami Gambhirananda"
+    }
+  },
+  "socials": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/Theyashsawarkar",
+      "label": "GitHub, @theyashsawarkar",
+      "icon": "github",
+      "reach": true,
+      "contact": true
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/theyashsawarkar/",
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "reach": true,
+      "contact": true
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/theyashsawarkar",
+      "label": "X, @theyashsawarkar",
+      "icon": "x",
+      "reach": true,
+      "contact": true
+    },
+    {
+      "name": "Blog",
+      "url": "https://blogs.theyashsawarkar.dev/",
+      "label": "Blog",
+      "icon": "blog",
+      "reach": false,
+      "contact": true
+    }
+  ],
+  "pages": {
+    "home": {
+      "title": "Yash Sawarkar · Full-stack developer",
+      "description": "Yash Sawarkar, full-stack developer: web, mobile (React Native, Flutter), DevOps on AWS and generative AI, shipped end to end."
+    },
+    "skills": {
+      "title": "Skills · Yash Sawarkar",
+      "description": "Yash Sawarkar, full-stack developer: web, mobile (React Native, Flutter), DevOps on AWS and generative AI, shipped end to end.",
+      "heading": "Seven crafts.",
+      "em": "One engineer."
+    },
+    "work": {
+      "title": "Work · Yash Sawarkar",
+      "description": "Client work by Yash Sawarkar: a video challenge platform, a social video commerce app and an AI agency workspace.",
+      "heading": "Client",
+      "em": "work.",
+      "lede": "1,774 commits across three products, each taken from a client's business idea to production: a video challenge platform, a social video commerce app and an AI workspace for an ad agency."
+    },
+    "projects": {
+      "title": "Projects · Yash Sawarkar",
+      "description": "Open-source work by Yash Sawarkar: Vayu, a whole Linux desktop of 37 tools, and earlier web projects.",
+      "heading": "Things I",
+      "em": "made.",
+      "lede": "Open source, each with its own site. Most of it is Vayu, the desktop I work in every day."
+    },
+    "books": {
+      "title": "Books · Yash Sawarkar",
+      "description": "Books Yash Sawarkar writes to learn, concept first with diagrams, built for Vāgdevī, his phone reader.",
+      "heading": "Books I write",
+      "em": "to learn.",
+      "lede": "When I want to really understand something, I make a book of it: concept first, diagrams everywhere, built to be read on my phone in Vāgdevī, the reader I made."
+    },
+    "blog": {
+      "title": "Blog · Yash Sawarkar",
+      "description": "Notes by Yash Sawarkar from building his own desktop, tools and agents, and running things in production.",
+      "heading": "Notes from",
+      "em": "the build.",
+      "lede": "What I build, written down: the problem, how it was solved, the code and the numbers."
+    },
+    "contact": {
+      "title": "Contact · Yash Sawarkar",
+      "description": "Get in touch with Yash Sawarkar.",
+      "heading": "Let's build",
+      "em": "something.",
+      "lede": "Email is quickest. I reply within a day."
+    }
+  }
+}

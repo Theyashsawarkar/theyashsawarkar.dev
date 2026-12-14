@@ -663,22 +663,24 @@ function mount() {
       const nearest = (left) => Math.max(0, Math.min(slots.length - 1, Math.round((left - centre(0)) / step())));
       // touch moves the row with a transform (it can sit between pixels; scrollLeft rounds and stutters at the slow end)
       const vtouch = !fine && !still, track = $(".track", arc);
-      let vx = 0;
+      let vx = 0, mids = [], stepW = 1;   // card centres, measured once (and on resize), never per frame
+      const measure = () => { mids = slots.map((el) => el.offsetLeft + el.offsetWidth / 2); stepW = step(); };
+      measure(); document.fonts?.ready.then(measure);
       const getX = () => (vtouch ? vx : arc.scrollLeft);
       const setX = (x) => { if (vtouch) { vx = x; track.style.transform = `translate3d(${(-x).toFixed(2)}px,0,0)`; } else arc.scrollLeft = x; };
       function layout() {
-        const mid = getX() + arc.clientWidth / 2, st = step();
+        const mid = getX() + arc.clientWidth / 2, st = vtouch ? stepW : step();
         let best = 0, bestD = 1e9;
         slots.forEach((el, i) => {
-          const d = (el.offsetLeft + el.offsetWidth / 2 - mid) / st;
+          const d = ((vtouch ? mids[i] : el.offsetLeft + el.offsetWidth / 2) - mid) / st;
           if (Math.abs(d) < Math.abs(bestD)) { bestD = d; best = i; }
           if (still) return;
           // a straight row with depth: the centred card is full size; the others recede, dim and soften
           const ad = Math.min(Math.abs(d), 2.5);
-          if (!fine) {   // touch: scale and fade on a smooth curve, no blur (a per-frame blur stutters on phones)
-            const e = ad < 1 ? ad * ad * (3 - 2 * ad) : 1 + (ad - 1) * 0.5;
-            el.style.transform = `translate3d(0, 0, 0) scale(${(1 - e * 0.06).toFixed(4)})`;
-            el.style.opacity = (Math.max(0.3, 1 - e * 0.45)).toFixed(3);
+          if (!fine) {   // touch: scale and fade on a curve with no corners anywhere (flat at the centre), no blur
+            const g = 1 - Math.exp(-1.1 * ad * ad);
+            el.style.transform = `translate3d(0, 0, 0) scale(${(1 - g * 0.08).toFixed(4)})`;
+            el.style.opacity = (1 - g * 0.6).toFixed(3);
             return;
           }
           el.style.transform = `translate3d(0, 0, 0) scale(${(1 - ad * 0.075).toFixed(4)})`;
@@ -705,24 +707,24 @@ function mount() {
       const glide = (to) => { target = Math.max(0, Math.min(maxLeft(), to));
         if (vtouch) { tween(target, 0, false); return; }
         if (still) { pos = target; arc.scrollLeft = pos; layout(); return; } if (!running) { running = true; pos = arc.scrollLeft; frame(loop); } };
-      /* Touch: one ease-out curve per move. It starts at the finger's own speed (so letting go never jolts), slows
-         steadily and lands on the card with zero speed: a cubic Hermite curve, kept monotone so it never overshoots. */
+      /* Touch: after the finger lifts, a critically damped spring carries the row on at the finger's own speed and
+         direction (so letting go never jolts, even when it has to turn back at an edge), then slows on an ease-out
+         tail and lands on the card without overshooting. Fixed small steps: the same motion at 60, 90 or 120 Hz. */
       let tw = 0;
-      function tween(to, v0, finger) {   // v0: px per second at the start; finger: it carries on from a swipe
+      function tween(to, v0, finger) {   // v0: px per second
         cancelAnimationFrame(tw);
-        const from = getX(), d = to - from;
-        if (Math.abs(d) < 0.3) { setX(to); pos = target = to; running = false; layout(); return; }
-        const T = Math.min(0.9, Math.max(0.55, 0.45 + Math.abs(d) / 2400));   // seconds
-        // the start slope (px over the whole curve): the finger's own speed after a swipe, a soft ease-out after a tap
-        let m = finger ? v0 * T : d * 2;
-        if (Math.sign(m) !== Math.sign(d)) m = 0;
-        m = Math.sign(d) * Math.min(Math.abs(m), Math.abs(d) * 3);     // monotone: no overshoot
-        const t0 = performance.now(); running = true; target = to;
+        const W = 8.5;   // settles in about 0.7 s
+        let x = getX(), v = finger ? v0 : (to - x) * W * 0.85;   // a tap starts already moving: ease-out, never ease-in
+        if (Math.sign(v) === Math.sign(to - x) && Math.abs(v) > W * Math.abs(to - x)) v = W * (to - x);   // no overshoot
+        running = true; target = to;
+        let last = performance.now();
         const tick = (now) => {
-          const t = Math.min(1, (now - t0) / 1000 / T), t2 = t * t, t3 = t2 * t;
-          pos = (2 * t3 - 3 * t2 + 1) * from + (t3 - 2 * t2 + t) * m + (-2 * t3 + 3 * t2) * to;
-          setX(pos); layout();
-          if (t < 1) tw = requestAnimationFrame(tick); else { pos = to; running = false; }
+          let dt = Math.min(0.05, (now - last) / 1000); last = now;
+          while (dt > 0) { const h = Math.min(1 / 240, dt); dt -= h; v += (W * W * (to - x) - 2 * W * v) * h; x += v * h; }
+          const done = Math.abs(to - x) < 0.15 && Math.abs(v) < 6;
+          if (done) x = to;
+          pos = x; setX(x); layout();
+          if (!done) tw = requestAnimationFrame(tick); else running = false;
         };
         tw = requestAnimationFrame(tick);
       }
@@ -731,7 +733,7 @@ function mount() {
 
       let queued = false;   // one layout per frame, however many scroll events arrive
       arc.addEventListener("scroll", () => { if (vtouch || running || queued) return; queued = true; frame(() => { queued = false; if (!running) { pos = target = arc.scrollLeft; layout(); } }); }, { passive: true });
-      addEventListener("resize", () => { go(cur); }, on);
+      addEventListener("resize", () => { measure(); go(cur); }, on);
       if (fine) {
         arc.addEventListener("wheel", (e) => {
           e.preventDefault();
@@ -763,13 +765,13 @@ function mount() {
       }
       if (!fine && !still) {
         // the cards follow the finger exactly; a vertical swipe still scrolls the page (touch-action: pan-y)
-        let t = null;
+        let t = null, drawQ = false;
         const samples = [];
         arc.addEventListener("pointerdown", (e) => {
           if (e.pointerType === "mouse") return;
           cancelAnimationFrame(tw); running = false;
           t = { x: e.clientX, start: getX(), from: cur, moved: false, id: e.pointerId };
-          samples.length = 0; samples.push([performance.now(), e.clientX]);
+          samples.length = 0; samples.push([e.timeStamp || performance.now(), e.clientX]);
         });
         arc.addEventListener("pointermove", (e) => {
           if (!t || e.pointerId !== t.id) return;
@@ -779,20 +781,23 @@ function mount() {
           let p = t.start - dx;
           const max = maxLeft();
           if (p < 0) p *= 0.35; else if (p > max) p = max + (p - max) * 0.35;   // a soft edge
-          pos = target = p; setX(p); layout();
-          const now = performance.now(); samples.push([now, e.clientX]);
-          while (samples.length > 2 && now - samples[0][0] > 90) samples.shift();
+          pos = target = p;
+          if (!drawQ) { drawQ = true; requestAnimationFrame(() => { drawQ = false; if (t) { setX(pos); layout(); } }); }   // one draw per frame
+          const now = e.timeStamp || performance.now(); samples.push([now, e.clientX]);
+          while (samples.length > 2 && now - samples[0][0] > 70) samples.shift();
         });
         const end = (e) => {
           if (!t || e.pointerId !== t.id) return;
           const was = t; t = null;
           if (!was.moved) return;
+          setX(pos);   // where the finger really left it (a frame may not have drawn yet)
           const [a, b] = [samples[0], samples[samples.length - 1]];
           const v = b && a && b[0] > a[0] ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 : 0;   // px/s, in scroll direction
-          let i = nearest(getX() + v * 0.18);
+          let v2 = v; if (getX() < 0 || getX() > maxLeft()) v2 *= 0.35;   // past an edge the row moved slower than the finger
+          let i = nearest(getX() + v2 * 0.15);
           i = Math.max(was.from - 1, Math.min(was.from + 1, i));   // one card per swipe
           i = Math.max(0, Math.min(slots.length - 1, i));
-          tween(centre(i), v, true);
+          tween(centre(i), v2, true);
           const eat = (ev) => ev.stopPropagation();   // the lift after a swipe is not a tap on a card
           arc.addEventListener("click", eat, { capture: true, once: true });
           setTimeout(() => arc.removeEventListener("click", eat, { capture: true }), 350);

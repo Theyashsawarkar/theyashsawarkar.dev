@@ -1795,11 +1795,11 @@ button.tipx,a.tipx{cursor:pointer}
   .totop.xp:active .xp-in{transform:scale(.92);transition:transform .2s var(--out)}
 }
 
-/* Skills on a phone: native swipe, one card per swipe, and only cheap properties move (no live blur, no mask), so it
+/* Skills on a phone: the cards follow the finger and ease out onto the next one (app.js), and only cheap properties move (no live blur, no mask), so it
    tracks the finger at the screen's full frame rate. */
 @media (pointer:coarse){
-  .arc{-webkit-mask:none;mask:none}
-  .slot{scroll-snap-stop:always;will-change:transform,opacity}
+  .arc{-webkit-mask:none;mask:none;scroll-snap-type:none;overflow-x:hidden;touch-action:pan-y}
+  .slot{will-change:transform,opacity}
   .craft{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#1c1d22}
   .slot.on .craft{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),#24252b}
 }

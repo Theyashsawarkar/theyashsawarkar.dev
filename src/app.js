@@ -670,6 +670,12 @@ function mount() {
           if (still) return;
           // a straight row with depth: the centred card is full size; the others recede, dim and soften
           const ad = Math.min(Math.abs(d), 2.5);
+          if (!fine) {   // touch: scale and fade on a smooth curve, no blur (a per-frame blur stutters on phones)
+            const e = ad < 1 ? ad * ad * (3 - 2 * ad) : 1 + (ad - 1) * 0.5;
+            el.style.transform = `translate3d(0, 0, 0) scale(${(1 - e * 0.06).toFixed(4)})`;
+            el.style.opacity = (Math.max(0.3, 1 - e * 0.45)).toFixed(3);
+            return;
+          }
           el.style.transform = `translate3d(0, 0, 0) scale(${(1 - ad * 0.075).toFixed(4)})`;
           el.style.opacity = (Math.max(0.18, 1 - ad * 0.32)).toFixed(3);
           el.style.filter = ad > 0.15 ? `blur(${Math.min(3, (ad - 0.15) * 2).toFixed(2)}px)` : "";
@@ -691,11 +697,15 @@ function mount() {
         arc.scrollLeft = pos; layout();
         if (pos !== target) frame(loop); else { running = false; last = 0; }
       };
-      const glide = (to) => { target = Math.max(0, Math.min(maxLeft(), to)); if (still) { pos = target; arc.scrollLeft = pos; layout(); return; } if (!running) { running = true; pos = arc.scrollLeft; frame(loop); } };
+      const glide = (to) => { target = Math.max(0, Math.min(maxLeft(), to));
+        // touch: the browser's own smooth scroll, which works with scroll snap instead of fighting it every frame
+        if (!fine && !still) { arc.scrollTo({ left: target, behavior: "smooth" }); return; }
+        if (still) { pos = target; arc.scrollLeft = pos; layout(); return; } if (!running) { running = true; pos = arc.scrollLeft; frame(loop); } };
       const go = (i) => glide(centre(Math.max(0, Math.min(slots.length - 1, i))));
       const settleSoon = (ms = 140) => { clearTimeout(settle); settle = setTimeout(() => go(nearest(target)), ms); };
 
-      arc.addEventListener("scroll", () => { if (!running) { pos = target = arc.scrollLeft; layout(); } }, { passive: true });
+      let queued = false;   // one layout per frame, however many scroll events arrive
+      arc.addEventListener("scroll", () => { if (running || queued) return; queued = true; frame(() => { queued = false; if (!running) { pos = target = arc.scrollLeft; layout(); } }); }, { passive: true });
       addEventListener("resize", () => { go(cur); }, on);
       if (fine) {
         arc.addEventListener("wheel", (e) => {

@@ -1786,3 +1786,20 @@ button.tipx,a.tipx{cursor:pointer}
   .bcover{height:190px}
   .home .reach{bottom:calc(88px + env(safe-area-inset-bottom))}
 }
+
+/* Touch screens: a tap leaves :hover stuck, so the expanding pills (go to top, the reach spheres, logos) never grow there;
+   their names are hidden on touch anyway (see .xp-label above). */
+@media (hover:none){
+  .xp .xp-label,.reach a.xp .xp-label,.totop.xp .xp-label{display:none!important}
+  .xp .xp-in,.xp:hover .xp-in,.xp:focus-visible .xp-in,.xp.xp:hover > .xp-in,.xp.xp:focus-visible > .xp-in{gap:0!important;padding:0!important}
+  .totop.xp:active .xp-in{transform:scale(.92);transition:transform .2s var(--out)}
+}
+
+/* Skills on a phone: native swipe, one card per swipe, and only cheap properties move (no live blur, no mask), so it
+   tracks the finger at the screen's full frame rate. */
+@media (pointer:coarse){
+  .arc{-webkit-mask:none;mask:none}
+  .slot{scroll-snap-stop:always;will-change:transform,opacity}
+  .craft{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#1c1d22}
+  .slot.on .craft{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),#24252b}
+}

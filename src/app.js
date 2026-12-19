@@ -1,10 +1,11 @@
 import { TOOLS, PICKS } from "./tools.js";
 import { GROUPS, SORTS, groupOf, view, fold } from "./list.js";
+import { dock } from "../assets/alankara/dock.mjs";   // Alaṅkāra's dock, a pinned copy (alankara sync . --to assets/alankara)
 
-/* The portfolio's script. What belongs to the whole visit (the nav and its pill, the lens, tooltips, the email menu,
+/* The portfolio's script. What belongs to the whole visit (the nav, the lens, tooltips, the email menu,
    back to the top, fluid wheel scrolling) starts once; what belongs to one page mounts into #main and is taken down,
    every listener with it, before the next page. Moving between pages never reloads: the next page is fetched, the
-   pill travels to it while the content drifts away, and the new content rises in (the same in every browser). */
+   dock's capsule travels to it while the content drifts away, and the new content rises in (the same in every browser). */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -79,7 +80,8 @@ function xf(el, label) {
   el.append(ico, l); el.classList.add("xf"); el.removeAttribute("data-tip");
 }
 
-/* ── The gliding lens (as on the blog), used by every group of buttons (the nav, the reach spheres): tinted glass that
+/* ── The gliding lens (as on the blog), used by the reach spheres and the resume's contact icons (the nav's is
+   Alaṅkāra's, the same lens): tinted glass that
    travels to the item you point at, in its colour, and fits it (and its name, as it opens). A critically damped spring
    moves it in small fixed steps (the same glide at any frame rate; it bends toward a new item instead of restarting),
    and it stretches a little along its path, like a drop. ── */
@@ -117,65 +119,14 @@ function glide(host, items, { pill = (el) => el, colour = () => "#f4f4f2" } = {}
 }
 const reachEl = $(".reach");
 if (reachEl) glide(reachEl, $$("a", reachEl), { pill: (a) => a.querySelector(".xp-in") || a, colour: (a) => getComputedStyle(a).getPropertyValue("--b").trim() || "#f4f4f2" });
+/* ── the nav: Alaṅkāra's dock in pages mode. Its near-white capsule sits on the page you're on and travels to the next
+   one as the router moves (setOn, at once, while the page changes); Home is a place it travels from and fades on, and
+   the lens glides under the pointer. ── */
 const navDock = $("nav.dock");
-const realTabs = () => (navDock ? $$(".tabs:not(.pill-ink) a", navDock) : []);
-if (navDock) {
-  // each tab's name opens to exactly its width, so the whole slow-in, slow-out curve is seen
-  $$(".tabs a .lb", navDock).forEach((lb) => lb.style.setProperty("--lw", Math.ceil(lb.scrollWidth) + 1 + "px"));
-  glide(navDock, [...$$(".brand", navDock), ...realTabs()]);
-}
-
-/* ── the nav's near-white pill: it sits on the page you're on and travels to the next one when you move. It carries a
-   dark copy of the tab row inside it, so whatever passes under it reads dark and nothing vanishes on white. ── */
-let pillEl = null, pillInk = null, tabsEl = null, pillAt = null, pillV = { x: 0, w: 0, o: 0 }, pillRaf = 0, pillLast = 0, pillAlive = 0, pillLastGoal = null;
-const onItem = () => navDock && ($(".tabs:not(.pill-ink) a.on", navDock) || $(".brand.on", navDock));
-const pillGoal = () => {
-  const el = onItem();
-  if (!el) return pillLastGoal ? { ...pillLastGoal, o: 0 } : null;
-  const h = navDock.getBoundingClientRect(), r = el.getBoundingClientRect();
-  pillLastGoal = { x: r.left - h.left - navDock.clientLeft, w: r.width, o: el.classList.contains("brand") ? 0 : 1, y: r.top - h.top - navDock.clientTop, h: r.height };
-  if (pillAt && pillAt.o < 0.02 && pillLastGoal.o === 1) { pillAt.x = pillLastGoal.x; pillAt.w = pillLastGoal.w; }
-  return pillLastGoal;
-};
-const pillStep = (now) => {
-  let dt = Math.min(0.25, (now - (pillLast || now)) / 1000); pillLast = now;
-  const g = pillGoal(); if (!g) { pillRaf = 0; return; }
-  if (!pillAt) pillAt = { x: g.x, w: g.w, o: g.o };
-  const W = 2 * Math.PI;
-  while (dt > 0) { const s = Math.min(1 / 120, dt); dt -= s;
-    for (const k of ["x", "w", "o"]) { pillV[k] += (W * W * (g[k] - pillAt[k]) - 2 * W * pillV[k]) * s; pillAt[k] += pillV[k] * s; } }
-  pillEl.style.transform = `translate(${pillAt.x.toFixed(2)}px,${g.y.toFixed(2)}px)`;
-  pillEl.style.width = pillAt.w.toFixed(2) + "px"; pillEl.style.height = g.h + "px";
-  if (pillInk) { const h = navDock.getBoundingClientRect(), t = tabsEl.getBoundingClientRect();
-    pillInk.style.transform = `translate(${(t.left - h.left - navDock.clientLeft - pillAt.x).toFixed(2)}px,${(t.top - h.top - navDock.clientTop - g.y).toFixed(2)}px)`; }
-  pillEl.style.opacity = Math.max(0, Math.min(1, pillAt.o)).toFixed(3);
-  const quiet = Math.abs(pillV.x) < 0.3 && Math.abs(pillV.w) < 0.3 && Math.abs(pillV.o) < 0.01 && Math.abs(g.x - pillAt.x) < 0.3 && Math.abs(g.w - pillAt.w) < 0.3 && Math.abs(g.o - pillAt.o) < 0.01;
-  pillRaf = now < pillAlive || !quiet ? (frame(pillStep), 1) : 0;
-};
-const pillKick = (ms = 1400) => { if (!pillEl) return; pillAlive = performance.now() + ms; if (!pillRaf) { pillLast = 0; pillRaf = 1; frame(pillStep); } };
-if (navDock && !still) {
-  pillEl = document.createElement("span"); pillEl.className = "dock-pill"; pillEl.setAttribute("aria-hidden", "true");
-  tabsEl = $(".tabs", navDock);
-  if (tabsEl) {
-    pillInk = tabsEl.cloneNode(true); pillInk.className = "tabs pill-ink"; pillInk.removeAttribute("id");
-    $$("a", pillInk).forEach((a) => { a.removeAttribute("href"); a.removeAttribute("aria-current"); a.tabIndex = -1; });
-    pillEl.append(pillInk);
-    const copyTabs = $$("a", pillInk);
-    new MutationObserver(() => realTabs().forEach((a, i) => { copyTabs[i].className = a.className; })).observe(tabsEl, { subtree: true, attributes: true, attributeFilter: ["class"] });
-  }
-  navDock.prepend(pillEl); navDock.classList.add("js-pill");
-  pillKick(600);
-  navDock.addEventListener("transitionrun", () => pillKick());
-  addEventListener("resize", () => { pillAt = null; pillKick(300); });
-  if ("ResizeObserver" in window) new ResizeObserver(() => pillKick(600)).observe(navDock);
-  document.fonts?.ready.then(() => { pillAt = null; pillKick(300); });
-}
-const setOn = (el) => {
-  if (!navDock) return;
-  [...$$(".brand", navDock), ...realTabs()].forEach((t) => { t.classList.toggle("on", t === el); t === el ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"); });
-  pillKick();
-};
-const navItemFor = (path) => navDock && [...$$(".brand", navDock), ...realTabs()].find((t) => new URL(t.href, location.href).pathname === path);
+const nav = navDock ? dock(navDock, { mode: "pages", home: ".brand" }) : null;
+const onItem = () => (nav ? nav.current() : null);
+const setOn = (el) => { if (nav) nav.setCurrent(el); };
+const navItemFor = (path) => (nav ? nav.itemFor(path) : null);
 
 /* ── back to the top: shows once you've scrolled, glides up slow in, slow out ── */
 const totop = $("#totop");

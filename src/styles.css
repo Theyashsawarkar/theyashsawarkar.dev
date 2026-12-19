@@ -1,3 +1,6 @@
+/* the dock is Alaṅkāra's (assets/alankara/, a pinned copy: `alankara sync . --to assets/alankara`); this file keeps
+   only the portfolio's own look for it: its glass, its entrance, its narrow-screen sizes */
+@import url("../assets/alankara/dock.css");
 @property --lc{syntax:"<color>";inherits:true;initial-value:#f4f4f2}
 /* Portfolio: Spatial on true black, the same glass as Vāṅmaya. Graphite glass that floats, very round, colour only where it means something. */
 @font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -68,13 +71,13 @@ section{scroll-margin-top:90px}
 
 /* nav: a floating capsule, where you are is the near-white pill */
 nav.dock{view-transition-name:nav;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;max-width:calc(100% - 24px);
+  background:var(--glass);border:1px solid var(--rim);-webkit-backdrop-filter:blur(46px) saturate(165%);backdrop-filter:blur(46px) saturate(165%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px -20px rgba(0,0,0,.95),0 8px 24px -10px rgba(0,0,0,.8)}
 .js nav.dock{opacity:0;translate:0 30px;transition:opacity 1s .9s var(--out),translate 1.2s .9s var(--out)}
 .js.ready nav.dock{opacity:1;translate:0 0}
 .inner nav.dock,.whatido nav.dock{transition-delay:0s}
 nav .brand{display:flex;align-items:center;height:44px;padding:0 6px;border-radius:999px;flex:none;margin-right:4px}
-nav .brand img{transition:transform .6s var(--spring)}
-nav .brand:hover img{transform:rotate(-10deg) scale(1.06)}
+/* the logo keeps still under the pointer: Home's hover look is its current look (Alaṅkāra's dock, user 2026-12-19) */
 .tabs{position:relative;display:flex;gap:0;isolation:isolate}
 .tabs a{position:relative;padding:11px 17px;border-radius:999px;color:var(--ink2);font-size:14px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;transition:color .35s var(--out)}
 .tabs a:hover{color:var(--ink)}
@@ -1316,8 +1319,7 @@ body.project .totop{bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-are
 .tabs a.on,.tabs a.on .lb{transition-delay:0s}
 nav .brand{width:44px;height:44px;padding:0;justify-content:center;margin-right:2px;transition:background-color .45s var(--fluid)}
 nav .brand:hover{background-color:rgba(244,244,242,.08)}
-nav .brand.on{box-shadow:inset 0 0 0 1.5px rgba(244,244,242,.55)}
-@media (max-width:700px){nav .brand{display:flex}.tabs a{padding:0 12px;font-size:13px}.tabs a.on{padding:0 15px 0 13px}}
+@media (max-width:700px){nav .brand{display:flex}nav.dock .tabs a{padding:0 12px;font-size:13px}nav.dock .tabs a.on{padding:0 15px 0 13px}}
 @media (prefers-reduced-motion:reduce){.tabs a,.tabs a .lb{transition:none}}
 
 /* ── Blog: the newest notes from the blog; every card opens it there ── */
@@ -1468,14 +1470,6 @@ nav.dock.gliding .tabs a:hover:not(.on),nav.dock.gliding .brand:hover{background
 /* the icon stays on the right and the name opens out to its left (reach spheres, back to the top) */
 .reach a.xp .xp-in,.totop.xp .xp-in{flex-direction:row-reverse}
 .reach a.xp:hover .xp-in,.reach a.xp:focus-visible .xp-in,.totop.xp:hover .xp-in,.totop.xp:focus-visible .xp-in{padding-right:0;padding-left:18px}
-/* nav tabs: names open to exactly their width (--lw, measured in app.js) at the shared pace */
-.tabs a .lb{max-width:0}
-.tabs a.on .lb,.tabs a:hover .lb,.tabs a:focus-visible .lb{max-width:var(--lw,110px)}
-.tabs a{transition:color .8s var(--fluid),background-color .8s var(--fluid) .14s,padding var(--fluid-t) var(--fluid) .14s,gap var(--fluid-t) var(--fluid) .14s}
-.tabs a .lb{transition:max-width var(--fluid-t) var(--fluid) .14s,opacity .8s var(--fluid) .14s}
-.tabs a:hover,.tabs a:hover .lb{transition-delay:.2s}
-.tabs a.on,.tabs a.on .lb{transition-delay:0s}
-nav .brand{transition:background-color .8s var(--fluid)}
 
 /* back to the top: a solid near-white sphere with a dark arrow, as on the blog */
 .totop.xp{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1486,29 +1480,15 @@ nav .brand{transition:background-color .8s var(--fluid)}
 .totop,.totop.on{transition:opacity var(--fluid-t) var(--fluid),transform var(--fluid-t) var(--fluid),visibility 0s var(--fluid-t)}
 .totop.on{transition:opacity var(--fluid-t) var(--fluid),transform var(--fluid-t) var(--fluid)}
 .totop.xp.xp:hover > .xp-in,.totop.xp.xp:focus-visible > .xp-in{gap:2px}
-/* nav tabs open on the tab picked by real pointer movement (.hot, set in app.js), never on a tab sliding under a
-   still pointer; plain :hover is only the fallback when the script isn't running */
-nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible){gap:0;padding:0 13px}
-nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible) .lb{max-width:0;opacity:0}
-.tabs a.hot{gap:9px;padding:0 18px 0 15px}
-.tabs a.hot .lb{max-width:var(--lw,110px);opacity:1}
-.tabs a.hot,.tabs a.hot .lb{transition-delay:.2s}
-nav.dock{width:max-content}
 
 /* ── the text caret only where you type, the I-beam only over text meant to be read (a rule for every page) ── */
 :is(nav.dock,.reach,.totop,.pager,.dots,.count,.chip,.chips,.tip,.menu,.cloud,.tech,button){-webkit-user-select:none;user-select:none;cursor:default}
 :is(nav.dock,.reach,.pager,.dots,.chips,.menu,.cloud) :is(a[href],button,[role=button]),.totop,button,a[href].chip,a[href].tech{cursor:pointer}
 
-/* ── Moving between pages (app.js, the same in every browser): the near-white pill travels to the page you chose,
-   carrying a dark copy of the tab row so whatever passes under it reads dark; the page drifts away and the next rises
-   in. The browser's own page transition (Chromium only) is off. ── */
+/* ── Moving between pages (app.js, the same in every browser): the dock's capsule travels to the page you chose
+   (Alaṅkāra's setCurrent), the page drifts away and the next rises in. The browser's own page transition (Chromium
+   only) is off. ── */
 @view-transition{navigation:none}
-nav.dock .dock-pill{position:absolute;left:0;top:0;width:0;height:44px;border-radius:999px;background:#f4f4f2;z-index:2;pointer-events:none;overflow:hidden;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -6px rgba(0,0,0,.6)}
-nav.dock.js-pill .tabs .ind{visibility:hidden}
-nav.dock.js-pill .tabs:not(.pill-ink) a.on{color:var(--ink)}
-nav.dock .tabs.pill-ink{position:absolute;left:0;top:0;width:max-content;max-width:none;overflow:visible;pointer-events:none;mask-image:none}
-nav.dock.js-pill .tabs.pill-ink a,nav.dock.js-pill .tabs.pill-ink a.on,nav.dock.js-pill .tabs.pill-ink a.hot{color:#0b0b0d}
 main > *,main > * > .hello{transition:opacity .75s var(--fluid),translate .95s var(--fluid),filter .75s var(--fluid)}
 html.leaving main > *{opacity:0;translate:0 -14px;filter:blur(6px)}
 /* everything leaves together: parts with their own entrance rules (the shloka waits 1.25s to appear, and its shown state

@@ -337,6 +337,31 @@ function mount() {
   pageAc = new AbortController();
   const signal = pageAc.signal, on = { signal };
   {
+    /* ── the shlokas take turns (content/site.json): a slow drift (--swap), then each verse stays a solid `stay` seconds,
+       counted from when it has fully arrived. Reading it (the pointer on it) or leaving the tab pauses the clock, and
+       coming back resumes it with the time that was left, so nothing ever swaps early. ── */
+    const fig = $(".shloka[data-stay]"), verses = fig ? $$(".verse", fig) : [];
+    if (verses.length > 1) {
+      const swap = parseFloat(fig.dataset.swap) || 2.5, stay = parseFloat(fig.dataset.stay) || 35;
+      fig.style.setProperty("--swap", swap + "s");
+      const arrive = still ? 0 : swap * 1000 * 1.9;   // the source line settles last
+      let at = 0, timer = 0, due = 0, left = 0, paused = false;
+      const show = (n) => {
+        const v = verses[n]; v.classList.add("enter"); void v.offsetWidth; v.classList.remove("enter");   // rise from below
+        verses.forEach((x, i) => { x.classList.toggle("on", i === n); i === n ? x.removeAttribute("aria-hidden") : x.setAttribute("aria-hidden", "true"); });
+        at = n;
+      };
+      const schedule = (ms) => { clearTimeout(timer); due = performance.now() + ms; timer = setTimeout(advance, ms); };
+      function advance() { show((at + 1) % verses.length); schedule(arrive + stay * 1000); }
+      const pause = () => { if (paused) return; paused = true; left = Math.max(0, due - performance.now()); clearTimeout(timer); };
+      const resume = () => { if (!paused) return; paused = false; schedule(Math.max(left, 3000)); };
+      fig.addEventListener("pointerenter", pause, on); fig.addEventListener("pointerleave", resume, on);
+      document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()), on);
+      signal.addEventListener("abort", () => clearTimeout(timer));
+      schedule(stay * 1000);
+    }
+  }
+  {
     /* ── Picks: five tools as a bento, two wide then three ── */
     const picksEl = $("#picks");
     if (picksEl) picksEl.innerHTML = PICKS.map(byName).filter(Boolean).map((t, i) => `

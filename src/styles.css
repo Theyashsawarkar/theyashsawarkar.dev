@@ -414,7 +414,19 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   background:radial-gradient(closest-side,rgba(44,46,52,.6),rgba(20,21,24,.45) 70%,rgba(0,0,0,0));border-top:1px solid rgba(255,255,255,.17);
   -webkit-mask:linear-gradient(180deg,#000 0,#000 6%,transparent 16%);mask:linear-gradient(180deg,#000 0,#000 6%,transparent 16%)}
 .shloka{position:fixed;left:0;right:0;bottom:calc(118px + env(safe-area-inset-bottom));margin:0 auto;z-index:2;text-align:center;width:min(820px,calc(100% - 40px))}
-.shloka::before{content:"";display:block;width:6px;height:6px;margin:0 auto 26px;border-radius:50%;background:var(--ink3)}
+/* the verses take turns in one place (src/app.js); each carries the small dot, so it sits right above whichever verse
+   is showing (they differ in height). The swap is a slow drift: the verse dissolves upward while the next rises in,
+   the Sanskrit, then its meaning, then the source (--swap, from content/site.json) */
+.shloka{display:grid;--swap:2.5s}
+.shloka .verse{grid-area:1/1;align-self:end}
+.shloka .verse::before{content:"";display:block;width:6px;height:6px;margin:0 auto 26px;border-radius:50%;background:var(--ink3);transition:opacity var(--swap) var(--fluid)}
+.shloka .verse > *{transition:opacity var(--swap) var(--fluid),transform calc(var(--swap) * 1.15) var(--fluid)}
+.shloka .verse:not(.on) > *{opacity:0;transform:translate3d(0,-12px,0)}
+.shloka .verse:not(.on)::before{opacity:0}
+.shloka .verse.on > :nth-child(1){transition-delay:calc(var(--swap) * .45)}
+.shloka .verse.on > :nth-child(2){transition-delay:calc(var(--swap) * .6)}
+.shloka .verse.enter:not(.on) > *{transform:translate3d(0,14px,0);transition:none}
+.shloka .verse:not(.on){pointer-events:none}
 .shloka blockquote{margin:0;font:400 clamp(20px,2.1vw,31px)/1.65 var(--deva);color:var(--ink);letter-spacing:.01em}
 .shloka figcaption{margin-top:16px;color:var(--ink2);font:italic 400 clamp(17px,1.4vw,21px)/1.4 var(--serif)}
 .shloka cite{display:block;font:500 11px var(--mono);font-style:normal;color:var(--ink3);margin-top:12px;letter-spacing:.08em;text-transform:uppercase}
@@ -485,7 +497,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   .dots button:not(.on){padding:0 6px;min-width:22px}
   .arc-nav .icon-btn{display:none}
 }
-@media (max-height:760px){.hello{transform:translateY(-17vh)}.skills-line{margin:22px 0 26px}.shloka{bottom:96px}.shloka::before{display:none}.shloka blockquote{font-size:19px}}
+@media (max-height:760px){.hello{transform:translateY(-17vh)}.skills-line{margin:22px 0 26px}.shloka{bottom:96px}.shloka .verse::before{display:none}.shloka blockquote{font-size:19px}}
 @media (prefers-reduced-motion:reduce){
   .js .hello > *,.js .skills-line li,.js .shloka,.js .horizon,.js .craft,.js .name .ch,.js nav.dock,.js .w-head > *,.js .arc-nav{opacity:1;transform:none;translate:none;filter:none}
   @view-transition{navigation:none}

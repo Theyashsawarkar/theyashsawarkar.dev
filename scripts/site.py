@@ -92,9 +92,18 @@ def home(s: str) -> str:
             f'<h1 class="name" id="name" aria-label="{A(me["first"] + " " + me["last"])}"><span class="w">{T(me["first"])}</span> <span class="w"><em>{T(me["last"])}</em></span></h1>', "the name")
     s = re.sub(r'(<ul class="skills-line" aria-label="Skills">\n    ).*?(\n  </ul>)', lambda m: m.group(1) + "".join(f"<li>{T(x)}</li>" for x in h["skills"]) + m.group(2), s, count=1, flags=re.S)
     sh = h["shloka"]
-    fig = (f'<figure class="shloka">\n  <blockquote lang="sa">{"<br>".join(T(l) for l in sh["sanskrit"].strip().splitlines())}</blockquote>\n'
-           f'  <figcaption>{T(sh["meaning"])}<cite>{T(sh["source"])}</cite></figcaption>\n</figure>\n') if sh.get("show", True) and sh["sanskrit"].strip() else ""
-    s = re.sub(r'<figure class="shloka">.*?</figure>\n|(?=<div class="horizon")', lambda m: fig, s, count=1, flags=re.S)
+    # the verses take turns (src/app.js: a slow drift every `stay` seconds); without the script only the first shows.
+    # A single {"sanskrit", "meaning", "source"} (the old form) is one verse.
+    verses = [v for v in (sh.get("verses") or [sh]) if v.get("sanskrit", "").strip()]
+    def verse(v, first):
+        lines = "<br>".join(T(l) for l in v["sanskrit"].strip().splitlines())
+        return (f'  <div class="verse{" on" if first else ""}"{"" if first else " aria-hidden=\"true\""}>\n'
+                f'    <blockquote lang="sa">{lines}</blockquote>\n'
+                f'    <figcaption>{T(v["meaning"])}<cite>{T(v["source"])}</cite></figcaption>\n  </div>\n')
+    turns = f' data-swap="{A(str(sh.get("swap", 2.5)))}" data-stay="{A(str(sh.get("stay", 35)))}"' if len(verses) > 1 else ""
+    fig = (f'<figure class="shloka"{turns}>\n' + "".join(verse(v, i == 0) for i, v in enumerate(verses)) + '</figure>\n'
+           ) if sh.get("show", True) and verses else ""
+    s = re.sub(r'<figure class="shloka"[^>]*>.*?</figure>\n|(?=<div class="horizon")', lambda m: fig, s, count=1, flags=re.S)
     return s
 
 

@@ -21,9 +21,100 @@
     ],
     "shloka": {
       "show": true,
-      "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।।",
-      "meaning": "Your right is for action alone, never for the results.",
-      "source": "Bhagavad Gītā 2.47 · tr. Swami Gambhirananda"
+      "swap": 2.5,
+      "stay": 35,
+      "verses": [
+        {
+          "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।।",
+          "meaning": "Your right is for action alone, never for the results.",
+          "source": "Bhagavad Gītā 2.47 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते।\nक्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप।।",
+          "meaning": "O Partha, yield not to unmanliness. This does not befit you. O scorcher of foes, arise, giving up the petty weakness of the heart.",
+          "source": "Bhagavad Gītā 2.3 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "न जायते म्रियते वा कदाचि\nन्नायं भूत्वा भविता वा न भूयः।\nअजो नित्यः शाश्वतोऽयं पुराणो\nन हन्यते हन्यमाने शरीरे।।",
+          "meaning": "Never is this One born, and never does It die; nor is it that having come to exist, It will again cease to be.",
+          "source": "Bhagavad Gītā 2.20 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "उद्धरेदात्मनाऽऽत्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः।।",
+          "meaning": "One should save oneself by oneself; one should not lower oneself. For oneself is verily one's onw friend; oneself is verily one's own enemy.",
+          "source": "Bhagavad Gītā 6.5 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः।\nस यत्प्रमाणं कुरुते लोकस्तदनुवर्तते।।",
+          "meaning": "Whatever a superior person does, another person does that very thing! Whatever he upholds as authority, an ordinary person follows that.",
+          "source": "Bhagavad Gītā 3.21 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "नष्टो मोहः स्मृतिर्लब्धा त्वत्प्रसादान्मयाच्युत।\nस्थितोऽस्मि गतसन्देहः करिष्ये वचनं तव।।",
+          "meaning": "O Acyuta, (my) delusion has been destroyed and memory has been regained by me through Your grace. I stand with my doubt removed; I shall follow Your instruction.",
+          "source": "Bhagavad Gītā 18.73 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते।।",
+          "meaning": "That monk is called a man of steady wisdom when his mind is unperturbed in sorrow, he is free from longing for delights, and has gone beyond attachment, fear and anger.",
+          "source": "Bhagavad Gītā 2.56 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "तस्मात्त्वमुत्तिष्ठ यशो लभस्व\nजित्वा शत्रून् भुङ्क्ष्व राज्यं समृद्धम्।\nमयैवैते निहताः पूर्वमेव\nनिमित्तमात्रं भव सव्यसाचिन्।।",
+          "meaning": "Therefore you rise up, (and) gain fame; and defeating the enemies, enjoy a prosperous kingdom.",
+          "source": "Bhagavad Gītā 11.33 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअभ्युत्थानमधर्मस्य तदाऽऽत्मानं सृजाम्यहम्।।",
+          "meaning": "O scion of the Bharata dynasty, whenever there is a decline one virtue and increase of vice, then do I manifest Myself.",
+          "source": "Bhagavad Gītā 4.7 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "हतो वा प्राप्स्यसि स्वर्गं जित्वा वा भोक्ष्यसे महीम्।\nतस्मादुत्तिष्ठ कौन्तेय युद्धाय कृतनिश्चयः।।",
+          "meaning": "Either by being killed you will attain heaven, or by winning you will enjoy the earth. Therefore, O Arjuna, rise up with determination for fighting.",
+          "source": "Bhagavad Gītā 2.37 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत।।",
+          "meaning": "But the contacts of the organs with the objects are the producers of cold and heat, happiness and sorrow.",
+          "source": "Bhagavad Gītā 2.14 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "मयि सर्वाणि कर्माणि संन्यस्याध्यात्मचेतसा।\nनिराशीर्निर्ममो भूत्वा युध्यस्व विगतज्वरः।।",
+          "meaning": "Devoid of the fever of the soul, engage in battle by dedicating all actions to Me, with (your) mind intent on the Self, and becoming free from expectations and egoism.",
+          "source": "Bhagavad Gītā 3.30 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "परित्राणाय साधूनां विनाशाय च दुष्कृताम्।\nधर्मसंस्थापनार्थाय संभवामि युगे युगे।।",
+          "meaning": "For the protection of the pious, the destruction of the evil-doers, and establishing virtue, I manifest Myself in every age.",
+          "source": "Bhagavad Gītā 4.8 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते।।",
+          "meaning": "By being established in Yoga, O Dhananjaya (Arjuna), undertake actions, casting off attachment and remaining eipoised in success and failure. Equanimity is called Yoga.",
+          "source": "Bhagavad Gītā 2.48 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ।\nततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि।।",
+          "meaning": "Treating happiness and sorrow, gain and loss, and conquest and defeat with equanimity, then engage in battle. Thus you will not incur sin.",
+          "source": "Bhagavad Gītā 2.38 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्।\nस्वधर्मे निधनं श्रेयः परधर्मो भयावहः।।",
+          "meaning": "One's own duty, though defective, is superior to another's duty well-performed. Death is better while engaged in one's own duty; another's duty is fraught with fear.",
+          "source": "Bhagavad Gītā 3.35 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः।\nतत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम।।",
+          "meaning": "Where there is Krsna, the Lord of yogas, and where there is Partha, the wielder of the bow, there are fortune, victory, prosperity and unfailing prudence.",
+          "source": "Bhagavad Gītā 18.78 · tr. Swami Gambhirananda"
+        },
+        {
+          "sanskrit": "स्वधर्ममपि चावेक्ष्य न विकम्पितुमर्हसि।\nधर्म्याद्धि युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य न विद्यते।।",
+          "meaning": "Even considering your own duty you should not waver, since there is nothing else better for a Ksatriya than a righteous battle.",
+          "source": "Bhagavad Gītā 2.31 · tr. Swami Gambhirananda"
+        }
+      ]
     }
   },
   "socials": [

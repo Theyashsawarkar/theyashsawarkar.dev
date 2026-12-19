@@ -33,7 +33,8 @@ test("every edit reaches its page: name, role, skills line, shloka, socials, ema
   edit(d, "site.json", (s) => {
     Object.assign(s.identity, { first: "Made", last: "Up", role: "Made-up role", email: "made-up@example.com" });
     s.home.skills = ["Alpha", "Beta & Gamma"];
-    Object.assign(s.home.shloka, { sanskrit: "पहली पंक्ति\nदूसरी पंक्ति", meaning: "A made-up meaning.", source: "A made-up source" });
+    s.home.shloka.verses = [{ sanskrit: "पहली पंक्ति\nदूसरी पंक्ति", meaning: "A made-up meaning.", source: "A made-up source" },
+      { sanskrit: "तीसरी पंक्ति\nचौथी पंक्ति", meaning: "A second made-up meaning.", source: "A second made-up source" }];
     s.socials = [{ name: "Made Up Video", url: "https://example.com/v", label: "Videos", icon: "youtube", reach: true, contact: true },
       { name: "Only On Contact", url: "https://example.com/c", icon: "website", reach: false, contact: true }];
     s.pages.work = { ...s.pages.work, heading: "Made-up", em: "heading.", lede: "A made-up <intro>.", title: "Made-up Work Title" };
@@ -48,6 +49,8 @@ test("every edit reaches its page: name, role, skills line, shloka, socials, ema
   assert.match(home, /<li>Alpha<\/li><li>Beta &amp; Gamma<\/li>\n/);
   assert.match(home, /<blockquote lang="sa">पहली पंक्ति<br>दूसरी पंक्ति<\/blockquote>/);
   assert.match(home, /<cite>A made-up source<\/cite>/);
+  assert.match(home, /<figure class="shloka" data-swap="2.5" data-stay="35">/);   // more than one verse: they take turns
+  assert.match(home, /<div class="verse" aria-hidden="true">\n    <blockquote lang="sa">तीसरी पंक्ति<br>चौथी पंक्ति<\/blockquote>/);
   assert.match(home, /content="A made-up &quot;description&quot;\."/, "attributes are escaped");
   for (const f of ["index.html", "work/index.html", "skills/index.html", "blog/index.html"]) {
     const s = read(d, f);

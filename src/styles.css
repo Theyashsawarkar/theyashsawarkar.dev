@@ -1829,3 +1829,35 @@ button.tipx,a.tipx{cursor:pointer}
 @keyframes sm-show{to{opacity:1}}
 .sm-lq[style]{background-image:var(--lq);background-size:cover;background-position:center;background-repeat:no-repeat}
 @media (prefers-reduced-motion:reduce){.js img.sm.in:not(.now){animation-duration:.2s}}
+
+/* ── How a book is made, phones and tablets: a bento (user 2026-12-24, option C). Steps 1-4 are glass tiles two by two;
+   the last step is one wide lit tile that opens Vāgdevī, so the section ends on the reader (its own pill is then left out).
+   Desktop keeps the row of five, where the last step's link simply wears the step's look. */
+.steps .s-go{display:flex;flex-direction:column;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:26px}
+.steps .s-go .wgo{display:none}
+.steps .s-go:focus-visible{outline:2px solid rgba(244,244,242,.85);outline-offset:4px}
+@media (max-width:980px),(max-width:1100px) and (max-aspect-ratio:4/5){
+  .howbook{gap:26px}
+  .steps{grid-template-columns:1fr 1fr;gap:10px}
+  .steps li::after{display:none}
+  .steps li:not(:last-child){display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto auto;grid-template-areas:"si sn" ". ." "b b" "p p";
+    align-items:center;text-align:left;gap:6px 8px;padding:16px;min-height:178px;border-radius:26px;
+    background:var(--glass);border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--rim-top)}
+  .steps li:not(:last-child) .si{grid-area:si;width:42px;height:42px}
+  .steps li:not(:last-child) .sn{grid-area:sn;justify-self:end}
+  .steps li:not(:last-child) b{grid-area:b;font-size:15.5px;line-height:1.25;margin-top:12px}
+  .steps li:not(:last-child) p{grid-area:p;max-width:none;font-size:13px;line-height:1.45}
+  .steps li:last-child{grid-column:1/-1;display:block;padding:0}
+  .steps .s-go{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"si sn go" "si b go" "si p go";align-items:center;text-align:left;
+    gap:2px 14px;padding:16px 16px 16px 14px;background:#f4f4f2;color:#000;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -18px rgba(0,0,0,.8);
+    transition:transform .8s var(--fluid)}
+  .steps li:last-child .s-go .si{grid-area:si;width:50px;height:50px;background:#000;color:#f4f4f2;border-color:transparent}
+  .steps .s-go .sn{grid-area:sn;color:rgba(0,0,0,.55)}
+  .steps .s-go .sn::after{content:" · Vāgdevī";text-transform:uppercase;letter-spacing:.08em}
+  .steps .s-go b{grid-area:b;font:400 26px/1.05 var(--serif);letter-spacing:-.01em}
+  .steps .s-go p{grid-area:p;max-width:none;color:rgba(0,0,0,.62);font-size:13.5px}
+  .steps .s-go .wgo{display:grid;grid-area:go;position:static;width:40px;height:40px;background:rgba(0,0,0,.08);color:#000}
+  .steps .s-go:active{transform:scale(.98)}
+  .howbook>.ball{display:none}
+}
+@media (max-width:340px){.steps{grid-template-columns:1fr}}

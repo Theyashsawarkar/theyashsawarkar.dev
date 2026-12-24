@@ -65,8 +65,12 @@ def book(b, first=False):
 
 
 def page():
-    steps = "".join(f'<li class="reveal" style="--n:{i - 1}"><span class="sn">{i:02d}</span><span class="si glass">{ic(p)}</span><b>{E(t)}</b><p>{E(d)}</p></li>'
-                    for i, (t, d, p) in enumerate(STEPS, 1))
+    def step(i, t, d, p):
+        inner = f'<span class="sn">{i:02d}</span><span class="si glass">{ic(p)}</span><b>{E(t)}</b><p>{E(d)}</p>'
+        if i == len(STEPS):   # the last step is the reader: on phones it is the wide lit tile that opens Vāgdevī
+            inner = f'<a class="s-go" href="{VAGDEVI}">{inner}<span class="wgo" aria-hidden="true">{OUT}</span></a>'
+        return f'<li class="reveal" style="--n:{i - 1}">{inner}</li>'
+    steps = "".join(step(i, t, d, p) for i, (t, d, p) in enumerate(STEPS, 1))
     return f'''<header class="p-head"><h1 class="big">Books I write <em>to learn.</em></h1>
 <p class="lede">When I want to really understand something, I make a book of it: concept first, diagrams everywhere, built to be read on my phone in Vāgdevī, the reader I made.</p></header>
 <section class="shelf">{"".join(book(b, i == 0) for i, b in enumerate(BOOKS))}

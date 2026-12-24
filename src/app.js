@@ -19,6 +19,23 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // a frame that always comes: the next animation frame, or 40 ms at the latest (some views pause animation frames)
 const frame = (fn) => { let done = false; const go = () => { if (!done) { done = true; fn(performance.now()); } }; requestAnimationFrame(go); setTimeout(go, 40); };
+
+/* ── smooth images: an img.sm shows only once it's decoded, gliding in over the real preview under it (styles.css);
+   one already in the cache appears at once, so a return visit never fades. Images drawn later (lists, the library)
+   are caught by the observer. ── */
+function smooth(root) {
+  if (!root || !root.querySelectorAll) return;
+  for (const img of root.querySelectorAll("img.sm:not(.in)")) {
+    if (img.dataset.sm) continue; img.dataset.sm = "1";
+    if (img.complete && img.naturalWidth) { img.classList.add("now", "in"); continue; }
+    const show = () => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => frame(() => img.classList.add("in")));
+    img.addEventListener("load", show, { once: true });
+    img.addEventListener("error", () => img.classList.add("now", "in"), { once: true });
+  }
+}
+smooth(document);
+new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) smooth(n.matches("img.sm") ? n.parentNode : n); })
+  .observe(document.body, { childList: true, subtree: true });
 let openEl = null, closeMail = () => {};
 
 /** Wrap every query word found in text with <mark>, case-insensitively. */
@@ -317,7 +334,7 @@ function mount() {
     const picksEl = $("#picks");
     if (picksEl) picksEl.innerHTML = PICKS.map(byName).filter(Boolean).map((t, i) => `
       <a class="card glass lit reveal" href="${esc(t.url)}" target="_blank" rel="noopener">
-        <div class="cover art-t${i % 5}"><img class="logo" src="/assets/logos/${esc(t.name)}.svg" alt="" width="96" height="96" ><span class="tooltag">${esc(t.kind)}</span></div>
+        <div class="cover art-t${i % 5}"><img class="logo sm" src="/assets/logos/${esc(t.name)}.svg" alt="" width="96" height="96" ><span class="tooltag">${esc(t.kind)}</span></div>
         <div class="body">
           <span class="cat">${esc(t.meaning)}</span>
           <h3>${esc(t.name)} <span class="deva">${esc(t.sanskrit)}</span></h3>
@@ -348,7 +365,7 @@ function mount() {
 
     function toolCard(t, query, i) {
       return `<li style="--d:${Math.min(i, 14)}"><a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener">
-        <div class="t-top"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="50" height="50"><span class="t-go" aria-hidden="true">${ARROW}</span></div>
+        <div class="t-top"><img class="sm" src="/assets/logos/${esc(t.name)}.svg" alt="" width="50" height="50"><span class="t-go" aria-hidden="true">${ARROW}</span></div>
         <h3 class="nm"><b>${hl(t.name, query)}</b> <span class="dv">${esc(t.sanskrit)}</span></h3>
         <p class="t-mean">${hl(t.meaning, query)}</p>
         <p class="t-line">${hl(t.tagline, query)}</p>
@@ -400,7 +417,7 @@ function mount() {
     /* ── Projects: the logo cloud, every tool drifting gently; each one links to its site ── */
     const cloud = $("#cloud");
     if (cloud) cloud.innerHTML = TOOLS.map((t, i) =>
-      `<a class="cl" role="listitem" style="--i:${i}" href="${esc(t.url)}" target="_blank" rel="noopener" data-tip="${esc(t.name)}" aria-label="${esc(t.name)}: ${esc(t.tagline)}"><img src="/assets/logos/${esc(t.name)}.svg" alt="" width="46" height="46"></a>`).join("");
+      `<a class="cl" role="listitem" style="--i:${i}" href="${esc(t.url)}" target="_blank" rel="noopener" data-tip="${esc(t.name)}" aria-label="${esc(t.name)}: ${esc(t.tagline)}"><img class="sm" src="/assets/logos/${esc(t.name)}.svg" alt="" width="46" height="46"></a>`).join("");
     const tc = $("#tool-count"); if (tc) tc.textContent = TOOLS.length;
 
     $$(".profiles a").forEach((a) => xf(a, a.dataset.tip || a.getAttribute("aria-label")));

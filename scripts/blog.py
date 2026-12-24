@@ -25,6 +25,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imgkit  # scripts/imgkit.py: a real preview under each cover
+
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = os.environ.get("BLOG_URL", "https://blogs.theyashsawarkar.dev").rstrip("/")  # BLOG_URL: tests only
 LOCAL = Path.home() / "personal/vanmaya/docs/index.json"
@@ -98,13 +101,20 @@ def glyph(c):
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{CATS.get(c, CATS["devlog"])[1]}</svg>'
 
 
+def lq_style(img):
+    """The cover's real preview under it while it loads (nothing when it can't be made: the cover still fades in)."""
+    lq = imgkit.lqip(img) if img else ""
+    return f' style="--lq:url({lq})"' if lq else ""
+
+
 def card(p, featured=False):
     cat = p.get("ct") or CATS.get(p["c"], (p["c"],))[0]
     cls = "bcard glass lit reveal" + (" feat" if featured else "")
     img = cover(p.get("i"))
+    load = 'loading="eager" fetchpriority="high"' if featured else 'loading="lazy"'
     return (f'<a class="{cls}" href="{BLOG}/p/{E(p["s"])}/" aria-label="{E(p["t"])}, on the blog">'
-            + (f'<div class="bcover has-img" aria-hidden="true"><img src="{E(img)}" alt="" width="1600" height="900" '
-               f'loading="{"eager" if featured else "lazy"}" decoding="async"></div>' if img else
+            + (f'<div class="bcover has-img sm-lq" aria-hidden="true" {lq_style(img)}><img class="sm" src="{E(img)}" alt="" width="1600" height="900" '
+               f'{load} decoding="async"></div>' if img else
                f'<div class="bcover art-{E(p["c"])}" aria-hidden="true"><span class="bglyph glass">{glyph(p["c"])}</span></div>')
             + f'<div class="bbody"><span class="cat">{E(cat)}</span><h2>{E(p["t"])}</h2><p>{E(p["d"])}</p>'
             f'<span class="bmeta"><time datetime="{E(p["date"])}">{date(p["date"])}</time><i></i>{p["m"]} min read</span></div>'

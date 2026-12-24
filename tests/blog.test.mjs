@@ -14,7 +14,7 @@ const BLOG = "https://blogs.theyashsawarkar.dev";
 const PY = process.env.PY || (process.platform === "win32" ? "python" : "python3");
 
 const post = (s, i, date = "2026-12-01") => ({ s, t: `Made-up ${s}`, d: "A made-up note.", c: "backend", date, m: 3, ...(i === undefined ? {} : { i }) });
-const srcs = (html) => [...html.matchAll(/<div class="bcover[^"]*"[^>]*><img src="([^"]*)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
+const srcs = (html) => [...html.matchAll(/<div class="bcover[^"]*"[^>]*><img[^>]*?\ssrc="([^"]*)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
 
 function run(posts, { env = {}, args = [] } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blog-test-"));
@@ -53,7 +53,7 @@ test("the built Blog page (what the deploy uploads) only shows covers from the b
   const html = fs.readFileSync(path.join(ROOT, "blog/index.html"), "utf8");
   for (const s of srcs(html)) assert.ok(s.startsWith(`${BLOG}/media/`), `thumbnail not on the blog: ${s}`);
   // and no image anywhere on the page points at a /media/ the portfolio doesn't have
-  for (const [, s] of html.matchAll(/<img src="([^"]*)"/g)) assert.ok(!s.startsWith("/media/"), `root-relative cover: ${s}`);
+  for (const [, s] of html.matchAll(/<img[^>]*?\ssrc="([^"]*)"/g)) assert.ok(!s.startsWith("/media/"), `root-relative cover: ${s}`);
 });
 
 test("--check stops before writing when a cover doesn't load as an image", async (t) => {

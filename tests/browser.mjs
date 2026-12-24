@@ -29,6 +29,36 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
   assert.match(await page.textContent(".shloka blockquote"), /कर्मण्येवाधिकारस्ते/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways overflow");
   await shot("home");
+  // a phone that reports a wide screen (a small display size: 1080 px at 1.5x is 720 px) still gets the phone
+  // layout, the home scaled up: the name fills the width, the reach row sits above the dock, nothing overlaps
+  if (name === "phone") {
+    const wide = await browser.newPage({ viewport: { width: 720, height: 1595 }, deviceScaleFactor: 1.5 });
+    await wide.goto(BASE + "/", { waitUntil: "networkidle" });
+    // measure the verse at rest: its rise (scaled with it) ends ~3.3 s in, later than a fixed wait in a slow browser
+    await wide.waitForFunction(() => document.documentElement.classList.contains("ready") && !document.querySelector(".shloka").getAnimations().length);
+    const w = await wide.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect();
+      const name = r(".name"), hello = r(".hello"), shloka = r(".shloka"), reach = r(".reach"), dock = r("nav.dock");
+      return { fill: name.width / innerWidth, inside: name.left >= 0 && name.right <= innerWidth, row: reach.width > reach.height,
+        stack: hello.bottom <= shloka.top && shloka.bottom <= reach.top && reach.bottom <= dock.top, over: document.documentElement.scrollWidth <= innerWidth }; });
+    assert.ok(w.fill > 0.75 && w.inside && w.row && w.stack && w.over, "a wide phone gets the phone layout, scaled " + JSON.stringify(w));
+    await wide.close();
+    // with reduced motion (Android "Remove animations") the dock stays centred and whole: resetting its transform
+    // once slid it half off the screen and the page's tab showed as a clipped white sphere
+    const still = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
+    await still.goto(BASE + "/blog/", { waitUntil: "networkidle" }); await still.waitForTimeout(800);
+    const d = await still.evaluate(() => { const r = document.querySelector("nav.dock").getBoundingClientRect(), on = document.querySelector("nav.dock .tabs a.on").getBoundingClientRect();
+      return { inside: r.left >= 0 && r.right <= innerWidth, centred: Math.abs(r.left + r.width / 2 - innerWidth / 2) <= 1, onInside: on.left >= r.left && on.right <= r.right }; });
+    assert.ok(d.inside && d.centred && d.onInside, "with reduced motion the dock stays centred, its tab inside " + JSON.stringify(d));
+    await still.close();
+    // a phone on its side: the name and its buttons stay on screen and above the verse
+    const side = await browser.newPage({ viewport: { width: 844, height: 390 } });
+    await side.goto(BASE + "/", { waitUntil: "networkidle" });
+    await side.waitForFunction(() => document.documentElement.classList.contains("ready") && !document.querySelector(".shloka").getAnimations().length);
+    const s = await side.evaluate(() => { const h = document.querySelector(".hello").getBoundingClientRect(), v = document.querySelector(".shloka").getBoundingClientRect();
+      return { top: Math.round(h.top), bottom: Math.round(h.bottom), verse: Math.round(v.top) }; });
+    assert.ok(s.top >= 0 && s.bottom <= s.verse + 2, "a phone on its side keeps the hero above the verse " + JSON.stringify(s));
+    await side.close();
+  }
 
   // moving between pages never reloads: the nav, its pill and the background stay; the pill travels; Back works
   if (name === "desktop") {

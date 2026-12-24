@@ -125,7 +125,7 @@ a:hover .cover .logo{transform:translate(-50%,-54%) scale(1.05)}
 .featured:hover .mini.board{transform:translate(-50%,-53%) rotate(-1deg)}
 .board .bh{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 8px}
 .board .bh b{font:400 20px var(--serif)}
-.board .bh small,.badge small{font:500 10.5px var(--mono);color:var(--ink3)}
+.board .bh small,.badge small{font:500 11px var(--mono);color:var(--ink3)}
 .board .row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:999px;font:500 12px var(--mono);color:var(--ink2)}
 .board .row i{width:22px;height:22px;border-radius:50%;background:hsl(var(--h) 22% 62%);opacity:.8;flex:none}
 .board .row b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}
@@ -294,7 +294,7 @@ kbd{font:500 12px var(--mono);color:var(--ink3);border:1px solid var(--rim);bord
 .toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;padding:10px 18px;border-radius:999px;font-size:14px;z-index:95;transition:opacity .5s var(--out),transform .5s var(--spring);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-.js .reveal{opacity:0;transform:translate3d(0,36px,0);transition:opacity 1.1s var(--out),transform 1.4s var(--out),background .4s var(--out)}
+.js .reveal{opacity:.01;transform:translate3d(0,36px,0);transition:opacity 1.1s var(--out),transform 1.4s var(--out),background .4s var(--out)}
 .js .reveal.in{opacity:1;transform:none}
 .js .reveal.in.card:hover,.js .reveal.in.featured:hover{transform:translateY(-4px)}
 
@@ -312,7 +312,7 @@ kbd{font:500 12px var(--mono);color:var(--ink3);border:1px solid var(--rim);bord
   .skillgrid{grid-template-columns:1fr}
   .blog{flex-wrap:wrap}
 }
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .wrap{padding:0 18px}
   .tabs{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 130px);border-radius:999px}
   .tabs::-webkit-scrollbar{display:none}
@@ -329,7 +329,7 @@ kbd{font:500 12px var(--mono);color:var(--ink3);border:1px solid var(--rim);bord
   .sec .note{text-align:left}
   .sig{margin-top:100px}
   .stats{width:100%}.stat{flex:1;padding:12px 14px}.stat b{font-size:28px}
-  .stat span{font-size:10.5px;white-space:nowrap}
+  .stat span{font-size:11px;white-space:nowrap}
   .mini.badge{display:none}
   .board .bh small{display:none}
   nav .brand span{display:none}
@@ -436,7 +436,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 
 /* what I do: cards on an arc, scrolled sideways */
 .w-head{text-align:center;margin-top:-1vh}
-.js .w-head > *{opacity:0;transform:translate3d(0,18px,0);transition:opacity 1.1s var(--out),transform 1.4s var(--out)}
+.js .w-head > *{opacity:.01;transform:translate3d(0,18px,0);transition:opacity 1.1s var(--out),transform 1.4s var(--out)}
 .js .w-head .hint{transition-delay:.15s}
 .js.ready .w-head > *{opacity:1;transform:none}
 .w-head .big{font-size:clamp(48px,6vw,92px)}
@@ -451,7 +451,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .track{list-style:none;margin:0;padding:30px calc(50vw - var(--cw)/2) 90px;display:flex;gap:var(--gap);width:max-content;--cw:min(360px,78vw);--gap:28px}
 .slot{flex:none;width:var(--cw);scroll-snap-align:center;will-change:transform,opacity;transform-origin:50% 100%;backface-visibility:hidden}
 .craft{height:min(470px,54svh);border-radius:36px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;text-align:left;transition:background .6s var(--out),border-color .6s var(--out),opacity 1.1s var(--out),translate 1.5s var(--out);overflow:hidden}
-.js .craft{opacity:0;translate:0 90px;transition-delay:calc(.25s + var(--k,0) * 90ms)}
+.js .craft{opacity:.01;translate:0 90px;transition-delay:calc(.25s + var(--k,0) * 90ms)}
 .js.ready .craft{opacity:1;translate:0 0}
 .slot.on .craft{background:rgba(66,68,76,.55);border-color:var(--rim-top)}
 .c-top{display:flex;justify-content:space-between;align-items:center}
@@ -478,7 +478,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .dots button.on span{max-width:200px}
 .dots button:hover:not(.on){color:var(--ink);background:var(--glass-hi)}
 
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .tabs a{padding:10px 10px;font-size:13px}
   nav .brand{display:none}
   .tabs{max-width:none;overflow:visible}
@@ -490,19 +490,35 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   .skills-line{gap:8px 16px}
   .name .w + .w{margin-left:-.08em}
   .craft{height:auto;min-height:0;padding:22px 20px 20px}
-  .craft > p:not(.stack){display:none}
   .craft h2{font-size:30px;margin-top:8px}
   .craft .stack{margin-top:10px}
   .name{word-spacing:-.12em}
   .name{font-size:clamp(56px,17vw,84px)}
   .horizon{height:46svh}
   .p-head{padding:70px 0 40px}
+  .p-head .big{font-size:clamp(56px,12vw,100px)} /* the same 56px on a phone, larger on a wide one, like the Skills heading */
   .dots button:not(.on){padding:0 6px;min-width:22px}
   .arc-nav .icon-btn{display:none}
 }
 @media (max-height:760px){.hello{transform:translateY(-17vh)}.skills-line{margin:22px 0 26px}.shloka{bottom:96px}.shloka .verse::before{display:none}.shloka blockquote{font-size:19px}}
+/* a phone on its side (~400px tall): the name, its buttons and the verse still fit one screen, without the label and the
+   skills; a small one (the phone layout, its reach row above the dock) leaves the verse out */
+@media (max-height:500px) and (min-aspect-ratio:3/2){
+  .home .eyebrow,.home .skills-line{display:none}
+  .home .name{font-size:min(17vh,11vw);margin-top:0}
+  .home .cta{margin-top:20px}
+  .home .hello{transform:translateY(-18vh)}
+  .home .shloka{bottom:calc(84px + env(safe-area-inset-bottom));width:min(640px,calc(100% - 180px))}
+  .home .shloka blockquote{font-size:16px;line-height:1.5}
+  .home .shloka figcaption{font-size:15px;margin-top:8px}
+  .home .shloka cite{margin-top:6px}
+  @media (max-width:700px){.home .shloka{display:none}.home .hello{transform:none}}
+}
 @media (prefers-reduced-motion:reduce){
-  .js .hello > *,.js .skills-line li,.js .shloka,.js .horizon,.js .craft,.js .name .ch,.js nav.dock,.js .w-head > *,.js .arc-nav{opacity:1;transform:none;translate:none;filter:none}
+  .js .hello > *,.js .skills-line li,.js .shloka,.js .horizon,.js .craft,.js .name .ch,.js .w-head > *,.js .arc-nav{opacity:1;transform:none;translate:none;filter:none}
+  /* the dock only drops its entrance: its transform centres it (translateX(-50%)), and resetting that slid it half
+     off the screen, the page's tab a clipped white sphere at the edge */
+  .js nav.dock{opacity:1;translate:none}
   @view-transition{navigation:none}
 }
 
@@ -522,7 +538,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .profiles a:hover{background:var(--glass-hi)}
 .profiles span{font-size:14.5px;font-weight:500}
 .profiles small{font:500 11.5px var(--mono);color:var(--ink3)}
-.js .contact > *{opacity:0;transform:translate3d(0,18px,0);transition:opacity 1.1s var(--out),transform 1.4s var(--out)}
+.js .contact > *{opacity:.01;transform:translate3d(0,18px,0);transition:opacity 1.1s var(--out),transform 1.4s var(--out)}
 .js .contact > :nth-child(2){transition-delay:.1s}.js .contact > :nth-child(3){transition-delay:.2s}.js .contact > :nth-child(4){transition-delay:.3s}
 .js.ready .contact > *{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .contact > *{opacity:1;transform:none}}
@@ -536,17 +552,25 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .js.ready .reach{opacity:1;translate:0 0}
 .inner .reach,.whatido .reach,.full .reach{transition-delay:.2s}
 .foot{justify-content:center}
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .reach{flex-direction:row;right:50%;transform:translateX(50%);bottom:calc(86px + env(safe-area-inset-bottom));padding:4px}
   .reach a{width:40px;height:40px}
-    .home .shloka{bottom:calc(150px + env(safe-area-inset-bottom))}
+  /* a phone wider than the 400px the layout is drawn for (a small display size, a big phone) shows the same page, larger:
+     the home's hero and verse scale by width/400, capped by height/860 and 1.85 (tan(atan2()) turns the ratio of two lengths
+     into a number; a browser without it keeps --k at 1). The dock and the reach row keep their size. */
+  @supports (scale:tan(atan2(1px,1px))){.home{--k:clamp(1,min(tan(atan2(100vw,400px)),tan(atan2(100svh,860px))),1.85)}}
+  .home .shloka{bottom:calc(150px + env(safe-area-inset-bottom));scale:var(--k,1);transform-origin:50% 100%;width:calc((100% - 40px) / var(--k,1))}
+  /* scale() inside transform, not the scale property: that one wraps transform and would scale the -11vh lift too;
+     only above 860px tall (below it --k is 1 and the short-screen lift applies) */
+  @media (min-height:861px){.home .hello{transform:translateY(-11vh) scale(var(--k,1))}}
+  .home .name{font-size:min(17vw,68px)} /* 17vw at 400px: scaled, it stays 17vw wide */
   .home .horizon{height:42svh}
   .whatido .arc-nav{margin-bottom:56px}
 }
 @media (prefers-reduced-motion:reduce){.js .reach{opacity:1;translate:none}}
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .contact{transform:translateY(-3vh)}
-  .contact .big{font-size:clamp(46px,14vw,64px)}
+  .contact .big{font-size:clamp(46px,14vw,110px)}
   .contact .lede{font-size:16px;margin-top:12px}
   .contact .mail{margin-top:24px}
   .contact .go.lg{height:52px;font-size:14px;padding-left:18px}
@@ -556,7 +580,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   .profiles a{padding:8px 6px}
   .profiles i{width:40px;height:40px;margin-bottom:2px}
   .profiles span{font-size:13.5px}
-  .profiles small{font-size:10.5px}
+  .profiles small{font-size:11px}
 }
 
 /* contact profiles: icons only */
@@ -565,7 +589,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .profiles a:hover{background:none}
 .profiles i{width:54px;height:54px;margin:0}
 .profiles i svg{width:21px;height:21px}
-@media (max-width:700px){.reach{gap:6px;padding:5px}.profiles{display:flex;gap:16px;margin-top:30px;width:auto}.profiles i{width:50px;height:50px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.reach{gap:6px;padding:5px}.profiles{display:flex;gap:16px;margin-top:30px;width:auto}.profiles i{width:50px;height:50px}}
 
 /* one tooltip for the whole site: a small glass pill that springs in */
 .tip{position:fixed;left:0;top:0;z-index:200;pointer-events:none;padding:8px 13px;border-radius:12px;font:500 12.5px/1 var(--sans);letter-spacing:-.005em;color:var(--ink);white-space:nowrap;
@@ -583,7 +607,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   transition:opacity .22s var(--out),transform .5s var(--spring),visibility 0s .5s}
 .mailmenu.on{opacity:1;visibility:visible;transform:translate3d(var(--x,0),var(--y,0),0) scale(1);transition:opacity .22s var(--out),transform .5s var(--spring)}
 .mm-head{padding:10px 12px 12px;border-bottom:1px solid var(--rim);margin-bottom:6px}
-.mm-head small{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.mm-head small{display:block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 .mm-head b{display:block;font-weight:500;font-size:14.5px;margin-top:4px}
 .mailmenu [role=menuitem]{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 12px;border-radius:16px;font-size:14px;color:var(--ink2);text-align:left;transition:background .25s var(--out),color .25s var(--out)}
 .mailmenu [role=menuitem]:hover,.mailmenu [role=menuitem]:focus-visible{background:var(--glass-hi);color:var(--ink);outline:none}
@@ -680,7 +704,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .library.on .lib-head,.library.on .search,.library.on .seg{opacity:1;transform:none}
 
 @media (max-width:980px){.toolbox{grid-template-columns:1fr;padding:40px 30px}.cloud{grid-template-columns:repeat(8,1fr)}}
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .toolbox{padding:32px 22px;margin-top:100px}
   .cloud{grid-template-columns:repeat(6,1fr);gap:10px}
   .tb-hint{display:none}
@@ -701,9 +725,9 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .cl{width:58px;aspect-ratio:1;transform:none}
 .cl img{max-width:none;width:52px}
-@media (max-width:700px){.cloud{gap:10px}.cl{width:44px}.cl img{width:40px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.cloud{gap:10px}.cl{width:44px}.cl img{width:40px}}
 .lib-title h2{white-space:nowrap}
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .lib-title{flex-direction:column;align-items:flex-start;gap:4px}
   .lib-title h2{font-size:28px}
   .sortb{height:42px;padding:0 12px 0 14px;font-size:13px}
@@ -814,7 +838,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   .kpi:not(:nth-child(3n+1)){padding-left:0;border-left:0}
   .kpi:nth-child(even){padding-left:22px;border-left:1px solid var(--rim)}
 }
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .proj{padding-top:40px}
   .did{grid-template-columns:1fr;gap:8px;padding:28px 0}
   .did ul{grid-template-columns:1fr}
@@ -836,7 +860,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .p-cover .mini.reels i:nth-child(2){height:150px;margin-top:-13px}
 .p-cover .mini.pins{inset:28px 28px 28px}
 @media (max-width:980px){.did .flow li:nth-child(4)::before{display:none}}
-@media (max-width:700px){.did .flow li::before{display:none}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.did .flow li::before{display:none}}
 
 /* ── Work v3: whole cards are links; numbers lead to their story; logos for the stack ── */
 .wcard{position:relative}
@@ -891,7 +915,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .next{grid-template-columns:1fr auto}
 .next .nx{grid-column:2;grid-row:1/3;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#f4f4f2;color:#000;transition:transform .6s var(--spring)}
 .next:hover .nx{transform:translateX(4px)}
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .wh{grid-template-columns:1fr}.pts{grid-template-columns:1fr}
   .kpi em{display:none}
   .wcard .wbody{padding-right:22px;padding-bottom:76px}
@@ -959,7 +983,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   box-shadow:0 10px 24px -8px rgba(0,0,0,.8);transform:translate(-50%,4px);transition:opacity .2s var(--out),transform .35s var(--out);z-index:5}
 .tech:hover .tname,.tech:focus-visible .tname{max-width:none;opacity:1;transform:translate(-50%,0)}
 @media (hover:none){.tech{gap:0}.tname{display:none}}
-@media (max-width:700px){.tech{width:54px;height:54px;border-radius:17px}.tlogo,.tlogo svg{width:26px;height:26px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.tech{width:54px;height:54px;border-radius:17px}.tlogo,.tlogo svg{width:26px;height:26px}}
 .flow .fi{width:30px;height:30px}
 .flow .fi svg{border-radius:7px}
 
@@ -969,7 +993,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--out),transform .5s var(--spring),color .3s,background .3s}
 .totop:hover{color:var(--ink);background:var(--glass2)}
 .totop:active{transform:scale(.92)}
-@media (max-width:700px){.totop{right:16px;bottom:calc(140px + env(safe-area-inset-bottom));width:46px;height:46px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.totop{right:16px;bottom:calc(140px + env(safe-area-inset-bottom));width:46px;height:46px}}
 
 /* ── One hover for every lone icon: the pill slides open beside it, over its neighbours ── */
 .xp{position:relative;overflow:visible;isolation:auto}
@@ -990,7 +1014,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .tech.xp .tlogo{width:60px;flex:none;display:grid;place-items:center}
 .tech.xp:hover .xp-in,.tech.xp:focus-visible .xp-in{border-color:rgba(255,255,255,.18);padding-right:18px;gap:0}
 .tech.xp .tname{display:none}
-@media (max-width:700px){.tech.xp{width:54px;height:54px;border-radius:17px}.tech.xp .tlogo{width:52px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.tech.xp{width:54px;height:54px;border-radius:17px}.tech.xp .tlogo{width:52px}}
 
 /* the reach column and back-to-top: they grow to the left */
 .reach a.xp{display:block;width:44px;height:44px;border-radius:999px;transform:none}
@@ -1025,7 +1049,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .totop.xp .xp-label{color:#000}
 .totop.xp:hover .xp-in,.totop.xp:focus-visible .xp-in{background:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 34px -10px rgba(0,0,0,.9)}
 .totop:hover{color:#000}
-@media (max-width:700px){.totop{right:20px;bottom:calc(150px + env(safe-area-inset-bottom))}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.totop{right:20px;bottom:calc(150px + env(safe-area-inset-bottom))}}
 .totop.xp{position:fixed}
 .cloud:hover .cl,.cloud:focus-within .cl{animation-play-state:paused}
 /* the open pill is always solid, so nothing shows through it */
@@ -1052,7 +1076,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .tech.xf .xf-ico svg{width:30px;height:30px;display:block}
 .tech.xf.open{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
 .tech.xf.mono .xf-ico svg{filter:invert(1) brightness(1.1)}
-@media (max-width:700px){.tech.xf{height:54px;border-radius:17px}.tech.xf .xf-ico{width:52px;height:52px}.tech.xf .xf-ico svg{width:26px;height:26px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.tech.xf{height:54px;border-radius:17px}.tech.xf .xf-ico{width:52px;height:52px}.tech.xf .xf-ico svg{width:26px;height:26px}}
 
 /* contact profiles */
 .profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
@@ -1068,7 +1092,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .cloud .cl.xf .xf-ico{width:58px;height:58px}
 .cloud .cl.xf.open{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .cloud .cl.xf.open img{transform:none}
-@media (max-width:700px){.cloud .cl.xf{height:44px}.cloud .cl.xf .xf-ico{width:44px;height:44px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.cloud .cl.xf{height:44px}.cloud .cl.xf .xf-ico{width:44px;height:44px}}
 
 /* edge buttons (social column, back to top): the pill grows to the left, the icon leads, the name sits on its right */
 .xp.left .xp-in{left:auto;right:0;flex-direction:row;justify-content:flex-start}
@@ -1105,7 +1129,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .js .stackgrid .chip{opacity:0;transform:translate3d(0,8px,0);transition:opacity .7s var(--fluid),transform .9s var(--fluid),background .5s var(--fluid),border-color .5s var(--fluid)}
 .js .stackgrid.in .chip{opacity:1;transform:none}
 @media (max-width:980px){.stackgrid{grid-template-columns:repeat(2,1fr)}.awsg{grid-template-columns:1fr 1fr}}
-@media (max-width:700px){.stackgrid{grid-template-columns:1fr;padding:10px}.awsg{grid-template-columns:1fr;gap:16px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.stackgrid{grid-template-columns:1fr;padding:10px}.awsg{grid-template-columns:1fr;gap:16px}}
 @media (prefers-reduced-motion:reduce){.js .stackgrid .chip{opacity:1;transform:none}}
 
 /* ── Project pager: bottom-left, always with you ── */
@@ -1124,14 +1148,14 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .dots a.on{width:22px;background:#f4f4f2}
 .count{font:500 12px var(--mono);color:var(--ink3);padding:0 8px 0 2px;font-variant-numeric:tabular-nums}
 @media (max-width:980px){.pg-lab{display:none}}
-@media (max-width:700px){.pager{left:16px;bottom:calc(140px + env(safe-area-inset-bottom));padding:4px}.pg,.pg-ic{height:40px}.pg-ic{width:40px}.count{display:none}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.pager{left:16px;bottom:calc(140px + env(safe-area-inset-bottom));padding:4px}.pg,.pg-ic{height:40px}.pg-ic{width:40px}.count{display:none}}
 @media (prefers-reduced-motion:reduce){.js .pager{opacity:1;translate:none}}
 @media (max-width:1280px){.pg-lab{display:none}.pg:hover,.pg:focus-visible{padding-right:0}}
 .pg.off{color:var(--ink4);cursor:default;pointer-events:none}
 .stackgrid{grid-template-columns:var(--cols,repeat(3,1fr))}
 .stackgrid .sg{min-width:0}
 @media (max-width:980px){.stackgrid{grid-template-columns:repeat(2,1fr)}.stackgrid .sg{grid-column:auto!important}}
-@media (max-width:700px){.stackgrid{grid-template-columns:1fr}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.stackgrid{grid-template-columns:1fr}}
 
 /* ── What I do: a straight row of wide glass panels, moved by motion alone ── */
 .track{--cw:min(620px,86vw);--gap:36px;padding:40px calc(50vw - var(--cw)/2) 60px;align-items:center}
@@ -1154,16 +1178,17 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .craft .chip{height:36px;padding:0 13px 0 9px;font-size:13px;gap:8px;background:rgba(255,255,255,.05)}
 .craft .chip .ci,.craft .chip .ci svg{width:18px;height:18px}
 .craft .chip.word{padding:0 13px}
-.craft .chip em{font:500 10.5px var(--mono);font-style:normal;color:var(--yellow);padding:2px 7px;border-radius:999px;background:rgba(243,212,127,.1)}
+.craft .chip em{font:500 11px var(--mono);font-style:normal;color:var(--yellow);padding:2px 7px;border-radius:999px;background:rgba(243,212,127,.1)}
 .craft .chip.mono .ci svg{filter:invert(1) brightness(1.1)}
 .arc{margin-top:2vh}
+.arc:focus-visible .slot.on .craft{outline:2px solid rgba(244,244,242,.85);outline-offset:4px}
 .w-head{margin-top:-4vh}
-@media (max-width:700px){.track{--cw:88vw;--gap:16px}.craft{padding:24px 22px 22px;border-radius:30px;height:auto}.craft > p{display:block!important}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.track{--cw:88vw;--gap:16px}.craft{padding:24px 22px 22px;border-radius:30px;height:auto}.craft > p{display:block!important}}
 .craft .chips{border-top:0;list-style:none}
 .craft .chips li::before{content:none;display:none}
 .craft .chips .chip{display:inline-flex;align-items:center;padding:0 13px 0 9px;border:1px solid var(--rim);border-radius:999px;color:var(--ink);line-height:1}
 .craft .chips .chip.word{padding:0 13px}
-@media (max-width:700px){.craft .proof{display:none}.craft h2{font-size:32px}.craft > p{font-size:14.5px!important}.craft .chip{height:32px;font-size:12.5px}.craft .chips{padding-top:6px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.craft .proof{display:none}.craft h2{font-size:32px}.craft > p{font-size:14.5px!important}.craft .chip{height:32px;font-size:12.5px}.craft .chips{padding-top:6px}}
 
 /* ── What I do, cinematic: wide panels, a giant faint numeral, an aura in the craft's colour; neighbours recede into blur ── */
 .track{--cw:min(780px,88vw);--gap:44px}
@@ -1174,7 +1199,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .craft .numeral{position:absolute;z-index:-1;right:30px;bottom:-46px;font:400 270px/1 var(--serif);letter-spacing:-.06em;color:rgba(255,255,255,.04);pointer-events:none;user-select:none}
 .craft h2{font-size:clamp(42px,4.2vw,58px)}
 .craft > p{max-width:52ch}
-@media (max-width:700px){.craft .numeral{font-size:170px;bottom:-30px;right:14px}.craft{padding:26px 22px 22px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.craft .numeral{font-size:170px;bottom:-30px;right:14px}.craft{padding:26px 22px 22px}}
 /* What I do: a quiet line under the title; the panels sit in the middle of the space */
 .w-head .sub{margin:14px 0 0;font:italic 400 clamp(19px,1.6vw,24px) var(--serif);color:var(--ink3)}
 .js .w-head .sub{transition-delay:.15s}
@@ -1184,7 +1209,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 /* Skills: a bigger headline, nothing under it */
 .w-head .big{font-size:clamp(56px,7.4vw,112px);line-height:.92;letter-spacing:-.035em}
 .w-head .big em{color:var(--ink3)}
-@media (max-width:700px){.w-head .big{font-size:clamp(44px,12vw,60px)}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.w-head .big{font-size:clamp(44px,12vw,100px)}}
 
 /* ── Contact: bigger type; the email button dissolves into its choices in place ── */
 .contact .big{font-size:clamp(64px,10vw,152px)}
@@ -1204,7 +1229,7 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
 .acts > .done{color:var(--green)}
 .acts > .busy svg{animation:mm-send .9s var(--fluid) infinite alternate}
 .profiles{margin-top:48px}
-@media (max-width:700px){.contact .go.lg.em{font-size:14px;padding-left:18px;height:56px}.morph{height:56px}.acts > [data-act]{height:46px;padding:0 13px;font-size:13.5px}.acts > .back{width:46px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.contact .go.lg.em{font-size:14px;padding-left:18px;height:56px}.morph{height:56px}.acts > [data-act]{height:46px;padding:0 13px;font-size:13.5px}.acts > .back{width:46px}}
 @media (prefers-reduced-motion:reduce){.morph > *{transition:opacity .2s!important;filter:none!important;transform:none!important}}
 
 /* ── Reach me: separate glass spheres; each takes its brand colour on hover ── */
@@ -1221,18 +1246,18 @@ body.home,body.whatido,body.full{overflow:hidden;height:100svh}
   background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--b) 30%,rgba(255,255,255,.1)),rgba(255,255,255,.03) 55%),rgba(30,31,36,.86)}
 .reach a.xp:hover .xp-label,.reach a.xp:focus-visible .xp-label{color:var(--b)}
 .totop{width:52px;height:52px}
-@media (max-width:700px){.reach.glass{gap:10px;padding:0}.reach a.xp{width:44px;height:44px}.reach a.xp svg{width:42px;padding:0 12px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.reach.glass{gap:10px;padding:0}.reach a.xp{width:44px;height:44px}.reach a.xp svg{width:42px;padding:0 12px}}
 .reach a.xp:hover > .xp-in,.reach a.xp:focus-visible > .xp-in{gap:2px}
 /* back to top sits above the column, so no sphere ever opens into it */
 .totop{right:22px;bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
-@media (max-width:700px){.totop{right:16px;bottom:calc(150px + env(safe-area-inset-bottom))}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.totop{right:16px;bottom:calc(150px + env(safe-area-inset-bottom))}}
 
 /* project pages: the pager takes the bottom-right corner; the spheres and back-to-top stack above it */
 .pager{left:auto;right:22px}
 body.project .reach{bottom:calc(18px + 56px + 14px + env(safe-area-inset-bottom))}
 body.project .totop{bottom:calc(18px + 56px + 14px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
-@media (max-width:700px){.pager{right:16px;left:auto;bottom:calc(140px + env(safe-area-inset-bottom))}body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}body.project .totop{bottom:calc(196px + env(safe-area-inset-bottom))}}
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.pager{right:16px;left:auto;bottom:calc(140px + env(safe-area-inset-bottom))}body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}body.project .totop{bottom:calc(196px + env(safe-area-inset-bottom))}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .pager{left:50%;right:auto;transform:translateX(-50%);bottom:calc(142px + env(safe-area-inset-bottom))}
   body.project .totop{right:16px;bottom:calc(206px + env(safe-area-inset-bottom))}
 }
@@ -1242,22 +1267,22 @@ body.project .reach{bottom:calc(20px + env(safe-area-inset-bottom))}
 body.project .totop{bottom:calc(20px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
 .pager{right:148px;bottom:calc(18px + env(safe-area-inset-bottom));height:58px;padding:0 6px;align-items:center}
 .pager .pg,.pager .pg-ic{height:44px}
-@media (max-width:1240px) and (min-width:701px){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(18px + 58px + 12px + env(safe-area-inset-bottom))}}
-@media (max-width:700px){body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media (max-width:1240px) and (min-width:701px) and (min-aspect-ratio:4/5){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(18px + 58px + 12px + env(safe-area-inset-bottom))}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}}
 .pager{bottom:calc(20.5px + env(safe-area-inset-bottom))}
 /* the pager never changes size (it sits beside the nav): the project name shows in the tooltip above the arrow */
 .pager .pg-lab{display:none}
 .pager .pg:hover,.pager .pg:focus-visible{padding-right:0}
 /* pager position, one source of truth per width (later rules above are overridden here) */
 .pager{left:auto;right:148px;transform:none;bottom:calc(20.5px + env(safe-area-inset-bottom))}
-@media (max-width:1240px) and (min-width:701px){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(18px + 58px + 12px + env(safe-area-inset-bottom))}}
-@media (max-width:700px){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(142px + env(safe-area-inset-bottom))}}
+@media (max-width:1240px) and (min-width:701px) and (min-aspect-ratio:4/5){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(18px + 58px + 12px + env(safe-area-inset-bottom))}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.pager{right:auto;left:50%;transform:translateX(-50%);bottom:calc(142px + env(safe-area-inset-bottom))}}
 
 /* ── The end of a project page: previous · where you are · next ── */
 .pager{display:none!important}
 body.project .reach{bottom:calc(18px + env(safe-area-inset-bottom))}
 body.project .totop{bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-area-inset-bottom))}
-@media (max-width:700px){body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}body.project .totop{right:16px;bottom:calc(150px + env(safe-area-inset-bottom))}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){body.project .reach{bottom:calc(86px + env(safe-area-inset-bottom))}body.project .totop{right:16px;bottom:calc(150px + env(safe-area-inset-bottom))}}
 .pnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:14px;margin:130px 0 40px}
 .pn{display:flex;align-items:center;gap:20px;padding:16px;border-radius:32px;min-width:0;
   background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(26,27,32,.6);border:1px solid var(--rim);
@@ -1319,7 +1344,7 @@ body.project .totop{bottom:calc(18px + 4 * 52px + 3 * 12px + 16px + env(safe-are
 .tabs a.on,.tabs a.on .lb{transition-delay:0s}
 nav .brand{width:44px;height:44px;padding:0;justify-content:center;margin-right:2px;transition:background-color .45s var(--fluid)}
 nav .brand:hover{background-color:rgba(244,244,242,.08)}
-@media (max-width:700px){nav .brand{display:flex}nav.dock .tabs a{padding:0 12px;font-size:13px}nav.dock .tabs a.on{padding:0 15px 0 13px}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){nav .brand{display:flex}nav.dock .tabs a{padding:0 12px;font-size:13px}nav.dock .tabs a.on{padding:0 15px 0 13px}}
 @media (prefers-reduced-motion:reduce){.tabs a,.tabs a .lb{transition:none}}
 
 /* ── Blog: the newest notes from the blog; every card opens it there ── */
@@ -1372,7 +1397,7 @@ nav .brand:hover{background-color:rgba(244,244,242,.08)}
 .bempty p{margin:0 0 14px;color:var(--ink2);max-width:48ch}
 .blog-index main{padding-bottom:150px}
 @media (max-width:980px){.bgrid{grid-template-columns:1fr 1fr}.bcard.feat{flex-direction:column}.bcard.feat .bcover{min-height:240px}}
-@media (max-width:640px){.bgrid{grid-template-columns:1fr}.bcard.feat .bbody{padding:24px 18px 18px;padding-right:76px}.ball{border-radius:36px}}
+@media (max-width:640px),(max-width:1100px) and (max-aspect-ratio:4/5){.bgrid{grid-template-columns:1fr}.bcard.feat .bbody{padding:24px 18px 18px;padding-right:76px}.ball{border-radius:36px}}
 .blog-index .p-head .cta{justify-content:flex-start}
 
 /* ── Books: a shelf of glass books, then how one is made ── */
@@ -1423,10 +1448,10 @@ nav .brand:hover{background-color:rgba(244,244,242,.08)}
 .ball .vg img{width:40px;height:40px}
 .books-index main{padding-bottom:150px}
 @media (max-width:980px){.bk{grid-template-columns:1fr}.bk-art{min-height:340px}.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}.steps li:last-child{grid-column:1/-1}}
-@media (max-width:640px){.bk-body{padding:24px 18px 20px}.steps{grid-template-columns:1fr}.ball{border-radius:36px}}
+@media (max-width:640px),(max-width:1100px) and (max-aspect-ratio:4/5){.bk-body{padding:24px 18px 20px}.steps{grid-template-columns:1fr}.ball{border-radius:36px}}
 .bk-body h2 em,.bcard h2,.ball b em{white-space:nowrap}
 .bcard h2{white-space:normal}
-@media (max-width:640px){.steps{row-gap:40px}.bk-body h2{font-size:38px}}
+@media (max-width:640px),(max-width:1100px) and (max-aspect-ratio:4/5){.steps{row-gap:40px}.bk-body h2{font-size:38px}}
 /* the books wear their real covers (scripts/covers.py) */
 .bk-3d{width:200px;height:300px}
 img.bk-cover{width:100%;height:100%;padding:0;object-fit:cover;display:block;background:#0c0d10;border-radius:6px 14px 14px 6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;outline:1px solid transparent}
@@ -1655,7 +1680,7 @@ a.bk-art{color:inherit;cursor:pointer}
    content stops about 74px above it ── */
 .inner main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 /* on a phone the reach buttons sit in a row above the dock (86px up, 48px tall): end above them instead */
-@media (max-width:700px){.inner main{padding-bottom:calc(210px + env(safe-area-inset-bottom))}}
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){.inner main{padding-bottom:calc(210px + env(safe-area-inset-bottom))}}
 
 /* ── How a book is made: short links between the circles (never through them) that draw themselves left to right,
    each circle glowing softly as its link arrives, then all fade and it begins again ── */
@@ -1749,7 +1774,7 @@ button.tipx,a.tipx{cursor:pointer}
 /* ── The dock on a phone: icons only, so the whole row always fits. The page you're on keeps its near-white pill,
    hugging its icon evenly on both sides in every state (a tap leaves :hover and .hot stuck on touch screens, and
    those must not reopen the name). The names stay for screen readers. ── */
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   nav.dock .tabs{max-width:none;overflow:visible}
   nav.dock .tabs a,nav.dock .tabs a.on,nav.dock .tabs a.hot,nav.dock .tabs a:hover,nav.dock .tabs a:focus-visible,
   nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible){gap:0;padding:0 12px}
@@ -1757,7 +1782,7 @@ button.tipx,a.tipx{cursor:pointer}
     position:absolute;width:1px;height:1px;max-width:none;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
 }
 /* the Vāgdevī card on a phone: tighter gaps, and the title may wrap, so its arrow stays inside the card */
-@media (max-width:640px){.ball{gap:14px;padding:18px 18px 18px 18px}.ball .vg{width:48px;height:48px}.ball .vg img{width:34px;height:34px}.ball .vt{min-width:0}.ball b em{white-space:normal}}
+@media (max-width:640px),(max-width:1100px) and (max-aspect-ratio:4/5){.ball{gap:14px;padding:18px 18px 18px 18px}.ball .vg{width:48px;height:48px}.ball .vg img{width:34px;height:34px}.ball .vt{min-width:0}.ball b em{white-space:normal}}
 
 /* ── Phones and tablets: nothing floats over what you're reading ──
    The social spheres stay on the home page (and as icons on Contact and the résumé); on inner pages below
@@ -1769,7 +1794,7 @@ button.tipx,a.tipx{cursor:pointer}
   .bmeta{padding-right:56px;min-height:44px;display:flex;align-items:center}
   .bcard.feat .bbody{padding-right:30px}
 }
-@media (max-width:700px){
+@media (max-width:700px),(max-width:1100px) and (max-aspect-ratio:4/5){
   .bcard h2{font-size:clamp(26px,7.4vw,30px);line-height:1.08}
   .bcard.feat h2{font-size:clamp(30px,8.8vw,38px);line-height:1.04}
   .bcard.feat .bbody{padding:22px 18px 18px}
@@ -1795,3 +1820,14 @@ button.tipx,a.tipx{cursor:pointer}
   .craft{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#1c1d22}
   .slot.on .craft{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),#24252b}
 }
+
+/* smooth images (src/app.js smooth()): a picture shows only once it's decoded and glides in over the real preview
+   under it (.sm-lq, --lq made by scripts/imgkit.py); one already cached appears at once. An animation, not a
+   transition, so it never fights an image's own transitions (the covers' hover zoom). If the script never runs,
+   the picture shows anyway after 8 s. */
+.js img.sm:not(.in){opacity:.01;animation:sm-show .9s 8s var(--fluid) forwards}
+.js img.sm.in:not(.now){animation:sm-in .9s var(--fluid)}
+@keyframes sm-in{from{opacity:.01}to{opacity:1}}
+@keyframes sm-show{to{opacity:1}}
+.sm-lq[style]{background-image:var(--lq);background-size:cover;background-position:center;background-repeat:no-repeat}
+@media (prefers-reduced-motion:reduce){.js img.sm.in:not(.now){animation-duration:.2s}}

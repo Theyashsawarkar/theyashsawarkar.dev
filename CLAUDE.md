@@ -17,4 +17,6 @@ Rules the user set:
 
 - The Blog page (`scripts/blog.py`, rebuilt by the hourly deploy) shows the blog's posts: a cover in the blog's index.json (`i`) is a path on the blog, always resolved against https://blogs.theyashsawarkar.dev (a bare `/media/...` here 404s). The deploy runs `blog.py --check` (loads every cover, stops if one fails) and `tests/blog.test.mjs` before uploading.
 
+- **Every picture loads smoothly, never in pieces.** An `<img class="sm">` shows only once decoded and glides in (src/app.js `smooth()`, styles.css "smooth images"); one already cached appears at once. A cover or thumbnail sits on a tiny real preview of itself (`.sm-lq` with `--lq`, from `scripts/imgkit.py lqip()`, cached in assets/lqip.json), never a gradient. Our own rasters ship as AVIF/WebP at 400/600/900 w (`imgkit.variants()`, a `<picture>` with `sizes`), the JPEG/PNG as the fallback. Any new image follows this.
+
 Tests: `npm test` (list logic, stylesheet braces), `scripts/test-browser.sh` (headless walk incl. a flicker sweep and page travel; `BROWSER=firefox`/`webkit`; CI runs all three on Linux, macOS and Windows in `.github/workflows/browsers.yml`; WebKit can't run on Arch, so run it locally in Docker with the `mcr.microsoft.com/playwright` image matching playwright-core). Test the look headless, never on the user's screen.

@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """The Books page: books I make to learn, built for Vāgdevī (my phone reader). Edit BOOKS and rerun."""
 import html
-import json
 import importlib.util
+import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imgkit
 
 ROOT = Path(__file__).resolve().parent.parent
 E = html.escape
@@ -30,14 +34,25 @@ def size(name):
     return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{max(1, round(n / 1024))} KB"
 
 
-def book(b):
+def cover_img(slug, first):
+    """The cover as a picture: AVIF and WebP at the width the screen needs (shown at 200 px), the JPEG as the
+    fallback; it glides in once decoded over the preview the .bk-3d carries (imgkit, class sm)."""
+    jpg, v = f"/assets/books/{slug}.jpg", imgkit.variants(f"/assets/books/{slug}.jpg")
+    load = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
+    srcs = "".join(f'<source type="image/{t}" srcset="{v[t]}" sizes="200px">' for t in ("avif", "webp") if v[t])
+    return (f'<picture>{srcs}<img class="bk-cover sm" src="{jpg}" alt="" width="900" height="1350" {load} '
+            f'decoding="async"></picture>')
+
+
+def book(b, first=False):
+    lq = imgkit.lqip(f"/assets/books/{b['cover']}.jpg")
     st, label = b["status"]
     name = f'{b["title"]} {b["em"]}'.replace(",", "").rstrip(".")
     href, sz = f'/assets/books/{b["file"]}', size(b["file"])
     nums = "".join(f'<span><b>{E(n)}</b><small>{E(t)}</small></span>' for n, t in b["nums"])
     parts = "".join(f"<li>{E(p)}</li>" for p in b["parts"])
     return f'''<article class="bk glass lit reveal">
-  <a class="bk-art {b["art"]}" href="{href}" download data-book="{E(name)}" aria-label="Download {E(name)} ({E(b["kind"])}, {sz})"><div class="bk-3d"><img class="bk-cover" src="/assets/books/{b["cover"]}.jpg" alt="" width="900" height="1350" loading="lazy" decoding="async"><div class="bk-pages"></div></div></a>
+  <a class="bk-art {b["art"]}" href="{href}" download data-book="{E(name)}" aria-label="Download {E(name)} ({E(b["kind"])}, {sz})"><div class="bk-3d sm-lq" style="--lq:url({lq})">{cover_img(b["cover"], first)}<div class="bk-pages"></div></div></a>
   <div class="bk-body">
     <span class="cat">{E(b["format"])} · <span class="st st-{st}">{E(label)}</span></span>
     <h2>{E(b["title"])} <em>{E(b["em"])}</em></h2>
@@ -54,7 +69,7 @@ def page():
                     for i, (t, d, p) in enumerate(STEPS, 1))
     return f'''<header class="p-head"><h1 class="big">Books I write <em>to learn.</em></h1>
 <p class="lede">When I want to really understand something, I make a book of it: concept first, diagrams everywhere, built to be read on my phone in Vāgdevī, the reader I made.</p></header>
-<section class="shelf">{"".join(book(b) for b in BOOKS)}
+<section class="shelf">{"".join(book(b, i == 0) for i, b in enumerate(BOOKS))}
 </section>
 <section class="howbook">
   <h2 class="reveal">How a book <em>is made.</em></h2>

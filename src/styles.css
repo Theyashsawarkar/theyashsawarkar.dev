@@ -82,7 +82,6 @@ nav .brand{display:flex;align-items:center;height:44px;padding:0 6px;border-radi
 .tabs a{position:relative;padding:11px 17px;border-radius:999px;color:var(--ink2);font-size:14px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;transition:color .35s var(--out)}
 .tabs a:hover{color:var(--ink)}
 .tabs a.on{color:#000}
-.tabs a .ind{position:absolute;inset:0;border-radius:999px;background:#f4f4f2;z-index:-1;view-transition-name:nav-pill;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -6px rgba(0,0,0,.6)}
 .tabs a span:not(.ind){position:relative}
 .tabs .hov{position:absolute;z-index:-2;left:0;top:0;height:100%;width:0;border-radius:999px;background:rgba(244,244,242,.09);opacity:0;pointer-events:none;
   transition:transform .55s var(--out),width .55s var(--out),opacity .35s var(--out)}
@@ -359,7 +358,6 @@ kbd{font:500 12px var(--mono);color:var(--ink3);border:1px solid var(--rim);bord
 ::view-transition-old(root){animation:.28s cubic-bezier(.4,0,1,1) both vt-out}
 ::view-transition-new(root){animation:.7s .08s var(--out) both vt-in}
 ::view-transition-group(nav){animation:none}
-::view-transition-group(nav-pill){animation-duration:.55s;animation-timing-function:var(--spring)}
 @keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
 

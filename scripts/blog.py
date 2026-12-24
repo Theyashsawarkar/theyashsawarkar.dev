@@ -160,8 +160,8 @@ def main():
                      "Notes by Yash Sawarkar from building his own desktop, tools and agents, and running things in production.",
                      page(posts), "inner blog-index")
     # the dock: Blog is where you are
-    html_ = html_.replace('<a href="/work/" class="on" aria-current="page"><span class=ind></span>', '<a href="/work/">')
-    html_ = html_.replace('<a href="/blog/">', '<a href="/blog/" class="on" aria-current="page"><span class=ind></span>')
+    html_ = html_.replace('<a href="/work/" class="on" aria-current="page">', '<a href="/work/">')
+    html_ = html_.replace('<a href="/blog/">', '<a href="/blog/" class="on" aria-current="page">')
     if "--check" in sys.argv and (bad := check(posts)):
         print("covers that don't load (the page was not written):\n  " + "\n  ".join(bad), file=sys.stderr)
         return 1

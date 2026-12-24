@@ -82,8 +82,8 @@ def main():
     out = wp.shell("/books/", "Books · Yash Sawarkar",
                    "Books Yash Sawarkar writes to learn, concept first with diagrams, built for Vāgdevī, his phone reader.",
                    page(), "inner books-index")
-    out = out.replace('<a href="/work/" class="on" aria-current="page"><span class=ind></span>', '<a href="/work/">')
-    out = out.replace('<a href="/books/">', '<a href="/books/" class="on" aria-current="page"><span class=ind></span>')
+    out = out.replace('<a href="/work/" class="on" aria-current="page">', '<a href="/work/">')
+    out = out.replace('<a href="/books/">', '<a href="/books/" class="on" aria-current="page">')
     (ROOT / "books").mkdir(exist_ok=True)
     (ROOT / "books/index.html").write_text(out)
     print("wrote books/index.html")

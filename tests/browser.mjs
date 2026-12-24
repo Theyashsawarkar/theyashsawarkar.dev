@@ -50,6 +50,22 @@ for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", {
       return { inside: r.left >= 0 && r.right <= innerWidth, centred: Math.abs(r.left + r.width / 2 - innerWidth / 2) <= 1, onInside: on.left >= r.left && on.right <= r.right }; });
     assert.ok(d.inside && d.centred && d.onInside, "with reduced motion the dock stays centred, its tab inside " + JSON.stringify(d));
     await still.close();
+    // the dock is kept across pages, so markup a page ships in its tabs stays after you leave it: load each page, go to
+    // another, and no tab you're not on may paint a near-white disc (a stale <span class=ind> once covered the icon)
+    for (const motion of ["no-preference", "reduce"]) {
+      const tab = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: motion });
+      for (const from of ["/skills/", "/work/", "/projects/", "/blog/", "/books/", "/contact/"]) {
+        await tab.goto(BASE + from, { waitUntil: "networkidle" });
+        const to = from === "/work/" ? "/skills/" : "/work/";
+        await tab.click(`nav.dock .tabs:not(.pill-ink) a[href="${to}"]`);
+        await tab.waitForFunction((to) => location.pathname === to, to); await tab.waitForTimeout(400);
+        const lit = await tab.evaluate(() => [...document.querySelectorAll("nav.dock .tabs:not(.pill-ink) a:not(.on)")].flatMap((a) => [a, ...a.querySelectorAll("*")])
+          .filter((el) => { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); return m && +(m[3] ?? 1) > 0.5 && +m[0] > 200; })
+          .map((el) => el.closest("a").getAttribute("href") + " " + el.tagName + "." + (el.getAttribute("class") || "")));
+        assert.deepEqual(lit, [], `${motion}: after ${from} -> ${to} a tab you left still paints white`);
+      }
+      await tab.close();
+    }
     // a phone on its side: the name and its buttons stay on screen and above the verse
     const side = await browser.newPage({ viewport: { width: 844, height: 390 } });
     await side.goto(BASE + "/", { waitUntil: "networkidle" });

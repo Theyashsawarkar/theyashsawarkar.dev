@@ -107,7 +107,7 @@ def main():
     out = wp.shell("/resume/", "Yash Sawarkar – Full Stack Engineer – Resume",
                    "The resume of Yash Sawarkar, full stack engineer: client work, products, skills, education and writing.",
                    page(), "inner resume")
-    out = out.replace('<a href="/work/" class="on" aria-current="page"><span class=ind></span>', '<a href="/work/">')
+    out = out.replace('<a href="/work/" class="on" aria-current="page">', '<a href="/work/">')
     (ROOT / "resume").mkdir(exist_ok=True)
     (ROOT / "resume/index.html").write_text(out)
     print("wrote resume/index.html")
